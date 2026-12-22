@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký người thân - Ki-ốt khám bệnh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7;
+  --success:#16A34A;
+  --warning:#F59E0B;
+  --destructive:#DC2626;
+  --bg:#FFFFFF;
+  --bg-sub:#F8FAFC;
+  --text:#0F172A;
+  --text-sub:#475569;
+  --border:#E2E8F0;
+  --frame-bg:#E2E8F0;
+  --font-head:"Be Vietnam Pro","Noto Sans",system-ui,sans-serif;
+  --font-body:"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--frame-bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:24px;
+  line-height:1.4;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 0;
+}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+h1[tabindex="-1"]:focus{outline:none}
+
+.frame{
+  width:1080px;
+  height:1920px;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 1px 3px rgba(15,23,42,.12);
+}
+
+/* Header chung */
+.topbar{
+  height:120px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 48px;
+  border-bottom:2px solid var(--border);
+}
+.brand{
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:32px;
+  color:var(--text);
+  letter-spacing:.02em;
+}
+.tools{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:2px solid var(--border);border-radius:16px;overflow:hidden}
+.lang button{
+  min-height:80px;
+  min-width:128px;
+  padding:0 24px;
+  border:0;
+  background:#fff;
+  color:var(--text-sub);
+  font-family:var(--font-body);
+  font-weight:500;
+  font-size:24px;
+  cursor:pointer;
+  transition:background-color 200ms ease,color 200ms ease;
+}
+.lang button+button{border-left:2px solid var(--border)}
+.lang button[aria-pressed="true"]{background:var(--primary);color:#fff}
+
+/* Nút */
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  width:100%;
+  min-height:80px;
+  padding:0 32px;
+  border:2px solid transparent;
+  border-radius:16px;
+  font-family:var(--font-head);
+  font-weight:600;
+  font-size:28px;
+  cursor:pointer;
+  transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease;
+}
+.btn svg{width:32px;height:32px;flex:none}
+.btn-lg{min-height:96px;font-size:32px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#0369A1}
+.btn-outline{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-outline:hover{background:#F0F9FF}
+.btn-sm{width:auto;min-width:160px;font-size:24px;padding:0 24px}
+.tool-voice{width:auto;min-width:216px;font-size:24px}
+
+/* Main */
+main{
+  flex:1;
+  min-height:0;
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+.screen{display:none;flex-direction:column;gap:32px;flex:1}
+.screen.active{display:flex;animation:fadeIn 200ms ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+h1{
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:36px;
+  line-height:1.25;
+  color:var(--text);
+}
+.helper{font-size:18px;color:var(--text-sub);line-height:1.5}
+.actions{display:flex;flex-direction:column;gap:24px;margin-top:auto}
+.status{font-size:24px;color:var(--text-sub);min-height:34px}
+
+/* Màn 20 */
+.person-card{
+  background:var(--bg-sub);
+  border:2px solid var(--border);
+  border-radius:24px;
+  padding:56px 48px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.person-label{display:flex;align-items:center;gap:12px;font-size:24px;color:var(--text-sub)}
+.person-label svg{width:32px;height:32px;flex:none}
+.person-name{
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:56px;
+  line-height:1.2;
+  color:var(--text);
+}
+.check-row{
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+  min-height:80px;
+  padding:16px 0;
+  cursor:pointer;
+}
+.check-row input{
+  width:32px;
+  height:32px;
+  margin-top:4px;
+  flex:none;
+  accent-color:var(--primary);
+  cursor:pointer;
+}
+.check-row .label-text{font-size:24px;color:var(--text)}
+.check-row .helper{display:block;margin-top:8px}
+
+/* Màn 21 */
+.progress{height:16px;background:var(--border);border-radius:8px;overflow:hidden}
+.progress div{height:100%;width:75%;background:var(--primary);border-radius:8px}
+
+/* Màn 22 */
+.list{list-style:none;display:flex;flex-direction:column;gap:24px}
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+}
+.row-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.row-name{font-family:var(--font-head);font-weight:700;font-size:28px;color:var(--text)}
+.row-loc{font-size:24px;color:var(--text-sub)}
+.badge{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  margin-top:8px;
+  padding:8px 20px;
+  border-radius:999px;
+  font-family:var(--font-head);
+  font-weight:600;
+  font-size:24px;
+}
+.badge-ok{background:var(--success);color:#fff}
+.badge-warn{background:var(--warning);color:var(--text)}
+
+/* Màn 23 — success: nhất quán với các file khác (icon tròn màu Success trên nền trắng, KHÔNG phủ xanh toàn khung) */
+.success-screen{align-items:center;text-align:center}
+.check-badge{
+  width:176px;
+  height:176px;
+  border-radius:50%;
+  background:#DCFCE7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.check-badge svg{width:96px;height:96px;fill:none;stroke:var(--success);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.success-screen h1{color:var(--text);font-size:40px}
+.success-screen .helper{color:var(--text-sub);font-size:24px}
+.ticket-card{
+  width:100%;
+  background:#fff;
+  color:var(--text);
+  border:2px solid var(--border);
+  border-radius:24px;
+  padding:40px 48px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  text-align:left;
+  margin-top:8px;
+}
+.ticket-title{font-size:24px;color:var(--text-sub)}
+.ticket-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.ticket-list li{
+  font-size:28px;
+  padding-bottom:16px;
+  border-bottom:2px solid var(--border);
+}
+.t-who{font-family:var(--font-head);font-weight:600}
+.t-no{font-family:var(--font-head);font-weight:700}
+
+/* Banner cấp cứu chung */
+.emergency{
+  flex:none;
+  width:100%;
+  height:128px;
+  border:0;
+  background:var(--destructive);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:28px;
+  cursor:pointer;
+  transition:background-color 200ms ease;
+}
+.emergency:hover{background:#B91C1C}
+.emergency svg{width:40px;height:40px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<div class="frame" id="frame" data-screen="20">
+
+  <!-- Header chung -->
+  <header class="topbar">
+    <div class="brand">+ BỆNH VIỆN ĐA KHOA</div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Ngôn ngữ">
+        <button type="button" aria-pressed="true" data-lang="vi">Việt</button>
+        <button type="button" aria-pressed="false" data-lang="en">English</button>
+      </div>
+      <button type="button" class="btn btn-outline tool-voice" aria-label="Giọng nói">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1"/>
+          <line x1="12" y1="18" x2="12" y2="22"/>
+        </svg>
+        Giọng nói
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Màn 20: family-person-confirm -->
+    <section class="screen active" data-screen-id="20" aria-labelledby="h20">
+      <h1 id="h20" tabindex="-1">Đây có phải người thân cần đăng ký không?</h1>
+      <p class="helper">Kiểm tra đúng họ tên và năm sinh trước khi xác nhận.</p>
+
+      <div class="person-card">
+        <div class="person-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+          </svg>
+          Người thân được quét
+        </div>
+        <p class="person-name">TRẦN THỊ B — 1948</p>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="absent">
+        <span class="label-text">
+          Người này đang chờ ngoài xe / vắng mặt
+          <span class="helper">Đánh dấu nếu người này chưa có mặt tại quầy.</span>
+        </span>
+      </label>
+
+      <p class="status" id="rescan-status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-go="21">Đúng người này</button>
+        <button type="button" class="btn btn-outline" id="rescan">Quét nhầm, quét lại</button>
+      </div>
+    </section>
+
+    <!-- Màn 21: family-add-or-finish -->
+    <section class="screen" data-screen-id="21" aria-labelledby="h21">
+      <h1 id="h21" tabindex="-1">Đã đăng ký 3/4 người. Thêm người tiếp theo?</h1>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="3" aria-label="Đã đăng ký 3 trên 4 người">
+        <div></div>
+      </div>
+      <p class="helper">Tối đa 4 người thân trong một lần đăng ký.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" data-go="20">Thêm người thân</button>
+        <button type="button" class="btn btn-outline btn-lg" data-go="22">Kết thúc, xem tổng hợp</button>
+      </div>
+    </section>
+
+    <!-- Màn 22: family-summary -->
+    <section class="screen" data-screen-id="22" aria-labelledby="h22">
+      <h1 id="h22" tabindex="-1">Xem lại danh sách người thân</h1>
+      <p class="helper">Kiểm tra vị trí và trạng thái từng người trước khi in phiếu.</p>
+
+      <ul class="list">
+        <li class="row">
+          <div class="row-info">
+            <p class="row-name">TRẦN THỊ B</p>
+            <p class="row-loc">Phòng khám 204 · Tầng 2</p>
+            <span class="badge badge-ok">Có mặt</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" aria-label="Sửa thông tin TRẦN THỊ B">Sửa</button>
+        </li>
+        <li class="row">
+          <div class="row-info">
+            <p class="row-name">LÊ VĂN C</p>
+            <p class="row-loc">Ngoài xe · Bãi xe B2</p>
+            <span class="badge badge-warn">Vắng mặt — chưa xác định</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" aria-label="Sửa thông tin LÊ VĂN C">Sửa</button>
+        </li>
+        <li class="row">
+          <div class="row-info">
+            <p class="row-name">PHẠM THỊ D</p>
+            <p class="row-loc">Phòng khám 206 · Tầng 2</p>
+            <span class="badge badge-ok">Có mặt</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" aria-label="Sửa thông tin PHẠM THỊ D">Sửa</button>
+        </li>
+      </ul>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" data-go="23">Xác nhận và In tất cả</button>
+      </div>
+    </section>
+
+    <!-- Màn 23: family-tickets-printed (Success) -->
+    <section class="screen success-screen" data-screen-id="23" aria-labelledby="h23">
+      <div class="check-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h1 id="h23" tabindex="-1">Đã in 3 phiếu cho cả nhóm</h1>
+      <p class="helper">Lấy phiếu tại khay in và giữ phiếu cùng nhau.</p>
+
+      <div class="ticket-card">
+        <p class="ticket-title">Danh sách phiếu</p>
+        <ul class="ticket-list">
+          <li><span class="t-who">B.</span> - <span class="t-no">045</span></li>
+          <li><span class="t-who">C.</span> - <span class="t-no">046</span></li>
+          <li><span class="t-who">D.</span> - <span class="t-no">047</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-lg" data-go="20">Hoàn tất</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Banner cấp cứu chung -->
+  <button type="button" class="emergency" id="emergency">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    Cấp cứu? Nhấn gọi nhân viên ngay
+  </button>
+
+</div>
+
+<script>
+(function () {
+  var frame = document.getElementById('frame');
+  var main = document.getElementById('main');
+
+  function show(id) {
+    var target = document.querySelector('.screen[data-screen-id="' + id + '"]');
+    if (!target) return;
+    document.querySelectorAll('.screen').forEach(function (s) {
+      s.classList.toggle('active', s === target);
+    });
+    frame.setAttribute('data-screen', id);
+    main.scrollTop = 0;
+    var h = target.querySelector('h1');
+    if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) { show(go.getAttribute('data-go')); return; }
+  });
+
+  document.getElementById('rescan').addEventListener('click', function () {
+    document.getElementById('rescan-status').textContent =
+      'Đưa mã của người thân lại gần máy quét.';
+  });
+
+  document.querySelectorAll('.lang button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

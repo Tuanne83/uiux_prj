@@ -2,7 +2,8 @@
 name: pm-reviewer
 description: Product Manager reviewer cross-project view. Reviews dependencies, cross-feature consistency, timeline realism, roadmap impact. Agent bắt "this conflicts with feature Y."
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # Product Manager Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

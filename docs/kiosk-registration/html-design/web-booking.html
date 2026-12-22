@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đặt lịch khám web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7; --success:#16A34A; --warning:#F59E0B; --destructive:#DC2626;
+  --bg:#FFFFFF; --bg-2:#F8FAFC; --text:#0F172A; --text-2:#475569; --border:#E2E8F0;
+  --primary-soft:#E0F2FE; --success-soft:#DCFCE7; --warning-soft:#FEF3C7; --destructive-soft:#FEE2E2;
+  --disabled-bg:#E2E8F0; --disabled-text:#64748B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#E2E8F0}
+body{background:#E2E8F0;color:var(--text);font-family:'Noto Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+h1,h2,.btn,.topbar h2,.countdown,.code{font-family:'Be Vietnam Pro',sans-serif}
+h1{font-size:26px;line-height:1.3;font-weight:700}
+h2{font-size:22px;line-height:1.35;font-weight:700}
+.caption{font-size:14px;color:var(--text-2);margin-bottom:12px;text-align:center}
+.phone{width:407px;background:#0F172A;border-radius:48px;padding:16px;box-shadow:0 24px 48px rgba(15,23,42,.2)}
+.screen-frame{width:375px;background:var(--bg);border-radius:34px;overflow:hidden;position:relative}
+.screen{display:none;position:relative;min-height:680px;padding-bottom:24px}
+.screen.active{display:block}
+.topbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--border);background:#fff}
+.topbar h2{font-size:18px;flex:1}
+.iconbtn{width:44px;height:44px;border:0;background:none;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)}
+.iconbtn:hover{background:var(--bg-2)}
+.wrap{padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.wrap.center{align-items:center;text-align:center}
+.lead{color:var(--text-2)}
+.helper{font-size:14px;color:var(--text-2);line-height:1.5}
+.lbl{font-size:14px;font-weight:500;color:var(--text-2)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:500;color:var(--text-2)}
+.input{width:100%;height:48px;border:1px solid var(--border);border-radius:12px;padding:0 14px;font:400 16px 'Noto Sans',sans-serif;color:var(--text);background:#fff}
+.input::placeholder{color:#94A3B8}
+.input-wrap{position:relative}
+.input-wrap .input{padding-right:52px}
+.eye{position:absolute;right:4px;top:4px;width:44px;height:40px;border:0;background:none;cursor:pointer;color:var(--text-2);display:flex;align-items:center;justify-content:center;border-radius:10px}
+.err{color:var(--destructive);font-size:14px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid transparent;font:600 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-align:center;text-decoration:none;color:var(--text);background:#fff}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-outline{background:#fff;color:var(--text);border-color:var(--border)}
+.btn-danger{background:var(--destructive-soft);color:var(--destructive)}
+.btn:disabled{background:var(--disabled-bg);color:var(--disabled-text);cursor:not-allowed}
+.btn-sm{width:auto;min-height:44px;padding:8px 14px;font-size:15px}
+.link{background:none;border:0;color:var(--primary);font:500 15px 'Noto Sans',sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 4px;align-self:center}
+.demo-box{border:1px dashed #CBD5E1;border-radius:12px;padding:10px 12px;background:var(--bg-2);display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-2)}
+.demo-box .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.card-btn{width:100%;text-align:left;cursor:pointer;flex-direction:row;align-items:center;gap:14px;font:inherit;color:inherit}
+.card-btn .grow{flex:1;display:flex;flex-direction:column}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg-2);color:var(--text);border:1px solid var(--border);width:max-content}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--text-2)}
+.badge-success{background:var(--success-soft);border-color:transparent}
+.badge-success .dot{background:var(--success)}
+.badge-warning{background:var(--warning-soft);border-color:transparent}
+.badge-warning .dot{background:var(--warning)}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon-lg{width:40px;height:40px}
+.hero{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px auto 0}
+.ic-success{background:var(--success-soft);color:var(--success)}
+.ic-warning{background:var(--warning-soft);color:var(--warning)}
+.ic-danger{background:var(--destructive-soft);color:var(--destructive)}
+.room-ic{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px}
+.day{flex:none;width:56px;min-height:68px;border-radius:16px;border:1px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--text)}
+.day small{font-size:14px;color:var(--text-2)}
+.day strong{font-family:'Be Vietnam Pro',sans-serif;font-size:18px;font-weight:700}
+.day[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.day[aria-pressed="true"] small{color:#fff}
+.day.full{background:var(--bg-2);color:var(--disabled-text)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{min-height:44px;border-radius:12px;border:1px solid var(--border);background:#fff;font:500 16px 'Noto Sans',sans-serif;color:var(--text);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.slot:disabled{background:var(--bg-2);color:var(--disabled-text);text-decoration:line-through;cursor:not-allowed}
+fieldset{border:0;display:flex;flex-direction:column;gap:10px}
+legend{font-size:14px;font-weight:500;color:var(--text-2);margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;background:#fff}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--primary);flex:none}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt strong{font-weight:500;display:block;font-size:16px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--primary);margin-top:2px;flex:none}
+.countdown{font-weight:700;font-size:40px;color:var(--text);font-variant-numeric:tabular-nums}
+.qr{width:160px;height:160px;margin:0 auto;padding:12px;border:1px solid var(--border);border-radius:16px;background:#fff}
+.qr.lg{width:240px;height:240px}
+.qr svg{width:100%;height:100%;display:block}
+.code{font-weight:700;font-size:28px;letter-spacing:.04em;color:var(--text)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:10px 0;border-bottom:1px solid var(--border)}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--text-2)}
+.kv span:last-child{font-weight:500;text-align:right}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.bullets li{display:flex;gap:10px;font-size:16px}
+.bullets li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text-2);margin-top:10px;flex:none}
+.notice{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px;font-size:15px;background:var(--destructive-soft)}
+.notice .icon{color:var(--destructive)}
+.notice.warn{background:var(--warning-soft)}
+.notice.warn .icon{color:#B45309}
+.stub{opacity:.45;pointer-events:none}
+.sheet-overlay{position:absolute;inset:0;background:rgba(15,23,42,.4);cursor:pointer}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto}
+.hidden{display:none!important}
+.section-title{font-size:14px;font-weight:500;color:var(--text-2)}
+@media (max-width:480px){
+  body{padding:0;background:#fff}
+  .caption{display:none}
+  .phone{width:100%;padding:0;border-radius:0;background:#fff;box-shadow:none}
+  .screen-frame{width:100%;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="caption" id="caption">Màn 24 · web-login</div>
+
+<div class="phone">
+<div class="screen-frame">
+
+  <!-- ===== Màn 24: web-login ===== -->
+  <section class="screen active" id="s24" data-label="Màn 24 · web-login">
+    <div class="wrap" style="padding-top:40px">
+      <div class="hero" style="background:var(--primary-soft);color:var(--primary);margin-top:0">
+        <svg class="icon icon-lg"><use href="#i-calendar"/></svg>
+      </div>
+      <div class="wrap center" style="gap:6px;padding:0">
+        <h1>Đăng nhập</h1>
+        <p class="lead">Đặt lịch khám từ xa</p>
+      </div>
+      <div class="field">
+        <label for="idn">Số định danh (12 số)</label>
+        <input class="input" id="idn" type="text" inputmode="numeric" maxlength="12" placeholder="Nhập 12 số định danh" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="pwd">Mật khẩu</label>
+        <div class="input-wrap">
+          <input class="input" id="pwd" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+          <button class="eye" type="button" data-toggle="pwd" aria-label="Hiện mật khẩu"><svg class="icon"><use href="#i-eye"/></svg></button>
+        </div>
+        <p class="err" role="alert">Sai mật khẩu, còn dưới 5 lần thử</p>
+      </div>
+      <button class="btn btn-primary" data-go="s25">Đăng nhập</button>
+      <button class="link" data-go="s48">Đăng ký tài khoản mới</button>
+      <div class="demo-box">
+        <div class="row"><span>Demo: đăng nhập bị khóa</span><button class="btn btn-sm btn-outline" data-go="s54">Xem màn</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Màn 54: web-login-locked ===== -->
+  <section class="screen" id="s54" data-label="Màn 54 · web-login-locked">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s24" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Đăng nhập</h2>
+    </div>
+    <div class="wrap center" style="padding-top:32px">
+      <div class="hero ic-warning"><svg class="icon icon-lg"><use href="#i-lock"/></svg></div>
+      <h2>Đăng nhập tạm thời bị khóa</h2>
+      <div class="countdown" data-sec="900">15:00</div>
+      <p class="lead">Vui lòng thử lại sau</p>
+      <button class="btn btn-outline" data-go="s24">Quay lại</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 48: web-register ===== -->
+  <section class="screen" id="s48" data-label="Màn 48 · web-register">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s24" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Đăng ký</h2>
+    </div>
+    <div class="wrap">
+      <div>
+        <h1>Tạo tài khoản</h1>
+        <p class="lead">Dùng để đặt lịch khám online.</p>
+      </div>
+      <div class="field">
+        <label for="r-name">Họ và tên</label>
+        <input class="input" id="r-name" type="text" placeholder="Nhập họ và tên">
+      </div>
+      <div class="field">
+        <label for="r-idn">Số định danh (12 số)</label>
+        <input class="input" id="r-idn" type="text" inputmode="numeric" maxlength="12" placeholder="Nhập 12 số định danh">
+      </div>
+      <div class="field">
+        <label for="r-phone">Số điện thoại</label>
+        <input class="input" id="r-phone" type="tel" inputmode="tel" placeholder="Nhập số điện thoại">
+      </div>
+      <div class="field">
+        <label for="r-pwd">Mật khẩu</label>
+        <div class="input-wrap">
+          <input class="input" id="r-pwd" type="password" placeholder="Nhập mật khẩu" autocomplete="new-password">
+          <button class="eye" type="button" data-toggle="r-pwd" aria-label="Hiện mật khẩu"><svg class="icon"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="r-consent">
+        <span>Tôi đồng ý cho phép xử lý dữ liệu cá nhân để sử dụng dịch vụ đặt lịch khám.</span>
+      </label>
+      <button class="btn btn-primary" id="r-submit" data-go="s25" disabled>Hoàn tất đăng ký</button>
+      <button class="link" data-go="s24">Đã có tài khoản? Đăng nhập</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 25: web-patient-pick ===== -->
+  <section class="screen" id="s25" data-label="Màn 25 · web-patient-pick">
+    <div class="topbar">
+      <h2>Chọn người khám</h2>
+      <button class="iconbtn" data-go="s30" aria-label="Lịch hẹn của tôi"><svg class="icon"><use href="#i-calendar"/></svg></button>
+    </div>
+    <div class="wrap">
+      <p class="lead">Chọn hồ sơ người sẽ được khám.</p>
+      <!-- Demo: bấm card dẫn thẳng tới màn 27 (tương đương màn chọn triệu chứng, dùng chung) -->
+      <button class="card card-btn" data-go="s27">
+        <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
+        <span class="grow"><strong>Nguyễn Văn An</strong><span class="helper">Bản thân</span></span>
+        <svg class="icon" style="color:var(--text-2)"><use href="#i-chevron"/></svg>
+      </button>
+      <button class="card card-btn" data-go="s27">
+        <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
+        <span class="grow"><strong>Nguyễn Gia Huy</strong><span class="helper">Con trai</span></span>
+        <svg class="icon" style="color:var(--text-2)"><use href="#i-chevron"/></svg>
+      </button>
+      <button class="btn btn-outline" data-go="s26"><svg class="icon"><use href="#i-user-plus"/></svg>Thêm hồ sơ người thân</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 26: web-relative-add ===== -->
+  <section class="screen" id="s26" data-label="Màn 26 · web-relative-add">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s25" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Thêm hồ sơ người thân</h2>
+    </div>
+    <div class="wrap">
+      <div class="field">
+        <label for="f-name">Họ và tên</label>
+        <input class="input" id="f-name" type="text" placeholder="Nhập họ và tên">
+      </div>
+      <div class="field">
+        <label for="f-dob">Ngày sinh</label>
+        <input class="input" id="f-dob" type="date">
+      </div>
+      <div class="field">
+        <label for="f-idn">Số định danh (12 số)</label>
+        <input class="input" id="f-idn" type="text" inputmode="numeric" maxlength="12" placeholder="Nhập 12 số định danh">
+      </div>
+      <div>
+        <label class="check">
+          <input type="checkbox" id="f-guardian">
+          <span>Tôi là cha/mẹ hoặc người giám hộ hợp pháp, xác nhận thông tin trên</span>
+        </label>
+        <p class="helper" style="margin-top:6px">Hiển thị khi người khám dưới 16 tuổi.</p>
+      </div>
+      <!-- Sau khi lưu: quay về màn 25 rồi dẫn tiếp tới chọn triệu chứng (màn 27) -->
+      <button class="btn btn-primary" data-go="s25">Lưu hồ sơ</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 27: web-slot-pick ===== -->
+  <section class="screen" id="s27" data-label="Màn 27 · web-slot-pick">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s25" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Chọn ngày giờ khám</h2>
+    </div>
+    <div class="wrap">
+      <div class="card" style="flex-direction:row;align-items:center;gap:12px;background:var(--bg-2)">
+        <span class="room-ic"><svg class="icon"><use href="#i-lock"/></svg></span>
+        <div>
+          <div class="helper">Phòng khám đã xác định</div>
+          <strong>Phòng 12 - Tầng 2</strong>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-title" style="margin-bottom:8px">Chọn ngày · Tháng 11 - 12/2026</p>
+        <div class="days" role="group" aria-label="Chọn ngày khám">
+          <button class="day" aria-pressed="true"><small>T2</small><strong>30</strong></button>
+          <button class="day" aria-pressed="false"><small>T3</small><strong>01</strong></button>
+          <button class="day" aria-pressed="false"><small>T4</small><strong>02</strong></button>
+          <button class="day full" aria-pressed="false"><small>T5</small><strong>03</strong></button>
+          <button class="day" aria-pressed="false"><small>T6</small><strong>04</strong></button>
+          <button class="day" aria-pressed="false"><small>T7</small><strong>05</strong></button>
+          <button class="day" aria-pressed="false"><small>CN</small><strong>06</strong></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-title" style="margin-bottom:8px">Chọn giờ</p>
+        <div class="slots">
+          <button class="slot" aria-pressed="false">08:00</button>
+          <button class="slot" aria-pressed="true">08:30</button>
+          <button class="slot" aria-pressed="false">09:00</button>
+          <button class="slot" disabled>09:30</button>
+          <button class="slot" aria-pressed="false">10:00</button>
+          <button class="slot" aria-pressed="false">10:30</button>
+          <button class="slot" aria-pressed="false">13:30</button>
+          <button class="slot" aria-pressed="false">14:00</button>
+          <button class="slot" disabled>14:30</button>
+          <button class="slot" aria-pressed="false">15:00</button>
+          <button class="slot" aria-pressed="false">15:30</button>
+          <button class="slot" aria-pressed="false">16:00</button>
+        </div>
+        <p id="slotMsg" class="err" role="alert" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+
+      <fieldset>
+        <legend>Hình thức khám</legend>
+        <label class="opt">
+          <input type="radio" name="kind" checked>
+          <span><strong>Khám BHYT</strong><span class="helper">Giữ chỗ, xác thực tại viện</span></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="kind">
+          <span><strong>Khám dịch vụ</strong><span class="helper">Cần thanh toán để giữ chỗ</span></span>
+        </label>
+      </fieldset>
+
+      <!-- Nhánh: Khám dịch vụ dẫn tới màn 50 (thanh toán QR). Demo đơn giản: luôn dẫn màn 28. -->
+      <button class="btn btn-primary" data-go="s28">Tiếp tục</button>
+
+      <div class="demo-box">
+        <div class="row"><span>Demo: ngày trùng lịch</span><button class="btn btn-sm btn-outline" data-go="s29">Xem màn</button></div>
+        <div class="row"><span>Demo: thanh toán giữ chỗ</span><button class="btn btn-sm btn-outline" data-go="s50">Xem màn</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Màn 29: web-booking-conflict ===== -->
+  <section class="screen" id="s29" data-label="Màn 29 · web-booking-conflict">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s27" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Đặt lịch</h2>
+    </div>
+    <div class="wrap center" style="padding-top:32px">
+      <div class="hero ic-warning"><svg class="icon icon-lg"><use href="#i-alert"/></svg></div>
+      <h2>Trùng lịch hoặc vượt giới hạn đặt lịch trong ngày</h2>
+      <p class="lead">Vui lòng chọn khung giờ khác hoặc xem lịch hẹn đã có.</p>
+      <button class="btn btn-primary" data-go="s27">Đổi khung giờ khác</button>
+      <button class="btn btn-outline" data-go="s30">Xem lịch hẹn đã có</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 28: web-booking-confirm ===== -->
+  <section class="screen" id="s28" data-label="Màn 28 · web-booking-confirm">
+    <div class="topbar">
+      <h2>Kết quả đặt lịch</h2>
+    </div>
+    <div class="wrap center" style="padding-top:24px">
+      <div class="hero ic-success"><svg class="icon icon-lg" style="stroke-width:2"><use href="#i-check"/></svg></div>
+      <h1>Đặt lịch thành công</h1>
+      <div class="card" style="width:100%;align-items:center;text-align:center;gap:14px">
+        <div class="lbl">Mã hẹn</div>
+        <div class="code">HEN-00234</div>
+        <div class="qr" data-qr="HEN-00234"></div>
+        <div style="width:100%;text-align:left">
+          <div class="kv"><span>Phòng</span><span>Phòng 12 - Tầng 2</span></div>
+          <div class="kv"><span>Ngày</span><span>Thứ Hai, 30/11/2026</span></div>
+          <div class="kv"><span>Giờ</span><span>08:30</span></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" data-go="s30">Xem danh sách lịch hẹn</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 50: web-pay-qr ===== -->
+  <section class="screen" id="s50" data-label="Màn 50 · web-pay-qr">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s27" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Thanh toán giữ chỗ</h2>
+    </div>
+    <div class="wrap center">
+      <p class="lead">Giữ chỗ trong 10 phút, vui lòng thanh toán</p>
+      <div class="countdown" data-sec="600">10:00</div>
+      <div class="qr lg" data-qr="PAY-QR-DEMO"></div>
+      <p class="helper">Mã QR giả lập, dùng để minh họa bước thanh toán.</p>
+      <button class="btn btn-outline" data-go="s27">Quay lại chọn giờ</button>
+      <div class="demo-box" style="width:100%">
+        <div class="row"><span>Demo: hết thời gian giữ chỗ</span><button class="btn btn-sm btn-outline" data-go="s51">Xem màn</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Màn 51: web-pay-timeout ===== -->
+  <section class="screen" id="s51" data-label="Màn 51 · web-pay-timeout">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s27" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Hết thời gian giữ chỗ</h2>
+    </div>
+    <div class="wrap center" style="padding-top:32px">
+      <div class="hero ic-warning"><svg class="icon icon-lg"><use href="#i-alert"/></svg></div>
+      <h2>Đã hết 10 phút giữ chỗ</h2>
+      <p class="lead">Lịch hẹn tạm đã hủy, khung giờ đã được nhả lại</p>
+      <button class="btn btn-primary" data-go="s27">Chọn lại khung giờ</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 30: web-booking-list ===== -->
+  <section class="screen" id="s30" data-label="Màn 30 · web-booking-list">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s25" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Lịch hẹn của tôi</h2>
+    </div>
+    <div class="wrap">
+      <div class="card">
+        <span class="badge badge-success"><span class="dot"></span>Đã xác nhận</span>
+        <strong>Thứ Hai, 30/11/2026 · 08:30</strong>
+        <span class="helper">Phòng 12 - Tầng 2 · Mã HEN-00234</span>
+        <button class="btn btn-danger btn-sm" data-go="s31" style="align-self:flex-start">Hủy lịch</button>
+      </div>
+      <div class="card">
+        <span class="badge badge-warning"><span class="dot"></span>Chờ duyệt hoàn</span>
+        <strong>Thứ Tư, 18/11/2026 · 10:30</strong>
+        <span class="helper">Phòng 4 - Tầng 1 · Mã HEN-00198</span>
+      </div>
+      <button class="link" data-go="s49"><svg class="icon" style="width:18px;height:18px;vertical-align:-4px"><use href="#i-shield"/></svg> Quyền riêng tư &amp; Rút lại đồng ý dữ liệu</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 31: web-cancel-refund ===== -->
+  <section class="screen" id="s31" data-label="Màn 31 · web-cancel-refund">
+    <div class="wrap stub" aria-hidden="true">
+      <div class="card">
+        <span class="badge badge-success"><span class="dot"></span>Đã xác nhận</span>
+        <strong>Thứ Hai, 30/11/2026 · 08:30</strong>
+        <span class="helper">Phòng 12 - Tầng 2 · Mã HEN-00234</span>
+      </div>
+    </div>
+    <div class="sheet-overlay" data-go="s30" aria-hidden="true"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <div class="grab"></div>
+      <h2 id="cancel-title">Hủy lịch hẹn HEN-00234?</h2>
+      <ul class="bullets">
+        <li>Hủy trước 12 tiếng: hoàn tiền trong 5-7 ngày làm việc.</li>
+        <li>Hủy dưới 12 tiếng: không hoàn tiền.</li>
+      </ul>
+      <p class="helper">Hành động này không hoàn tác được.</p>
+      <!-- Sau khi xác nhận hủy: quay về danh sách lịch hẹn (demo) -->
+      <button class="btn btn-danger" data-go="s30">Xác nhận hủy</button>
+      <button class="btn btn-outline" data-go="s30">Quay lại (Không hủy)</button>
+    </div>
+  </section>
+
+  <!-- ===== Màn 49: web-privacy-withdraw ===== -->
+  <section class="screen" id="s49" data-label="Màn 49 · web-privacy-withdraw">
+    <div class="topbar">
+      <button class="iconbtn" data-go="s30" aria-label="Quay lại"><svg class="icon"><use href="#i-back"/></svg></button>
+      <h2>Quyền riêng tư</h2>
+    </div>
+    <div class="wrap">
+      <h1>Rút lại đồng ý dữ liệu</h1>
+      <div class="card">
+        <div class="lbl">Nội dung đã đồng ý</div>
+        <ul class="bullets">
+          <li>Xử lý dữ liệu cá nhân để đặt lịch khám online.</li>
+          <li>Lưu hồ sơ người khám và lịch hẹn đã đặt.</li>
+        </ul>
+      </div>
+      <div class="notice">
+        <svg class="icon"><use href="#i-logout"/></svg>
+        <span>Quý khách sẽ bị đăng xuất và không dùng được đặt lịch online nữa.</span>
+      </div>
+      <!-- Xác nhận: đăng xuất và quay về màn đăng nhập -->
+      <button class="btn btn-danger" data-go="s24">Xác nhận rút lại đồng ý</button>
+      <button class="btn btn-outline" data-go="s30">Quay lại</button>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  function go(id){
+    var target = document.getElementById(id);
+    if(!target) return;
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active', s === target); });
+    document.getElementById('caption').textContent = target.dataset.label;
+    window.scrollTo({top:0});
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if(!t) return;
+    e.preventDefault();
+    go(t.dataset.go);
+  });
+
+  // Hiện/ẩn mật khẩu
+  document.querySelectorAll('[data-toggle]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var inp = b.parentElement.querySelector('input');
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      b.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+    });
+  });
+
+  // Đăng ký: nút hoàn tất chỉ bật khi tích đồng ý
+  var consent = document.getElementById('r-consent');
+  var submit = document.getElementById('r-submit');
+  consent.addEventListener('change', function(){ submit.disabled = !consent.checked; });
+
+  // Chọn ngày: ngày hết chỗ chỉ báo lỗi
+  var slotMsg = document.getElementById('slotMsg');
+  document.querySelectorAll('.day').forEach(function(d){
+    d.addEventListener('click', function(){
+      if(d.classList.contains('full')){
+        slotMsg.textContent = 'Ngày này đã hết khung giờ trống, mời chọn ngày khác';
+        return;
+      }
+      document.querySelectorAll('.day').forEach(function(x){ x.setAttribute('aria-pressed', x === d ? 'true' : 'false'); });
+      slotMsg.textContent = '';
+    });
+  });
+  document.querySelectorAll('.slot:not([disabled])').forEach(function(s){
+    s.addEventListener('click', function(){
+      s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  // Đếm ngược (màn đang hiển thị)
+  function fmt(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+  }
+  setInterval(function(){
+    document.querySelectorAll('.screen.active .countdown').forEach(function(el){
+      var s = +el.dataset.sec;
+      if(s > 0){ s--; el.dataset.sec = s; }
+      el.textContent = fmt(s);
+    });
+  }, 1000);
+
+  // QR giả lập (pattern SVG, sinh theo chuỗi)
+  function qrSVG(seed){
+    var h = 7;
+    for(var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    function rnd(){ h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; }
+    var N = 25, d = '';
+    function inFinder(x, y){ return (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16); }
+    for(var y = 0; y < N; y++){
+      for(var x = 0; x < N; x++){
+        if(!inFinder(x, y) && rnd() < 0.5) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+      }
+    }
+    function finder(x, y){
+      return 'M'+x+' '+y+'h7v7h-7z M'+(x+1)+' '+(y+1)+'v5h5v-5z M'+(x+2)+' '+(y+2)+'h3v3h-3z';
+    }
+    d += finder(0,0) + finder(18,0) + finder(0,18);
+    return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Mã QR giả lập"><rect width="25" height="25" fill="#fff"/><path fill="#0F172A" fill-rule="evenodd" d="' + d + '"/></svg>';
+  }
+  document.querySelectorAll('[data-qr]').forEach(function(el){
+    el.innerHTML = qrSVG(el.dataset.qr);
+  });
+})();
+</script>
+</body>
+</html>

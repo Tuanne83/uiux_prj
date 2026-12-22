@@ -61,7 +61,7 @@ Pipeline chuẩn từ lúc nhận yêu cầu thô của khách hàng đến khi 
 |---|---|---|---|
 | `/brainstorm [<ý tưởng>]` | Yêu cầu thô / ghi chú | `brainstorms/{idea}.md` | Làm rõ đề bài, phát hiện giả định ngầm, bẫy edge case và Open Questions |
 | `/brd [<feature>]` | Brainstorm | `{feature}-brd.md` | Xác định mục tiêu kinh doanh, phạm vi (In/Out-scope), Business Rules cốt lõi |
-| `/urd [<feature>]` | Brainstorm / BRD | `{feature}-urd.md` | Chân dung người dùng (Actor/Persona), nhu cầu, hành trình & kỳ vọng thành công |
+| `/urd [<feature>]` | Brainstorm / BRD | `{feature}-urd.md` | Yêu cầu khả dụng theo chuẩn CISU-R: bối cảnh sử dụng, nhóm người dùng, kịch bản tác vụ và tiêu chí hiệu quả/hiệu suất/hài lòng kèm giá trị mục tiêu đo được |
 | `/srs [<feature>]` | BRD / URD / Brainstorm | `srs/{feature}-spec.md` | Đặc tả chức năng (FR), phi chức năng (NFR), Business Rules (BR) và Error Matrix cho Dev |
 | `/activity "<mô tả>" --feature <slug>` | SRS | `srs/{feature}-flows.md` | Vẽ Activity Diagram (Mermaid) mô tả luồng xử lý, điều kiện rẽ nhánh & kiểm cú pháp |
 | `/user-flow <feature>` | SRS | `srs/{feature}-userflow.md` | Thiết kế luồng màn hình (happy/error/edge) kèm review bởi `@flow-reviewer` |
@@ -75,8 +75,8 @@ Pipeline chuẩn từ lúc nhận yêu cầu thô của khách hàng đến khi 
 ## 3. Agents Review đi kèm (`.claude/agents/`)
 
 Các agent phản biện đọc ở ngữ cảnh độc lập trước khi chốt tài liệu:
-* `@senior-ba`, `@po-reviewer`, `@pm-reviewer`: Review BRD, URD, SRS về tính đầy đủ, phạm vi, giá trị kinh doanh và phụ thuộc.
-* `@qa-reviewer`, `@tech-reviewer`, `@uxui-reviewer`: Review SRS và luồng giao diện về khả năng kiểm thử (testability), tính khả thi kỹ thuật và trạng thái màn hình (loading/empty/error).
+* `@senior-ba`, `@po-reviewer`, `@pm-reviewer`: Review BRD, SRS về tính đầy đủ, phạm vi, giá trị kinh doanh và phụ thuộc.
+* `@qa-reviewer`, `@tech-reviewer`, `@uxui-reviewer`: Review URD, SRS và luồng giao diện về khả năng kiểm thử (testability), tính khả thi kỹ thuật, bối cảnh sử dụng và trạng thái màn hình (loading/empty/error).
 * `@flow-reviewer`, `@diagram-reviewer`: Kiểm tra logic User Flow và tính đúng đắn của sơ đồ Activity/Mermaid.
 
 ## 4. Quy ước & Cổng kiểm soát (Rules)

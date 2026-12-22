@@ -140,7 +140,8 @@ __Các field ĐÃ BỎ (không thêm lại):__ `lang`/`tags`/`stale_reason` (die
 | `srs-userflow` | `docs/{feature}/srs/{feature}-userflow.md` (mermaid flowchart/mindmap, nguồn chia flow chung). __Slim frontmatter__: `type`/`feature`/`updated` + state fields `stage`/`flow_approved_at`/`flow_hash`. Output của `/user-flow`. |
 | `screen-index` | `docs/{feature}/ascii-wireframe/{feature}-wireframe-index.md` (master metadata + designs map cho toàn bộ screens) |
 | `screen` | `docs/{feature}/ascii-wireframe/{flow-slug}.md` (minimal content file, __zero frontmatter__, gộp N screens/flow theo `srs/{feature}-userflow.md` — không có `type:` field trong file; type này chỉ dùng để classify khi cần grep) |
-| `urd` / `brd` / `prd` | per-feature requirements docs (`docs/{feature}/{feature}-{urd,brd,prd}.md`) |
+| `urd` | `docs/{feature}/{feature}-urd.md` — __Usability Requirements Document__ theo CISU-R v0.88 (NIST IR 7432): thông tin tài liệu + xác nhận người dùng · tóm tắt cho lãnh đạo · chi tiết sản phẩm và bối cảnh sử dụng · tiêu chí hiệu quả/hiệu suất/hài lòng kèm giá trị mục tiêu · yêu cầu kiểm thử. Frontmatter có thêm `conformance_level` (1/2/3) — quyết định mục nào bắt buộc. Output của `/urd`. |
+| `brd` / `prd` | per-feature requirements docs (`docs/{feature}/{feature}-{brd,prd}.md`) |
 | `prd-product` | `docs/_product/prd.md` (project-level PRD singleton: pitch/problem/users/value/goals/themes/Feature Map/metrics/constraints/risks/OQ). Frontmatter tối giản `type`/`status`/`updated`/`links` (không `feature` — project-level). Output của `/prd`. |
 | `roadmap` | `docs/_product/roadmap.md` (project-level singleton: Prioritization RICE-lite + Now/Next/Later hoặc theo quý + Dependency Map). Frontmatter `type`/`status`/`updated`/`format`/`links`. Output của `/roadmap`. |
 | `brainstorm` | `docs/{feature}/brainstorms/*.md` |
@@ -191,6 +192,10 @@ Mọi ID trong frontmatter `links:` hoặc body phải tuân format dưới. For
 | Loại | Format | Ví dụ | Scope |
 |------|--------|-------|-------|
 | Business Objective | `BO-{feature}-{NNN}` | `BO-payment-01` | Per-feature, trong `{feature}-brd.md` Mục Business Objectives & Success Measures |
+| User group (URD) | `UG-{NN}` | `UG-01` | Per-feature, trong `{feature}-urd.md` Mục 2.3.2 |
+| User goal (URD) | `UN-{NN}` | `UN-01` | Per-feature, trong `{feature}-urd.md` Mục 2.3.3 |
+| Task scenario (URD) | `TS-{NN}` | `TS-01` | Per-feature, trong `{feature}-urd.md` Mục 2.3.6 |
+| Usability criterion (URD) | `USC-{NN}` | `USC-01` | Per-feature, trong `{feature}-urd.md` Mục 3.3 |
 | PRD Capability | `CAP-{feature}-{NNN}` | `CAP-payment-01` | Per-feature, trong `{feature}-prd.md` Mục Capabilities |
 | Functional Requirement | `FR-{feature}-{NNN}` | `FR-payment-001` | Per-feature, trong `srs/{feature}-spec.md` Mục 2 |
 | Non-Functional Requirement | `NFR-{feature}-{NNN}` | `NFR-payment-001` | Per-feature, trong `srs/{feature}-spec.md` Mục 3 |
@@ -205,6 +210,7 @@ Mọi ID trong frontmatter `links:` hoặc body phải tuân format dưới. For
 
 - __Feature prefix bắt buộc__ cho BO/CAP/FR/NFR/BR/E. Mục đích: tránh collision khi `/gap` cross-feature aggregate (vd `FR-001` ambiguous khi 2 features).
 - __US/AC/UC scope qua path__ (không cần feature prefix trong ID) vì luôn nằm trong folder feature.
+- __UG/UN/TS/USC scope qua path__ (không cần feature prefix) vì luôn nằm trong `{feature}-urd.md`; dùng 2 digit (`01`, `02`) vì số lượng nhỏ. Giữ prefix `UN-*` để chain `UN-* → CAP-* → FR-*` mà `/srs` dùng không bị vỡ.
 - __NNN = 3 digit zero-pad__ cho BO/CAP/FR/NFR/BR/E (vd `001`, `042`). NN cũng OK cho BO/CAP (`01`, `02`) vì thường ít hơn.
 - __CR/D/B prefix date__ vì là sự kiện theo thời gian, ordering theo date.
 - ID không reuse khi delete — luôn increment max + 1.

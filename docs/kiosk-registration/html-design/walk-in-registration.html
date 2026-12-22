@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký khám tại ki-ốt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7;--success:#16A34A;--warning:#F59E0B;--destructive:#DC2626;
+  --bg:#FFFFFF;--surface:#F8FAFC;--text:#0F172A;--text-2:#475569;--border:#E2E8F0;
+  --font-head:"Be Vietnam Pro",system-ui,sans-serif;
+  --font-body:"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E2E8F0;color:var(--text);font:400 24px/1.6 var(--font-body);min-height:100vh;display:flex;padding:32px 0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+h1[tabindex="-1"]:focus{outline:none}
+
+/* Khung ki-ốt 1080x1920 */
+.kiosk{width:1080px;height:1920px;margin:auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;flex:none}
+
+/* Header dùng chung */
+.header{height:136px;flex:none;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+.logo{font:700 36px/1.2 var(--font-head);letter-spacing:.5px}
+.hdr-actions{display:flex;gap:16px}
+.hbtn{min-height:64px;padding:0 24px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:500 24px var(--font-body);display:inline-flex;align-items:center;gap:10px;transition:background-color 180ms,color 180ms}
+.hbtn[aria-pressed="true"]{background:#fff;color:var(--primary)}
+.hbtn:active{background:#0369A1}
+.hbtn .icon{width:28px;height:28px}
+
+/* Vùng màn hình */
+.stage{flex:1;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.screen{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:48px 64px 32px;gap:32px;text-align:center}
+.screen.active{display:flex;animation:scrIn 250ms ease-out}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.screen > *{width:100%;max-width:880px}
+
+.h1{font:700 40px/1.25 var(--font-head);color:var(--text)}
+.label{font:500 24px/1.5 var(--font-body);color:var(--text)}
+.helper{font:400 20px/1.5 var(--font-body);color:var(--text-2)}
+
+/* Icon: stroke đồng nhất, không dùng emoji */
+.icon{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon *{vector-effect:non-scaling-stroke}
+
+/* Nút */
+.btn{min-height:80px;padding:0 40px;border-radius:14px;border:2px solid transparent;font:700 28px/1.3 var(--font-head);display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:background-color 180ms,color 180ms,border-color 180ms;text-align:center}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:active{background:#0369A1}
+.btn-outline{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-outline:active{background:var(--surface)}
+.btn:disabled{background:var(--border);color:var(--text-2);border-color:transparent;cursor:not-allowed}
+.link-back{width:auto;align-self:flex-start;min-height:56px;padding:0 8px;display:inline-flex;align-items:center;gap:8px;color:var(--primary);font:500 24px var(--font-body);border-radius:8px}
+.link-back .icon{width:28px;height:28px}
+
+/* Màn 1a */
+.ripple{width:240px;height:240px;margin:8px auto 0;flex:none}
+.ripple svg{width:240px;height:240px}
+.tap-label{font:700 28px var(--font-head);color:var(--primary);margin-top:-8px}
+.consent{display:flex;align-items:center;gap:20px;min-height:80px;padding:16px 24px;border:2px solid var(--border);border-radius:14px;background:var(--surface);font:500 26px/1.4 var(--font-body);text-align:left;cursor:pointer;transition:border-color 180ms}
+.consent input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.consent .box{width:40px;height:40px;border:2px solid var(--text-2);border-radius:8px;background:#fff;flex:none;position:relative}
+.consent input:checked + .box{background:var(--primary);border-color:var(--primary)}
+.consent input:checked + .box::after{content:"";position:absolute;left:12px;top:5px;width:10px;height:18px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.consent input:focus-visible + .box{outline:3px solid #0284C7;outline-offset:3px}
+.consent-wrap{position:relative;width:100%}
+
+/* Màn 1b */
+.cards{display:flex;flex-direction:column;gap:28px}
+.card{display:flex;align-items:center;gap:32px;min-height:200px;padding:32px 40px;border-radius:20px;background:var(--primary);color:#fff;text-align:left;font:700 34px/1.25 var(--font-head);transition:background-color 180ms;width:100%}
+.card:active{background:#0369A1}
+.card .icon{width:80px;height:80px;color:#fff}
+.card .sub{display:block;font:400 24px/1.4 var(--font-body);margin-top:8px}
+
+/* Màn 2 */
+.reader{display:flex;justify-content:center;color:var(--primary)}
+.reader svg{width:360px;height:240px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.type-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;min-height:184px;border:2px solid var(--border);border-radius:16px;background:var(--surface);font:500 24px/1.35 var(--font-body);text-align:center}
+.type-item .icon{width:64px;height:64px;color:var(--primary)}
+
+/* Màn 3 */
+.field{width:100%;position:relative}
+.idfield{display:block;width:100%;min-height:96px;padding:0 24px;border:2px solid var(--text-2);border-radius:16px;background:#fff;text-align:center;font:700 44px var(--font-head);letter-spacing:4px;color:var(--text)}
+.idfield::placeholder{color:var(--text-2);font-weight:500;letter-spacing:0;font-size:28px}
+.err{display:none;margin-top:12px;font:500 22px/1.4 var(--font-body);color:var(--destructive);text-align:left}
+.field.error .err{display:block}
+.field.error .idfield{border-color:var(--destructive)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.key{min-height:96px;border:2px solid var(--border);border-radius:16px;background:var(--surface);font:700 40px var(--font-head);color:var(--text);transition:background-color 150ms}
+.key:active{background:var(--border)}
+.key-util{font-size:28px}
+.key-enter{background:var(--primary);border-color:var(--primary);color:#fff;font-size:28px}
+.key-enter:active{background:#0369A1}
+
+/* Màn 4 */
+.idcard{display:flex;flex-direction:column;gap:28px;padding:48px 40px;border:2px solid var(--border);border-radius:24px;background:var(--surface);text-align:center}
+.idcard .row{display:flex;flex-direction:column;gap:8px}
+.idcard .lbl{font:500 24px var(--font-body);color:var(--text-2)}
+.idcard .name{font:700 44px/1.2 var(--font-head);color:var(--text)}
+.idcard .year{font:700 120px/1 var(--font-head);color:var(--text)}
+.idcard .idno{font:700 36px/1.2 var(--font-head);color:var(--text);letter-spacing:2px}
+.actions2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.actions2 .btn{padding:0 24px}
+
+/* Màn 5 */
+.prio{display:flex;flex-direction:column;align-items:center;gap:24px;padding:48px 40px;border:2px solid var(--border);border-radius:24px;background:var(--surface)}
+.prio .icon{width:112px;height:112px;color:var(--primary)}
+.prio-txt{font:500 28px/1.5 var(--font-body);color:var(--text)}
+.prio-txt strong{font-family:var(--font-head);font-weight:700}
+
+/* Màn 6 */
+.ok-icon{width:128px;height:128px;color:var(--success)}
+.ticket{border:2px solid var(--border);border-radius:20px;overflow:hidden;background:#fff}
+.ticket-pub{padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.stt{font:700 160px/1 var(--font-head);color:var(--primary)}
+.ticket-cut{border-top:2px dashed var(--border)}
+.ticket-priv{padding:32px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:12px}
+.mask{font:500 28px/1.2 var(--font-body);letter-spacing:4px;color:var(--text-2)}
+.lbl-sm{font:500 24px var(--font-body);color:var(--text-2)}
+.route{display:flex;align-items:center;justify-content:center;gap:16px;min-height:80px;font:500 26px var(--font-body);color:var(--text)}
+.route .icon{width:48px;height:48px;color:var(--primary)}
+
+/* Banner cấp cứu dùng chung */
+.emergency{margin:0 40px 40px;height:104px;flex:none;display:flex;align-items:center;gap:20px;padding:0 32px;border:2px solid var(--destructive);border-radius:18px;background:#fff;text-align:left;font:700 30px/1.2 var(--font-head);color:var(--text);transition:background-color 180ms}
+.emergency:active{background:var(--surface)}
+.emergency .icon{width:56px;height:56px;color:var(--destructive)}
+.emergency .em-txt{flex:1}
+.emergency .em-arrow{width:40px;height:40px;color:var(--text)}
+</style>
+</head>
+<body>
+<div class="kiosk">
+
+  <header class="header">
+    <div class="logo">+ BỆNH VIỆN ĐA KHOA</div>
+    <div class="hdr-actions">
+      <button class="hbtn" type="button" data-lang aria-pressed="true">Việt</button>
+      <button class="hbtn" type="button" data-lang aria-pressed="false">English</button>
+      <button class="hbtn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        Giọng nói
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- Màn 1a: kiosk-welcome-consent -->
+    <section class="screen active" id="s1a" data-screen="kiosk-welcome-consent" aria-labelledby="h-s1a">
+      <h1 class="h1" id="h-s1a" tabindex="-1">Kính chào quý người bệnh</h1>
+      <div class="ripple" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none" stroke="#0284C7" stroke-width="2">
+          <circle cx="120" cy="120" r="116" opacity=".15"/>
+          <circle cx="120" cy="120" r="88" opacity=".3"/>
+          <circle cx="120" cy="120" r="60" opacity=".55"/>
+          <circle cx="120" cy="120" r="32" fill="#0284C7" stroke="none"/>
+        </svg>
+      </div>
+      <p class="tap-label">Chạm để bắt đầu</p>
+      <p class="label">Để tra cứu hồ sơ và in phiếu khám, ki-ốt cần đọc và xử lý thông tin cá nhân của quý khách. Thông tin chỉ dùng cho việc khám chữa bệnh theo quy định.</p>
+      <div class="consent-wrap">
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span class="box" aria-hidden="true"></span>
+          <span>Tôi đồng ý xử lý dữ liệu cá nhân theo quy định</span>
+        </label>
+      </div>
+      <button class="btn btn-primary" id="btnConsent" type="button" disabled onclick="go('s1b')">Tiếp tục</button>
+      <p class="helper">Cần hỗ trợ? Mời đến quầy tiếp đón.</p>
+    </section>
+
+    <!-- Màn 1b: kiosk-welcome-options -->
+    <section class="screen" id="s1b" data-screen="kiosk-welcome-options" aria-labelledby="h-s1b">
+      <button class="link-back" type="button" onclick="go('s1a')">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Xem lại thông tin đồng ý
+      </button>
+      <h1 class="h1" id="h-s1b" tabindex="-1">Quý khách cần làm gì hôm nay?</h1>
+      <div class="cards">
+        <button class="card" type="button" onclick="go('s2')">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>
+          <span>Lấy số khám<span class="sub">(Chưa đặt lịch)</span></span>
+        </button>
+        <button class="card" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <span>Đã đặt lịch hẹn trước</span>
+        </button>
+        <button class="card" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg>
+          <span>Đăng ký cho nhóm gia đình</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn 2: kiosk-identify -->
+    <section class="screen" id="s2" data-screen="kiosk-identify" aria-labelledby="h-s2">
+      <h1 class="h1" id="h-s2" tabindex="-1">Đưa giấy tờ vào đầu đọc</h1>
+      <div class="reader" aria-hidden="true">
+        <svg viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="20" width="320" height="200" rx="24"/>
+          <path d="M110 150h140"/>
+          <rect x="120" y="50" width="120" height="76" rx="10"/>
+          <circle cx="300" cy="60" r="8"/>
+        </svg>
+      </div>
+      <ul class="types" style="list-style:none">
+        <li class="type-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="10" width="4" height="3" rx="0.5"/><path d="M14 11h4M14 14h3"/></svg>
+          <span>Căn cước gắn chip</span>
+        </li>
+        <li class="type-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h1v1M18 18h3v3h-3z"/></svg>
+          <span>Mã QR VssID / VNeID</span>
+        </li>
+        <li class="type-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M6 5v14M8 5v14M11 5v14M14 5v14M16 5v14M19 5v14M21 5v14"/></svg>
+          <span>Mã vạch thẻ BHYT</span>
+        </li>
+        <li class="type-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+          <span>Nhập tay</span>
+        </li>
+      </ul>
+      <button class="btn btn-outline" type="button" onclick="go('s3')">Nhập tay</button>
+      <button class="link-back" type="button" onclick="go('s1b')">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Quay lại
+      </button>
+    </section>
+
+    <!-- Màn 3: kiosk-identify-manual -->
+    <section class="screen" id="s3" data-screen="kiosk-identify-manual" aria-labelledby="h-s3">
+      <h1 class="h1" id="h-s3" tabindex="-1">Nhập số định danh</h1>
+      <p class="label" id="lbl-s3">Nhập số định danh cá nhân hoặc mã thẻ BHYT</p>
+      <div class="field" id="field">
+        <input id="idInput" class="idfield" type="text" readonly inputmode="none" aria-labelledby="lbl-s3" placeholder="Nhập số tại đây">
+        <p class="err" role="alert">Số không đúng định dạng (10, 12 hoặc 15 ký tự)</p>
+      </div>
+      <div class="keypad">
+        <button class="key" type="button" data-k="1">1</button>
+        <button class="key" type="button" data-k="2">2</button>
+        <button class="key" type="button" data-k="3">3</button>
+        <button class="key" type="button" data-k="4">4</button>
+        <button class="key" type="button" data-k="5">5</button>
+        <button class="key" type="button" data-k="6">6</button>
+        <button class="key" type="button" data-k="7">7</button>
+        <button class="key" type="button" data-k="8">8</button>
+        <button class="key" type="button" data-k="9">9</button>
+        <button class="key key-util" type="button" data-k="del">Xóa</button>
+        <button class="key" type="button" data-k="0">0</button>
+        <button class="key key-enter" type="button" data-k="enter">Nhập</button>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="go('s4')">Tiếp tục</button>
+      <button class="link-back" type="button" onclick="go('s2')">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Quay lại
+      </button>
+    </section>
+
+    <!-- Màn 4: kiosk-confirm-identity -->
+    <section class="screen" id="s4" data-screen="kiosk-confirm-identity" aria-labelledby="h-s4">
+      <h1 class="h1" id="h-s4" tabindex="-1">Quý khách có phải là người này?</h1>
+      <article class="idcard">
+        <div class="row">
+          <span class="lbl">Họ và tên</span>
+          <span class="name">NGUYỄN VĂN A</span>
+        </div>
+        <div class="row">
+          <span class="lbl">Năm sinh</span>
+          <span class="year">1948</span>
+        </div>
+        <div class="row">
+          <span class="lbl">Số định danh</span>
+          <span class="idno">0123****8901</span>
+        </div>
+      </article>
+      <div class="actions2">
+        <button class="btn btn-primary" type="button" onclick="go('s5')">Đúng là tôi</button>
+        <button class="btn btn-outline" type="button" onclick="go('s2')">Không phải tôi (Quét lại)</button>
+      </div>
+    </section>
+
+    <!-- Màn 5: kiosk-priority -->
+    <section class="screen" id="s5" data-screen="kiosk-priority" aria-labelledby="h-s5">
+      <h1 class="h1" id="h-s5" tabindex="-1">Diện ưu tiên khám</h1>
+      <article class="prio">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <p class="prio-txt">Hệ thống tự nhận diện: <strong>Người cao tuổi (≥75 tuổi)</strong></p>
+      </article>
+      <button class="btn btn-primary" type="button" onclick="go('s6')">Đúng vậy, tiếp tục</button>
+      <button class="link-back" type="button" onclick="go('s4')">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Quay lại
+      </button>
+    </section>
+
+    <!-- Màn 6: ticket-printed -->
+    <section class="screen" id="s6" data-screen="ticket-printed" aria-labelledby="h-s6">
+      <svg class="icon ok-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+      <h1 class="h1" id="h-s6" tabindex="-1">Đã in phiếu khám của quý khách</h1>
+      <article class="ticket">
+        <div class="ticket-pub">
+          <span class="lbl-sm">Số thứ tự</span>
+          <span class="stt">045</span>
+        </div>
+        <div class="ticket-cut" aria-hidden="true"></div>
+        <div class="ticket-priv">
+          <span class="lbl-sm">Thông tin người bệnh</span>
+          <span class="mask">••••••••••••</span>
+          <span class="mask">••••••••</span>
+        </div>
+      </article>
+      <div class="route">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>Chỉ đường đến khu khám</span>
+      </div>
+      <div class="actions2">
+        <button class="btn btn-primary" type="button" onclick="finish()">Hoàn tất</button>
+        <button class="btn btn-outline" type="button" onclick="go('s1b')">Đăng ký thêm cho người thân</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Banner cấp cứu dùng chung -->
+  <div class="emergency" role="note">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>
+    <span class="em-txt">Trường hợp cấp cứu — đi thẳng lối này</span>
+    <svg class="icon em-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </div>
+
+</div>
+
+<script>
+// Chuyển màn: ẩn/hiện section theo class .active
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.toggle('active', s.id === id);
+  });
+  var h = document.querySelector('#' + id + ' h1');
+  if (h) h.focus({preventScroll:true});
+}
+
+// Checkbox đồng ý mở nút Tiếp tục
+var consent = document.getElementById('consent');
+var btnConsent = document.getElementById('btnConsent');
+consent.addEventListener('change', function(){ btnConsent.disabled = !consent.checked; });
+
+// Chọn ngôn ngữ (chỉ đổi trạng thái hiển thị)
+document.querySelectorAll('[data-lang]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('[data-lang]').forEach(function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+  });
+});
+
+// Bàn phím số ảo (Màn 3)
+var idInput = document.getElementById('idInput');
+var field = document.getElementById('field');
+function press(k){
+  if (k === 'del') { idInput.value = idInput.value.slice(0, -1); }
+  else if (k === 'enter') { go('s4'); }
+  else if (idInput.value.length < 15) { idInput.value += k; }
+  field.classList.remove('error');
+}
+document.querySelectorAll('.key').forEach(function(k){
+  k.addEventListener('click', function(){ press(k.dataset.k); });
+});
+document.addEventListener('keydown', function(e){
+  if (!document.getElementById('s3').classList.contains('active')) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') press('del');
+  else if (e.key === 'Enter') press('enter');
+});
+
+// Hoàn tất: đưa demo về đầu để lặp lại
+function finish(){
+  consent.checked = false;
+  btnConsent.disabled = true;
+  idInput.value = '';
+  go('s1a');
+}
+</script>
+</body>
+</html>

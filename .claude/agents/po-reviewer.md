@@ -2,7 +2,8 @@
 name: po-reviewer
 description: Product Owner reviewer. Reviews business value, scope creep, prioritization (P0/P1/P2 sanity), ROI alignment. Agent hỏi "but does this earn its complexity?"
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # Product Owner Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

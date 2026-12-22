@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ki-ốt đăng ký khám - Offline fallback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7;
+  --success:#16A34A;
+  --warning:#F59E0B;
+  --destructive:#DC2626;
+  --bg:#FFFFFF;
+  --surface:#F8FAFC;
+  --text:#0F172A;
+  --text-2:#475569;
+  --border:#E2E8F0;
+  --page:#E2E8F0;
+  --font-head:"Be Vietnam Pro","Noto Sans",system-ui,sans-serif;
+  --font-body:"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--text);font-family:var(--font-body);font-weight:400}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 0 48px;background:var(--page)}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+button{font-family:inherit}
+svg{display:block}
+svg *{vector-effect:non-scaling-stroke}
+
+/* Demo bar (ngoài khung kiosk) */
+.demo-bar{width:1080px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;font-size:18px;color:var(--text-2)}
+.demo-bar strong{color:var(--text);font-family:var(--font-head);font-weight:600}
+.demo-btn{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--primary);color:#FFFFFF;font-size:18px;font-weight:500;cursor:pointer}
+
+/* Khung kiosk 1080x1920 */
+.frame{width:1080px;height:1920px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+/* Header chung */
+.hdr{height:120px;flex:none;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:var(--bg)}
+.brand{font-family:var(--font-head);font-weight:700;font-size:30px;letter-spacing:.02em;color:var(--text)}
+.hdr-right{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:2px solid var(--border);border-radius:12px;overflow:hidden}
+.lang button{min-height:56px;padding:0 22px;font-size:24px;font-weight:500;background:var(--bg);color:var(--text-2);border:0;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--primary);color:#FFFFFF}
+.voice{min-height:56px;display:flex;align-items:center;gap:10px;padding:0 22px;border:2px solid var(--border);border-radius:12px;background:var(--bg);font-size:24px;font-weight:500;color:var(--text);cursor:pointer}
+.voice svg{width:28px;height:28px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Vùng nội dung */
+.content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 96px;text-align:center}
+.screen{width:100%;display:flex;flex-direction:column;align-items:center;gap:32px}
+.screen[hidden]{display:none}
+
+.icon-wrap{width:136px;height:136px;border-radius:50%;background:var(--warning);display:flex;align-items:center;justify-content:center}
+.icon-wrap svg{width:72px;height:72px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.h1{font-family:var(--font-head);font-weight:700;font-size:40px;line-height:1.25;color:var(--text);max-width:860px}
+.lead{font-size:28px;line-height:1.5;color:var(--text);max-width:820px}
+.helper{font-size:22px;line-height:1.4;color:var(--text-2)}
+
+/* Biến thể 38a: phiếu tạm */
+.ticket{position:relative;width:600px;padding:40px 48px 40px;background:var(--surface);border:2px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--bg);border:2px solid var(--border)}
+.ticket::before{left:-24px}
+.ticket::after{right:-24px}
+.ticket-tag{font-family:var(--font-head);font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--text-2);padding-bottom:16px;border-bottom:2px dashed var(--border);width:100%}
+.ticket-code{font-family:var(--font-head);font-weight:700;font-size:80px;line-height:1.1;letter-spacing:.04em;color:var(--text);white-space:nowrap}
+
+/* Biến thể 38b: mã tra cứu cỡ lớn */
+.code-box{width:100%;max-width:888px;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.code-xl{font-family:var(--font-head);font-weight:700;font-size:96px;line-height:1;letter-spacing:.04em;color:var(--text);white-space:nowrap}
+
+/* Nút */
+.btn{min-height:72px;padding:0 40px;border-radius:12px;border:2px solid var(--primary);background:var(--bg);color:var(--primary);font-family:var(--font-head);font-weight:700;font-size:26px;cursor:pointer}
+
+/* Banner cấp cứu chung */
+.banner{margin:0 48px 40px;min-height:120px;flex:none;display:flex;align-items:center;gap:24px;padding:24px 32px;background:var(--destructive);color:#FFFFFF;border-radius:16px;font-size:24px;line-height:1.4}
+.banner svg{width:48px;height:48px;flex:none;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.banner strong{font-family:var(--font-head);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span>Demo màn 38 · <strong id="variantName">38a - In được</strong></span>
+  <button type="button" class="demo-btn" id="toggleVariant">Xem biến thể 38b - Không in được</button>
+</div>
+
+<main class="frame">
+
+  <header class="hdr">
+    <div class="brand">+ BỆNH VIỆN ĐA KHOA</div>
+    <div class="hdr-right">
+      <div class="lang" role="group" aria-label="Ngôn ngữ">
+        <button type="button" aria-pressed="true">Việt</button>
+        <button type="button" aria-pressed="false">English</button>
+      </div>
+      <button type="button" class="voice">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        Giọng nói
+      </button>
+    </div>
+  </header>
+
+  <section class="content">
+
+    <!-- Màn 38a: phiếu tạm, in được -->
+    <article class="screen" id="v38a" aria-labelledby="h38a">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <line x1="2" y1="2" x2="22" y2="22"/>
+          <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+          <path d="M2 8.8a15 15 0 0 1 4.2-2.8"/>
+          <path d="M22 8.8a15 15 0 0 0-8.2-3.7"/>
+          <path d="M5 12.9a10 10 0 0 1 5.2-2.7"/>
+          <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+      </div>
+      <h1 class="h1" id="h38a">Hệ thống đang gặp sự cố tạm thời - không phải lỗi của quý khách</h1>
+      <div class="ticket" role="img" aria-label="Phiếu tạm, mã tra cứu TC-88291">
+        <div class="ticket-tag">PHIẾU TẠM</div>
+        <div class="ticket-code">TC-88291</div>
+        <div class="helper">Mã tra cứu</div>
+      </div>
+      <p class="lead">Mời mang phiếu này tới quầy tiếp đón.</p>
+      <button type="button" class="btn">Về màn hình chính</button>
+    </article>
+
+    <!-- Màn 38b: máy in hỏng, mã tra cứu cỡ lớn -->
+    <article class="screen" id="v38b" aria-labelledby="h38b" hidden>
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <line x1="2" y1="2" x2="22" y2="22"/>
+          <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+          <path d="M2 8.8a15 15 0 0 1 4.2-2.8"/>
+          <path d="M22 8.8a15 15 0 0 0-8.2-3.7"/>
+          <path d="M5 12.9a10 10 0 0 1 5.2-2.7"/>
+          <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+      </div>
+      <h1 class="h1" id="h38b">Hệ thống đang gặp sự cố tạm thời - không phải lỗi của quý khách</h1>
+      <div class="code-box" role="img" aria-label="Mã tra cứu TC-88291">
+        <div class="helper">Mã tra cứu</div>
+        <div class="code-xl">TC-88291</div>
+      </div>
+      <p class="lead">Máy in đang gặp sự cố, mời ghi lại hoặc chụp ảnh mã này và mang tới quầy tiếp đón.</p>
+      <button type="button" class="btn">Về màn hình chính</button>
+    </article>
+
+  </section>
+
+  <aside class="banner" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 7v10M7 12h10"/>
+    </svg>
+    <div><strong>Trường hợp cấp cứu:</strong> đến ngay khu Cấp cứu hoặc gọi <strong>115</strong>. Không cần đăng ký khám tại ki-ốt.</div>
+  </aside>
+
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('toggleVariant');
+  var a = document.getElementById('v38a');
+  var b = document.getElementById('v38b');
+  var name = document.getElementById('variantName');
+  var showingA = true;
+
+  function render() {
+    a.hidden = !showingA;
+    b.hidden = showingA;
+    name.textContent = showingA ? '38a - In được' : '38b - Không in được';
+    btn.textContent = showingA ? 'Xem biến thể 38b - Không in được' : 'Xem biến thể 38a - In được';
+  }
+
+  btn.addEventListener('click', function () {
+    showingA = !showingA;
+    render();
+  });
+
+  var langBtns = document.querySelectorAll('.lang button');
+  langBtns.forEach(function (x) {
+    x.addEventListener('click', function () {
+      langBtns.forEach(function (y) {
+        y.setAttribute('aria-pressed', y === x ? 'true' : 'false');
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

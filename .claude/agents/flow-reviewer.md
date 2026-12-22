@@ -2,7 +2,8 @@
 name: flow-reviewer
 description: UX flow reviewer (persona "UX_Reviewer") cho /user-flow (review flow TRƯỚC khi ghi userflow.md) và /gap (soi luồng thiếu trên TOÀN feature đã có tài liệu). Bắt thiếu nhánh, dead-end, màn hình thiếu, case happy/error/edge chưa phủ, chia flow sai. Trả findings kèm trích dẫn nguồn.
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 expertise: [user-flow, case-coverage, screen-inventory, flow-grouping, error-edge-states]
 review_targets: [srs-userflow, use-case, srs, screen]
 output_format: structured-findings-v1

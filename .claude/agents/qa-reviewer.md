@@ -2,7 +2,8 @@
 name: qa-reviewer
 description: QA Lead reviewer. Reviews acceptance criteria for testability, test coverage gaps, missing scenarios. Agent convert spec into "would I be able to test this?"
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # QA Lead Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

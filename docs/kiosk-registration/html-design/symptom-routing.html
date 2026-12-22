@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ki-ốt đăng ký khám — Chọn triệu chứng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7; --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --bg:#FFFFFF; --bg-2:#F8FAFC; --text:#0F172A; --text-2:#475569; --border:#E2E8F0;
+  --s:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+body{
+  min-height:100vh;background:#E2E8F0;color:var(--text);
+  font-family:"Noto Sans",system-ui,sans-serif;font-size:24px;line-height:1.4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px;
+}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Demo toolbar (ngoài khung) */
+.demo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:calc(1080px*var(--s))}
+.demo-lbl{font-size:18px;color:var(--text-2);align-self:center;margin-right:8px}
+.demo button{font:500 18px "Noto Sans",sans-serif;color:var(--text);background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.demo button:hover{background:var(--bg-2);border-color:var(--primary)}
+.demo button[aria-current="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Khung 1080x1920 */
+.wrap{width:calc(1080px*var(--s));height:calc(1920px*var(--s));position:relative}
+.frame{
+  position:absolute;top:0;left:0;width:1080px;height:1920px;transform:scale(var(--s));transform-origin:0 0;
+  background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 24px rgba(15,23,42,.08);
+}
+.hdr{flex:none;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--border)}
+.brand{font:700 32px/1 "Be Vietnam Pro",sans-serif;color:var(--text);letter-spacing:.2px}
+.hdr-r{display:flex;align-items:center;gap:16px}
+.lang{display:flex;gap:8px}
+.btn-sm,.lang button,.voice{
+  height:56px;border:2px solid var(--border);background:#fff;color:var(--text-2);border-radius:12px;
+  font:500 24px "Noto Sans",sans-serif;padding:0 18px;cursor:pointer;
+  transition:background-color .15s,color .15s,border-color .15s;display:flex;align-items:center;gap:10px;
+}
+.lang button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.voice svg{width:32px;height:32px;color:var(--primary)}
+.voice:hover,.lang button:hover{background:var(--bg-2)}
+.lang button[aria-pressed="true"]:hover{background:#0369A1}
+
+.stage{position:relative;flex:1;overflow:hidden}
+.screen{
+  position:absolute;inset:0;padding:48px;display:flex;flex-direction:column;gap:32px;
+  opacity:0;visibility:hidden;transform:translateX(24px);
+  transition:opacity .25s ease,transform .25s ease,visibility .25s;
+}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.title{font:700 40px/1.25 "Be Vietnam Pro",sans-serif;color:var(--text)}
+.helper{font-size:22px;color:var(--text-2);line-height:1.45}
+.stack{display:flex;flex-direction:column;gap:24px}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+.card{
+  background:#fff;border:2px solid var(--border);border-radius:20px;min-height:200px;width:100%;
+  display:flex;align-items:center;gap:32px;padding:32px;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;transition:background-color .15s,border-color .15s;
+}
+.card:hover{background:var(--bg-2);border-color:var(--primary)}
+.card .ico{width:96px;height:96px;color:var(--primary)}
+.card .lbl{font:600 36px/1.2 "Be Vietnam Pro",sans-serif;color:var(--text)}
+.tile{flex-direction:column;justify-content:center;text-align:center;min-height:280px;gap:24px;padding:32px 24px}
+.tile .ico{width:88px;height:88px}
+.tile .lbl{font:600 32px/1.2 "Be Vietnam Pro",sans-serif}
+
+.btn{
+  min-height:80px;width:100%;padding:0 32px;border-radius:16px;border:2px solid transparent;cursor:pointer;
+  font:700 28px "Be Vietnam Pro",sans-serif;display:flex;align-items:center;justify-content:center;gap:16px;
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+.btn svg{width:36px;height:36px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#0369A1}
+.btn-outline{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-outline:hover{background:var(--bg-2)}
+.btn-quiet{background:#fff;color:var(--text-2);border-color:var(--border);font-weight:600;font-size:26px}
+.btn-quiet:hover{background:var(--bg-2)}
+
+.hot{cursor:pointer}
+.hot .hit{fill:transparent}
+.hot .ring{fill:rgba(2,132,199,.10);stroke:var(--primary);stroke-width:3;transition:fill .15s}
+.hot:hover .ring{fill:rgba(2,132,199,.25)}
+.hot:focus-visible{outline:none}
+.hot:focus-visible .ring{stroke-width:5}
+.hot text{font:600 26px "Be Vietnam Pro",sans-serif;fill:var(--text)}
+.leader{stroke:#94A3B8;stroke-width:2}
+
+.q-box{border:2px solid var(--border);background:var(--bg-2);border-radius:20px;padding:40px}
+.q-text{font:700 36px/1.35 "Be Vietnam Pro",sans-serif}
+.note{display:flex;gap:16px;align-items:flex-start;border-left:6px solid var(--warning);background:var(--bg-2);padding:24px 28px;border-radius:12px}
+.note svg{width:40px;height:40px;color:var(--warning)}
+
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.alert-ico{width:180px;height:180px;color:var(--danger)}
+.title-danger{color:var(--danger)}
+.route{border:2px solid var(--danger);border-radius:20px;padding:40px;width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;background:#fff}
+.route svg{width:160px;height:160px;color:var(--danger);stroke-width:2}
+.route .dest{font:700 40px "Be Vietnam Pro",sans-serif;color:var(--text)}
+
+.room{border:2px solid var(--border);border-radius:24px;padding:48px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.room .no{font:700 200px/1 "Be Vietnam Pro",sans-serif;color:var(--primary)}
+.room .floor{font:700 56px/1.2 "Be Vietnam Pro",sans-serif}
+.badge{display:flex;align-items:center;gap:12px;color:var(--success);font-weight:500;font-size:24px}
+.badge svg{width:36px;height:36px;color:var(--success);stroke-width:2.25}
+.plan{width:100%;max-width:560px;height:auto;margin-top:16px}
+.plan .hl{fill:rgba(2,132,199,.15);stroke:var(--primary);stroke-width:3}
+.plan .pl{fill:none;stroke:var(--text-2);stroke-width:2}
+.plan text{font:600 22px "Be Vietnam Pro",sans-serif;fill:var(--text-2)}
+.plan .hl-t{fill:var(--primary);font-size:26px}
+
+.toast{position:absolute;left:50%;bottom:200px;transform:translateX(-50%);background:var(--text);color:#fff;padding:20px 32px;border-radius:12px;font-size:24px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* Banner cấp cứu dùng chung */
+.banner{
+  flex:none;height:150px;margin:0 48px 40px;border:2px solid var(--danger);border-radius:16px;background:#fff;
+  display:flex;align-items:center;gap:24px;padding:0 32px;cursor:pointer;font:inherit;color:var(--text);text-align:left;
+  transition:background-color .15s;
+}
+.banner:hover{background:#FEF2F2}
+.banner .plus{width:56px;height:56px;color:var(--danger);stroke-width:2}
+.banner .txt{flex:1;font:600 30px/1.3 "Be Vietnam Pro",sans-serif}
+.banner .arr{width:44px;height:44px;color:var(--danger);stroke-width:2.25}
+
+@media (prefers-reduced-motion:reduce){.screen,.card,.btn,.hot .ring{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="demo" aria-label="Điều hướng demo">
+  <span class="demo-lbl">Demo luồng:</span>
+  <button type="button" data-go="s7" aria-current="true">7 Khám cho ai</button>
+  <button type="button" data-go="s8">8 Vùng cơ thể</button>
+  <button type="button" data-go="s9">9 Triệu chứng</button>
+  <button type="button" data-go="s10">10 Còn mơ hồ</button>
+  <button type="button" data-go="s11">11 Cấp cứu</button>
+  <button type="button" data-go="s12">12 Phòng gợi ý</button>
+</nav>
+
+<div class="wrap" id="wrap">
+<div class="frame" id="frame">
+
+  <header class="hdr">
+    <div class="brand">+ BỆNH VIỆN ĐA KHOA</div>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Ngôn ngữ">
+        <button type="button" aria-pressed="true">Việt</button>
+        <button type="button" aria-pressed="false">English</button>
+      </div>
+      <button class="voice" type="button" aria-label="Giọng nói">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        Giọng nói
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- Màn 7: symptom-who -->
+    <section class="screen active" id="s7" aria-labelledby="t7">
+      <h1 class="title" id="t7">Khám cho ai?</h1>
+      <div class="stack">
+        <button class="card" type="button" data-go="s8">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+          <span class="lbl">Người lớn</span>
+        </button>
+        <button class="card" type="button" data-go="s8">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M8 21v-4a4 4 0 0 1 8 0v4"/></svg>
+          <span class="lbl">Trẻ em</span>
+        </button>
+        <button class="card" type="button" data-go="s8">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-7c0-3 1.5-5 4-5s4 2 4 5v7"/></svg>
+          <span class="lbl">Phụ nữ mang thai</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn 8: symptom-body -->
+    <section class="screen" id="s8" aria-labelledby="t8">
+      <h1 class="title" id="t8">Chạm vùng cơ thể đang đau</h1>
+      <p class="helper">Chạm vào vị trí bạn đang khó chịu để tiếp tục.</p>
+      <div class="grow" style="align-items:center">
+        <svg viewBox="0 0 420 600" style="height:900px;width:auto;stroke:#475569;stroke-width:3" aria-label="Hình người minh họa">
+          <circle cx="150" cy="60" r="42"/>
+          <path d="M125 108 H175 L222 146 L236 296 L218 300 L200 192 L200 330 L212 560 L192 562 L150 388 L108 562 L88 560 L100 330 L100 192 L82 300 L64 296 L78 146 Z"/>
+          <line class="leader" x1="184" y1="60" x2="280" y2="60"/>
+          <line class="leader" x1="180" y1="170" x2="280" y2="170"/>
+          <line class="leader" x1="180" y1="260" x2="280" y2="260"/>
+          <line class="leader" x1="262" y1="298" x2="280" y2="298"/>
+          <line class="leader" x1="236" y1="460" x2="280" y2="460"/>
+          <g class="hot" role="button" tabindex="0" data-go="s9" aria-label="Đầu">
+            <circle class="hit" cx="150" cy="60" r="44"/><circle class="ring" cx="150" cy="60" r="30"/><text x="290" y="68">Đầu</text>
+          </g>
+          <g class="hot" role="button" tabindex="0" data-go="s9" aria-label="Ngực">
+            <circle class="hit" cx="150" cy="170" r="44"/><circle class="ring" cx="150" cy="170" r="30"/><text x="290" y="178">Ngực</text>
+          </g>
+          <g class="hot" role="button" tabindex="0" data-go="s9" aria-label="Bụng">
+            <circle class="hit" cx="150" cy="260" r="44"/><circle class="ring" cx="150" cy="260" r="30"/><text x="290" y="268">Bụng</text>
+          </g>
+          <g class="hot" role="button" tabindex="0" data-go="s9" aria-label="Tay">
+            <circle class="hit" cx="230" cy="298" r="40"/><circle class="ring" cx="230" cy="298" r="28"/><text x="290" y="306">Tay</text>
+          </g>
+          <g class="hot" role="button" tabindex="0" data-go="s9" aria-label="Chân">
+            <circle class="hit" cx="206" cy="460" r="44"/><circle class="ring" cx="206" cy="460" r="30"/><text x="290" y="468">Chân</text>
+          </g>
+        </svg>
+      </div>
+      <button class="btn btn-quiet" type="button" data-go="s7">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Quay lại
+      </button>
+    </section>
+
+    <!-- Màn 9: symptom-pick -->
+    <section class="screen" id="s9" aria-labelledby="t9">
+      <h1 class="title" id="t9">Chọn triệu chứng chính</h1>
+      <div class="grid2">
+        <button class="card tile" type="button" data-go="s12">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>
+          <span class="lbl">Đau đầu</span>
+        </button>
+        <button class="card tile" type="button" data-go="s12">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v10.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>
+          <span class="lbl">Sốt</span>
+        </button>
+        <button class="card tile" type="button" data-go="s12">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 15h15a3 3 0 1 1-3 3"/></svg>
+          <span class="lbl">Ho</span>
+        </button>
+        <button class="card tile" type="button" data-go="s12">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12a4 4 0 0 0 8 0"/></svg>
+          <span class="lbl">Đau bụng</span>
+        </button>
+      </div>
+      <div class="grow" style="justify-content:flex-end">
+        <button class="btn btn-outline" type="button" data-go="s12">Không có mục nào khớp</button>
+        <button class="btn btn-quiet" type="button" data-go="s8">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Quay lại
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn 10: symptom-followup (truy cập qua thanh demo) -->
+    <section class="screen" id="s10" aria-labelledby="t10">
+      <h1 class="title" id="t10">Triệu chứng còn chưa rõ, mời trả lời thêm</h1>
+      <div class="q-box">
+        <p class="q-text">Có kèm theo sốt cao trên 38.5 độ không?</p>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>
+        <p class="helper" style="font-size:24px;color:var(--text)">Trả lời để chúng tôi gợi ý đúng phòng khám cho quý khách.</p>
+      </div>
+      <div class="grow" style="justify-content:flex-end">
+        <div class="row2">
+          <button class="btn btn-primary" type="button" data-go="s12">Có</button>
+          <button class="btn btn-outline" type="button" data-go="s12">Không</button>
+        </div>
+        <button class="btn btn-quiet" type="button" data-go="s9">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Quay lại
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn 11: symptom-emergency -->
+    <section class="screen" id="s11" aria-labelledby="t11">
+      <div class="grow center" style="justify-content:center">
+        <svg class="alert-ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+        <h1 class="title title-danger" id="t11">Cần cấp cứu ngay</h1>
+        <p class="helper" style="font-size:30px;color:var(--text)">Điều dưỡng đang được báo tới hỗ trợ quý khách.</p>
+        <div class="route">
+          <span class="dest">Khoa Cấp cứu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+      <button class="btn btn-quiet" type="button" data-go="s9">Chạm nhầm, không phải trường hợp cấp cứu</button>
+    </section>
+
+    <!-- Màn 12: room-suggested -->
+    <section class="screen" id="s12" aria-labelledby="t12">
+      <h1 class="title" id="t12">Phòng khám được gợi ý</h1>
+      <div class="room">
+        <span class="helper">Số phòng</span>
+        <span class="no">12</span>
+        <span class="floor">Tầng 2</span>
+        <svg class="plan" viewBox="0 0 320 200" aria-label="Sơ đồ tầng 2">
+          <rect x="4" y="4" width="312" height="192" class="pl"/>
+          <rect x="20" y="20" width="90" height="70" class="pl"/>
+          <rect x="120" y="20" width="80" height="70" class="pl"/>
+          <rect x="210" y="20" width="90" height="70" class="hl"/>
+          <rect x="20" y="110" width="130" height="70" class="pl"/>
+          <rect x="160" y="110" width="140" height="70" class="pl"/>
+          <text x="255" y="62" class="hl-t" text-anchor="middle">12</text>
+          <circle cx="255" cy="88" r="0" />
+        </svg>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+          Gợi ý theo triệu chứng quý khách đã chọn
+        </div>
+      </div>
+      <div class="grow" style="justify-content:flex-end">
+        <button class="btn btn-primary" type="button" id="confirm">Đúng phòng này</button>
+        <button class="btn btn-outline" type="button" data-go="s8">Chọn lại</button>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="banner" type="button" data-go="s11">
+    <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10"/><path d="M7 12h10"/></svg>
+    <span class="txt">Trường hợp cấp cứu — đi thẳng lối này</span>
+    <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã ghi nhận phòng khám</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var screens = document.querySelectorAll('.screen');
+  var demoBtns = document.querySelectorAll('.demo button');
+
+  function show(id){
+    screens.forEach(function(s){ s.classList.toggle('active', s.id === id); });
+    demoBtns.forEach(function(b){ b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false'); });
+  }
+
+  document.addEventListener('click', function(e){
+    var lang = e.target.closest('[aria-pressed]');
+    if (lang && lang.parentElement.classList.contains('lang')) {
+      lang.parentElement.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b === lang ? 'true' : 'false'); });
+      return;
+    }
+    var el = e.target.closest('[data-go]');
+    if (el) { show(el.dataset.go); return; }
+    if (e.target.closest('#confirm')) {
+      var t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(function(){ t.classList.remove('show'); }, 1800);
+    }
+  });
+
+  // Phím Enter/Space cho vùng chạm SVG (không phải button)
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-go') && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      show(e.target.dataset.go);
+    }
+  });
+
+  // Co khung 1080x1920 vừa màn hình xem (không phóng to quá 1)
+  function fit(){
+    var s = Math.min((window.innerWidth - 32) / 1080, (window.innerHeight - 140) / 1920, 1);
+    document.documentElement.style.setProperty('--s', Math.max(s, 0.2).toFixed(4));
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

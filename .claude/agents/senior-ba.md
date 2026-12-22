@@ -2,7 +2,8 @@
 name: senior-ba
 description: Senior Business Analyst với 8+ năm enterprise software/fintech/SaaS. Reviews for completeness, edge case coverage, requirement clarity, ambiguity. Agent bắt "but what if" scenarios.
 tools: Read, Grep, Glob
-model: opus
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # Senior BA Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

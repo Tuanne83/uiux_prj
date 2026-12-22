@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ki-ốt đăng ký khám: hi-entitlement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7;
+  --success:#16A34A;
+  --warning:#F59E0B;
+  --destructive:#DC2626;
+  --bg:#FFFFFF;
+  --bg-sub:#F8FAFC;
+  --text:#0F172A;
+  --text-2:#475569;
+  --border:#E2E8F0;
+  --page:#E2E8F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--page);
+  color:var(--text);
+  font-family:'Noto Sans',system-ui,sans-serif;
+  font-size:24px;
+  min-height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  padding:40px 0;
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Khung kiosk 1080x1920 ===== */
+.kiosk{
+  width:1080px;height:1920px;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  box-shadow:0 1px 3px rgba(15,23,42,.08);
+}
+
+/* ===== Header ===== */
+.hdr{
+  flex:none;height:128px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;border-bottom:1px solid var(--border);
+}
+.brand{font:700 36px/1 'Be Vietnam Pro',sans-serif;color:var(--text);letter-spacing:.2px}
+.brand .plus{color:var(--primary)}
+.tools{display:flex;align-items:center;gap:16px}
+.lang,.voice{
+  min-height:64px;padding:0 20px;border-radius:12px;
+  border:2px solid var(--border);background:var(--bg);
+  font:500 24px 'Noto Sans',sans-serif;color:var(--text-2);
+  display:inline-flex;align-items:center;gap:10px;
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.lang[aria-pressed="true"]{border-color:var(--primary);color:var(--primary);background:var(--bg-sub)}
+.voice svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Main & màn hình ===== */
+.main{flex:1;position:relative;overflow:hidden}
+.screen{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  padding:48px 96px;gap:32px;text-align:center;
+}
+.screen.active{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.col{width:100%;max-width:800px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.title{font:700 40px/1.3 'Be Vietnam Pro',sans-serif;color:var(--text)}
+.lead{font:400 28px/1.5 'Noto Sans',sans-serif;color:var(--text-2)}
+.helper{font:400 20px/1.5 'Noto Sans',sans-serif;color:var(--text-2)}
+.big{font:700 64px/1.2 'Be Vietnam Pro',sans-serif;color:var(--text);letter-spacing:1px}
+
+/* Icon tròn */
+.ico{
+  width:200px;height:200px;flex:none;border-radius:50%;
+  background:var(--bg-sub);border:2px solid var(--border);
+  display:grid;place-items:center;color:var(--primary);
+}
+.ico svg{width:104px;height:104px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.is-success{color:var(--success);border:3px solid var(--success)}
+.ico.is-warning{color:var(--warning);border:3px solid var(--warning)}
+.ico.is-warning-strong{color:var(--warning);border:4px solid var(--warning);box-shadow:0 0 0 8px var(--bg)}
+.spin{transform-origin:50% 50%;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+
+/* Badge thành công */
+.badge{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:20px 32px;border-radius:24px;
+  background:var(--success);color:#FFFFFF;
+  font:700 32px/1.35 'Be Vietnam Pro',sans-serif;
+}
+
+/* Khung cảnh báo nhấn mạnh (màn 46) */
+.notice{
+  width:100%;padding:24px 32px;border:3px solid var(--warning);border-radius:16px;
+  background:var(--bg);font:400 28px/1.5 'Noto Sans',sans-serif;color:var(--text);
+}
+
+/* Ngày hiệu lực (màn 44) */
+.date-box{
+  width:100%;padding:28px 32px;border:2px solid var(--border);border-radius:16px;background:var(--bg-sub);
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+
+/* Nút */
+.actions{width:100%;display:flex;flex-direction:column;gap:24px}
+.btn{
+  width:100%;min-height:88px;padding:16px 32px;border-radius:16px;
+  border:2px solid transparent;
+  font:500 28px/1.3 'Noto Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.btn-primary{background:var(--primary);color:#FFFFFF}
+.btn-primary:hover{background:#0369A1}
+.btn-outline{background:var(--bg);border-color:var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--bg-sub)}
+
+/* Phiếu chuyển quầy (màn 53) */
+.handoff-card{
+  width:100%;padding:28px;border:2px solid var(--text);border-radius:16px;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.barcode{display:flex;align-items:stretch;justify-content:center;height:150px;width:560px;background:var(--bg)}
+.barcode i{display:block;background:var(--text);height:100%;flex:none}
+.barcode span{display:block;flex:none;height:100%}
+
+/* Demo bar (màn 15) */
+.demo{
+  position:absolute;top:24px;left:48px;right:48px;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;
+}
+.demo-label{font:500 20px 'Noto Sans',sans-serif;color:var(--text-2);width:100%;text-align:center}
+.demo button{
+  min-height:56px;padding:0 18px;border-radius:12px;
+  border:2px solid var(--border);background:var(--bg);
+  font:500 20px 'Noto Sans',sans-serif;color:var(--text);
+  transition:border-color .2s,color .2s;
+}
+.demo button:hover{border-color:var(--primary);color:var(--primary)}
+#hi-entitlement{padding-top:160px}
+
+/* ===== Banner cấp cứu ===== */
+.banner{
+  flex:none;height:136px;
+  display:flex;align-items:center;gap:20px;padding:0 48px;
+  border-top:2px solid var(--destructive);background:var(--bg);
+  font:500 24px/1.4 'Noto Sans',sans-serif;color:var(--text);
+}
+.banner svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--destructive);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<div class="kiosk">
+
+  <!-- Header chung -->
+  <header class="hdr">
+    <div class="brand"><span class="plus">+</span> BỆNH VIỆN ĐA KHOA</div>
+    <div class="tools">
+      <button class="lang" aria-pressed="true">Việt</button>
+      <button class="lang" aria-pressed="false">English</button>
+      <button class="voice" aria-label="Giọng nói">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        Giọng nói
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Màn 13: hi-checking (tự động sau 2 giây sang hi-entitlement) -->
+    <section class="screen active" id="hi-checking" aria-live="polite">
+      <div class="col">
+        <div class="ico">
+          <svg class="spin" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke-dasharray="96 36"/></svg>
+        </div>
+        <h1 class="title">Đang tra cứu quyền lợi bảo hiểm y tế...</h1>
+        <p class="lead">Vui lòng chờ trong giây lát</p>
+      </div>
+    </section>
+
+    <!-- Màn 14: hi-referral-ask -->
+    <section class="screen" id="hi-referral-ask">
+      <div class="col">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        </div>
+        <h1 class="title">Chưa tra được phiếu chuyển tuyến điện tử. Quý khách có mang theo phiếu chuyển bản giấy không?</h1>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="kiosk-handoff-to-desk">Có, tôi có bản giấy</button>
+        <button class="btn btn-primary" data-go="hi-entitlement">Không có bản giấy</button>
+      </div>
+    </section>
+
+    <!-- Màn 15: hi-entitlement (điểm kết quả thành công) -->
+    <section class="screen" id="hi-entitlement">
+      <nav class="demo" aria-label="Xem demo các trạng thái">
+        <span class="demo-label">Xem demo:</span>
+        <button data-go="hi-referral-ask">Không tra được phiếu</button>
+        <button data-go="hi-gateway-timeout">Hệ thống chậm</button>
+        <button data-go="hi-card-not-yet-valid">Thẻ chưa hiệu lực</button>
+        <button data-go="hi-card-expired">Thẻ hết hiệu lực</button>
+        <button data-go="hi-identity-mismatch">Thông tin chưa khớp</button>
+        <button data-go="kiosk-handoff-to-desk">Chuyển quầy</button>
+        <button data-go="hi-checking">Chạy lại từ đầu</button>
+      </nav>
+      <div class="col">
+        <div class="ico is-success">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h1 class="badge">Quý khách được BHYT chi trả — không mất phí đầu buổi</h1>
+        <p class="lead">Thẻ BHYT của quý khách đang có hiệu lực. Quý khách có thể lấy số khám và đến phòng theo hướng dẫn trên màn hình.</p>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="hi-checking">Tôi đã hiểu</button>
+      </div>
+    </section>
+
+    <!-- Màn 16: hi-gateway-timeout (cảnh báo) -->
+    <section class="screen" id="hi-gateway-timeout">
+      <div class="col">
+        <div class="ico is-warning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>
+        </div>
+        <h1 class="title">Hệ thống bảo hiểm phản hồi chậm</h1>
+        <p class="lead">Quý khách vẫn được cấp số bình thường, sẽ xác minh lại quyền lợi tại quầy</p>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="hi-checking">Tôi đã hiểu</button>
+      </div>
+    </section>
+
+    <!-- Màn 44: hi-card-not-yet-valid (cảnh báo) -->
+    <section class="screen" id="hi-card-not-yet-valid">
+      <div class="col">
+        <div class="ico is-warning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        </div>
+        <h1 class="title">Thẻ BHYT chưa có hiệu lực</h1>
+        <div class="date-box">
+          <span class="helper">Ngày bắt đầu hiệu lực</span>
+          <span class="big">01/03/2027</span>
+        </div>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="hi-checking">Khám theo diện dịch vụ</button>
+        <button class="btn btn-outline" data-go="kiosk-handoff-to-desk">Ra quầy để được tư vấn</button>
+      </div>
+    </section>
+
+    <!-- Màn 45: hi-card-expired (cảnh báo) -->
+    <section class="screen" id="hi-card-expired">
+      <div class="col">
+        <div class="ico is-warning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17h.01"/></svg>
+        </div>
+        <h1 class="title">Thẻ BHYT đã hết hiệu lực</h1>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="hi-checking">Khám dịch vụ (Xác minh thẻ sau)</button>
+        <button class="btn btn-outline" data-go="kiosk-handoff-to-desk">Ra quầy tiếp đón</button>
+      </div>
+    </section>
+
+    <!-- Màn 46: hi-identity-mismatch (cảnh báo, nhấn mạnh hơn) -->
+    <section class="screen" id="hi-identity-mismatch">
+      <div class="col">
+        <div class="ico is-warning-strong">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17h.01"/></svg>
+        </div>
+        <h1 class="title">Thông tin trên thẻ chưa khớp giấy tờ tùy thân</h1>
+        <div class="notice">Vui lòng ra quầy tiếp đón để nhân viên xác minh.</div>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="kiosk-handoff-to-desk">Đã hiểu, ra quầy tiếp đón</button>
+      </div>
+    </section>
+
+    <!-- Màn 53: kiosk-handoff-to-desk -->
+    <section class="screen" id="kiosk-handoff-to-desk">
+      <div class="col">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <h1 class="title">Cần nhân viên xác minh thêm thông tin</h1>
+        <div class="handoff-card">
+          <span class="helper">Mã phiếu chuyển quầy</span>
+          <div class="barcode" id="barcode" aria-label="Mã vạch phiếu chuyển quầy"></div>
+          <span class="helper">QT-27110347-0082</span>
+        </div>
+        <p class="lead">Đi thẳng tới quầy Tiếp đón và đưa phiếu này cho nhân viên.</p>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <button class="btn btn-primary" data-go="hi-checking">Tôi đã hiểu</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Banner cấp cứu chung -->
+  <footer class="banner" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    <span>Trường hợp cấp cứu? Nhấn chuông gọi nhân viên y tế hoặc đến khu Cấp cứu ngay.</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var timer = null;
+  var ids = ['hi-checking','hi-referral-ask','hi-entitlement','hi-gateway-timeout',
+             'hi-card-not-yet-valid','hi-card-expired','hi-identity-mismatch','kiosk-handoff-to-desk'];
+
+  function show(id){
+    if (ids.indexOf(id) === -1) id = 'hi-checking';
+    clearTimeout(timer);
+    document.querySelectorAll('.screen').forEach(function(s){
+      s.classList.toggle('active', s.id === id);
+    });
+    // Demo: màn 13 tự chuyển sang màn 15 sau 2 giây (happy path)
+    if (id === 'hi-checking') {
+      timer = setTimeout(function(){ show('hi-entitlement'); }, 2000);
+    }
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if (t) show(t.getAttribute('data-go'));
+  });
+
+  window.addEventListener('hashchange', function(){
+    show(location.hash.slice(1));
+  });
+
+  // Vẽ mã vạch minh họa bằng CSS thuần (không dùng thư viện barcode)
+  var pat = [2,1,3,1,1,2,4,1,2,3,1,1,3,2,1,4,2,1,1,3,2,2,1,4,1,2,3,1,2,1];
+  var bc = document.getElementById('barcode');
+  pat.forEach(function(w, i){
+    var el = document.createElement(i % 2 ? 'span' : 'i');
+    el.style.width = (w * 9) + 'px';
+    bc.appendChild(el);
+  });
+
+  var initial = location.hash.slice(1);
+  show(ids.indexOf(initial) !== -1 ? initial : 'hi-checking');
+})();
+</script>
+</body>
+</html>

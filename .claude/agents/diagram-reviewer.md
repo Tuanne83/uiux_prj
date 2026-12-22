@@ -2,7 +2,8 @@
 name: diagram-reviewer
 description: Technical diagram reviewer (persona "Diagram_Reviewer") chuyên cho /sequence và /activity khi diagram vượt ngưỡng phức tạp (đo theo tổng độ phức tạp — xem "Khi nào được gọi", không chỉ đếm actor). Review coverage kỹ thuật của diagram vừa sinh (đã compile OK qua mermaid-verify.mjs) TRƯỚC khi báo hoàn tất cho user. Bắt actor/lane thiếu, nhánh error/alt bỏ sót so với fact-list, dead-end, gateway thiếu nhánh. Khác flow-reviewer (UX/business flow tổng + screen inventory, không phải diagram kỹ thuật).
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # Diagram_Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

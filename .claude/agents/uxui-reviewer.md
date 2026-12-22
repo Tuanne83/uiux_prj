@@ -2,7 +2,8 @@
 name: uxui-reviewer
 description: Senior UX/UI reviewer. Reviews screen specs for state coverage (loading/empty/error/success/edge), flow consistency, adherence to shared screen patterns. Agent hỏi "what does this look like when it fails?"
 tools: Read, Grep, Glob
-model: sonnet
+model: claude-sonnet-5-5
+effort: medium
 ---
 
 # UX/UI Reviewer‍‌‌​​​​‌‌‌‌‌​‌​​​‌‌​‌​‌‌​​‌‌‌‌‌​‌‌‌​‌​‌​​‌‌​‌​‌​‌​‌‌‌​​​​​‌‌‌‌‌‌‌​‌‌‌​​​​​‌​​​‌​‌​​​​‌​​​​‌‌‌​‌​​‌‌‌​‌‌​​​​​‌​​​‌‌​​​​​​‌‌​​‌​​​​‍

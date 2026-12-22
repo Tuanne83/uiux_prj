@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ki-ốt đăng ký khám - Trợ giúp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284C7; --success:#16A34A; --warning:#F59E0B; --danger:#DC2626;
+  --bg:#FFFFFF; --bg-sub:#F8FAFC; --text:#0F172A; --text-2:#475569; --border:#E2E8F0; --stage:#E2E8F0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+html{background:var(--stage)}
+body{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+  gap:24px;padding:40px 16px;background:var(--stage);color:var(--text);
+  font-family:"Noto Sans",sans-serif;font-size:24px;line-height:1.45;
+}
+.toolbar{width:1080px;max-width:100%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.toolbar .note{font-size:18px;color:var(--text-2);margin-right:auto}
+
+.kiosk{width:1080px;height:1920px;flex:none;position:relative;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.kiosk.staff{border:8px solid var(--primary)}
+
+/* Header */
+.header{flex:none;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:2px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:32px;color:var(--text)}
+.brand .plus{color:var(--primary)}
+.header-tools{display:flex;align-items:center;gap:16px}
+.seg{display:flex;border:2px solid var(--primary);border-radius:14px;overflow:hidden}
+.seg button{min-height:64px;min-width:112px;padding:0 20px;border:0;background:var(--bg);color:var(--primary);font:500 24px "Noto Sans",sans-serif;cursor:pointer}
+.seg button+button{border-left:2px solid var(--primary)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:#FFFFFF}
+.voice{min-height:64px;padding:0 20px;display:inline-flex;align-items:center;gap:10px;border:2px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);font:500 24px "Noto Sans",sans-serif;cursor:pointer}
+.voice svg{color:var(--primary)}
+
+/* Main + screens */
+.main{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
+.screen{display:none;flex:1;flex-direction:column;gap:32px;padding:56px 64px}
+.screen.active{display:flex}
+h1,h2{font-family:"Be Vietnam Pro",sans-serif;color:var(--text);line-height:1.25}
+h1{font-weight:700;font-size:40px}
+h2{font-weight:600;font-size:32px}
+.lead{color:var(--text-2);font-size:24px}
+.helper{color:var(--text-2);font-size:18px}
+.center-stack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center}
+.center-stack h1,.center-stack .lead{max-width:800px}
+.icon-circle{width:176px;height:176px;border-radius:50%;background:var(--bg-sub);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary);flex:none}
+.icon-circle svg{width:88px;height:88px}
+
+/* Base preview (màn 52 nền) */
+.form-preview{display:flex;flex-direction:column;gap:24px}
+.row-preview{display:flex;justify-content:space-between;align-items:center;padding:24px;border:2px solid var(--border);border-radius:16px;background:var(--bg-sub);color:var(--text-2)}
+
+/* Buttons */
+.btn{min-height:80px;padding:0 32px;border-radius:16px;border:2px solid transparent;font:500 24px "Noto Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;line-height:1.3}
+.btn-primary{background:var(--primary);color:#FFFFFF}
+.btn-outline{background:var(--bg);color:var(--primary);border-color:var(--primary)}
+.btn-block{width:100%}
+.btn-demo{min-height:48px;padding:0 20px;font-size:18px;border-style:dashed}
+
+/* Banner cấp cứu */
+.banner{flex:none;margin:0 48px 40px;display:flex;align-items:center;gap:20px;padding:20px 24px;border:2px solid var(--danger);border-radius:16px;background:var(--bg)}
+.banner svg{flex:none;width:40px;height:40px;color:var(--danger)}
+.banner p{font-size:24px}
+.banner strong{color:var(--danger);font-family:"Be Vietnam Pro",sans-serif;font-weight:700}
+
+/* Màn 52: overlay dialog */
+.overlay{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:48px;background:rgba(0,0,0,0.4)}
+.overlay.open{display:flex}
+.dialog{width:100%;max-width:840px;padding:56px 48px;border-radius:24px;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+.dialog .icon-circle{width:120px;height:120px}
+.dialog .icon-circle svg{width:56px;height:56px}
+.dialog-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+/* Màn 37: bàn phím + chẩn đoán */
+.pin-field{min-height:80px;padding:0 24px;border:2px solid var(--border);border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:space-between}
+.pin-label{color:var(--text-2);font-size:24px}
+.pin-value{color:var(--text-2);font-size:24px;letter-spacing:.3em}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.key{min-height:96px;border-radius:16px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:500 40px "Noto Sans",sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.key.fn{background:var(--bg-sub);color:var(--text-2)}
+.key svg{width:36px;height:36px}
+.diag{padding:24px 32px;border:2px solid var(--border);border-radius:16px;background:var(--bg-sub);display:flex;flex-direction:column;gap:12px}
+.diag-head{display:flex;align-items:center;gap:12px;color:var(--primary)}
+.diag-head svg{width:32px;height:32px;flex:none}
+.diag-list{list-style:none;display:flex;flex-direction:column}
+.diag-list li{display:grid;grid-template-columns:14px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--border);font-size:18px}
+.diag-list li:first-child{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--success)}
+.dot.warn{background:var(--warning)}
+.dot.idle{background:var(--text-2)}
+.k{color:var(--text-2)}
+.v{color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="note">Khung test - ngoài khung kiosk</span>
+  <button class="btn btn-outline btn-demo" type="button" onclick="openDialog()">Hiện dialog này</button>
+</div>
+
+<div class="kiosk" id="kiosk">
+
+  <header class="header">
+    <div class="brand"><span class="plus" aria-hidden="true">+</span><span>BỆNH VIỆN ĐA KHOA</span></div>
+    <div class="header-tools">
+      <div class="seg" role="group" aria-label="Ngôn ngữ">
+        <button type="button" aria-pressed="true">Việt</button>
+        <button type="button" aria-pressed="false">English</button>
+      </div>
+      <button class="voice" type="button">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+        <span>Giọng nói</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Màn 52: nền phía sau dialog -->
+    <section class="screen active" id="kiosk-idle-warning" aria-labelledby="h-idle">
+      <h1 id="h-idle">Xác nhận thông tin đăng ký</h1>
+      <div class="form-preview" aria-hidden="true">
+        <div class="row-preview"><span>Họ và tên</span><span>—</span></div>
+        <div class="row-preview"><span>Số điện thoại</span><span>—</span></div>
+        <div class="row-preview"><span>Chuyên khoa</span><span>—</span></div>
+      </div>
+    </section>
+
+    <!-- Màn 36: đã gọi điều dưỡng -->
+    <section class="screen" id="help-requested" aria-labelledby="h-help">
+      <div class="center-stack">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <h1 id="h-help">Điều dưỡng đang tới, mời đứng đây</h1>
+        <p class="lead">Toàn bộ thông tin quý khách đã nhập vẫn được giữ nguyên.</p>
+      </div>
+      <button class="btn btn-outline btn-demo" type="button" onclick="show('help-staff-mode')">Demo: chuyển sang chế độ nhân viên</button>
+    </section>
+
+    <!-- Màn 37: chế độ nhân viên -->
+    <section class="screen" id="help-staff-mode" aria-labelledby="h-staff">
+      <h1 id="h-staff">Chế độ nhân viên</h1>
+      <p class="lead">Màn hình vận hành nội bộ, không dành cho người bệnh.</p>
+
+      <div class="pin-field">
+        <span class="pin-label">Mã PIN nhân viên</span>
+        <span class="pin-value" aria-label="Chưa nhập">—</span>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Bàn phím số">
+        <button class="key" type="button">1</button>
+        <button class="key" type="button">2</button>
+        <button class="key" type="button">3</button>
+        <button class="key" type="button">4</button>
+        <button class="key" type="button">5</button>
+        <button class="key" type="button">6</button>
+        <button class="key" type="button">7</button>
+        <button class="key" type="button">8</button>
+        <button class="key" type="button">9</button>
+        <button class="key fn" type="button" aria-label="Xóa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+        <button class="key" type="button">0</button>
+        <button class="key fn" type="button" aria-label="Xác nhận">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+
+      <section class="diag" aria-labelledby="h-diag">
+        <div class="diag-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <h2 id="h-diag">Công cụ chẩn đoán</h2>
+        </div>
+        <ul class="diag-list">
+          <li><span class="dot"></span><span class="k">Kết nối máy chủ</span><span class="v">Ổn định</span></li>
+          <li><span class="dot"></span><span class="k">Đầu đọc chip</span><span class="v">Hoạt động</span></li>
+          <li><span class="dot"></span><span class="k">Máy in phiếu</span><span class="v">Sẵn sàng</span></li>
+          <li><span class="dot warn"></span><span class="k">Giấy in phiếu</span><span class="v">Còn ít</span></li>
+          <li><span class="dot"></span><span class="k">Màn hình cảm ứng</span><span class="v">Bình thường</span></li>
+          <li><span class="dot idle"></span><span class="k">Phiên người bệnh hiện tại</span><span class="v">Không có</span></li>
+        </ul>
+        <p class="helper">Dữ liệu minh họa để kiểm tra giao diện.</p>
+      </section>
+
+      <button class="btn btn-primary btn-block" type="button" onclick="show('kiosk-idle-warning')">Chuyển ca về quầy tiếp đón</button>
+    </section>
+
+    <!-- Overlay dialog màn 52 (phủ toàn khung) -->
+    <div class="overlay" id="idle-overlay">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        </div>
+        <h2 id="dlg-title">Cô/bác có cần thêm thời gian không?</h2>
+        <p class="lead">Nếu chưa thao tác, ki-ốt sẽ quay về trang chính.</p>
+        <div class="dialog-actions">
+          <button class="btn btn-primary" type="button" onclick="closeDialog()">Cần thêm thời gian</button>
+          <button class="btn btn-outline" type="button" onclick="show('help-requested')">Gọi điều dưỡng</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Banner cấp cứu chung -->
+  <div class="banner" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <p><strong>Cấp cứu?</strong> Báo ngay nhân viên tại quầy hoặc gọi 115.</p>
+  </div>
+
+</div>
+
+<script>
+const kiosk = document.getElementById('kiosk');
+const overlay = document.getElementById('idle-overlay');
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  kiosk.classList.toggle('staff', id === 'help-staff-mode');
+  overlay.classList.remove('open');
+}
+function openDialog() {
+  show('kiosk-idle-warning');
+  overlay.classList.add('open');
+}
+function closeDialog() {
+  overlay.classList.remove('open');
+}
+
+// Mặc định: màn 52 với dialog hiện sẵn
+openDialog();
+</script>
+</body>
+</html>

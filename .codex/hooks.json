@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/block-push.sh'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/auto-changelog.sh'"
+          },
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/status-transition.sh'"
+          },
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/post-edit-stale.sh'"
+          },
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/kg-refresh.sh'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/tuanpham/Documents/HUST/2026.1/uiux_prj/.codex/hooks/session-init.sh'"
+          }
+        ]
+      }
+    ]
+  }
+}
