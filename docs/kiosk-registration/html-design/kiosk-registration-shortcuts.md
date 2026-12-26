@@ -72,7 +72,7 @@
 | Phím | Lớp phủ | Hành động |
 |---|---|---|
 | `R` | 36 · help-requested | Đóng lớp phủ, quay về màn đang làm dở |
-| `T` | 36 | Chuyển sang lớp phủ nhập mã nhân viên |
+| `T` | 36 | Chuyển sang lớp phủ nhập mã nhân viên, xoá sạch ô mã — cùng việc với nút **Nhập mã PIN** mới thêm trên màn 36 |
 | `H` | 36 | Sang 53 · kiosk-handoff-to-desk |
 | `F8` | 52 · kiosk-idle-warning | Chuyển sang lớp phủ nhập mã nhân viên |
 

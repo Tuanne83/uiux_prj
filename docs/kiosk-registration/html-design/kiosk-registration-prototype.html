@@ -462,6 +462,9 @@
 .ov-help .eyebrow{margin:0;width:840px;font-size:24px;font-weight:500;text-align:center;color:var(--info-ink)}
 .ov-help h2{margin:0;width:840px;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:56px;line-height:72px;text-align:center}
 .ov-help .sub{margin:0;width:840px;font-size:34px;line-height:49px;text-align:center;color:var(--ink-2)}
+.ov-pin-btn{position:absolute;left:280px;top:1290px;width:520px;height:99px;border-radius:20px;
+  background:var(--primary);color:#fff;font-size:30px;font-weight:500;line-height:41px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ov-box{position:absolute;left:120px;top:644px;width:840px;height:632px;background:#fff;border-radius:24px;
          display:flex;flex-direction:column;gap:24px;align-items:center;justify-content:center}
 .ov-box.g28{gap:28px}
@@ -1454,7 +1457,7 @@
           <p class="bhyt-cap">Đăng ký cho gia đình</p>
           <div id="fam-list"></div>
           <p class="free-line" id="fam-print-note" style="top:1528px;font-size:28px;line-height:44px;color:var(--ink-2)">In 4 phiếu cho 4 người</p>
-          <div class="btn btn-primary" style="left:72px;top:1592px;width:936px;height:112px" onclick="famPrintAll()">Xác nhận và In tất cả</div>
+          <div class="btn btn-primary" id="fam-print-btn" style="left:72px;top:1592px;width:936px;height:112px" onclick="famPrintAll()">Xác nhận và In tất cả</div>
         </section>
 
         <!-- 23 · family-tickets-printed (63:276) -->
@@ -2139,6 +2142,7 @@
             <h2>Điều dưỡng đang tới, mời đứng đây</h2>
             <p class="sub">Toàn bộ thông tin quý khách đã nhập vẫn được giữ nguyên</p>
           </div>
+          <div class="ov-pin-btn" onclick="helpToPin()">Nhập mã PIN</div>
         </div>
 
         <!-- 52 · kiosk-idle-warning (94:110) -->
@@ -2412,6 +2416,8 @@ function resetAll(){
   FV.name = ''; FV.birth = ''; FV.absent = [false,false,false,false]; FV.serviceCount = 0;
   HI.ctx = 0; HI.scen = 0; HI.online = true; HI.minutesToSlot = 20;
   PAY.printerBroken = false; PAY.paidGroup = false; PAY.session = 0;
+  FV.absent = [false,false,false,false]; FV.service = [false,false,false,false];
+  FV.listCount = 0; FV.printCount = 0; FV.serviceCount = 0;
   PAY.amount = 50; PAY.label = 'Phí công khám đầu buổi';
   CK.code = ''; CK.webBooked = false; CK.webValid = true;
   famAbsentDraft = false; resetInput();
@@ -2480,6 +2486,7 @@ function pinUnlock(){                                             /* 158:317 */
   pinHint('Mã PIN không đúng. Vui lòng nhập lại.');
 }
 function staffToDesk(){ closeOv(true); goNode('62:201'); }        /* 158:321 */
+function helpToPin(){ pinReset(); swapOv('ov37pin'); }            /* 670:210 — nút "Nhập mã PIN" ở màn 36 */
 
 let MV = '';                                    // giá trị đang nhập (18:857)
 const mOK = v => /^\d{10}$|^\d{12}$/.test(v) || v.length === 15;
@@ -2694,7 +2701,7 @@ function setEnt(a,b,c){
 /* 14 · hỏi phiếu chuyển tuyến (117:130 / 117:131) */
 function refYes(){ goNode('62:201'); }
 function refNo(){
-  if(HI.ctx === 1) FV.serviceCount += 1;    /* 117:230 — thêm 1 người trong nhóm tự trả */
+  if(HI.ctx === 1) FV.service[famIdx()] = true;   /* đánh dấu người này thuộc diện dịch vụ */
   setEnt('Quý khách khám theo diện dịch vụ',
          'Khi lấy số khám: Không cần thanh toán',
          'Khi khám: Quý khách thanh toán theo bảng giá dịch vụ của bệnh viện.');
@@ -2708,7 +2715,8 @@ function hiUnderstood(){
     FV.doneCount = 1;
     return goNode('18:667');
   }
-  if(HI.ctx === 2) return goNode('63:430');   /* nhánh chưa có lối vào trong bản này */
+  if(HI.ctx === 2) return goNode('63:430');   /* bối cảnh đặt lịch qua web → quay về màn chọn
+                                                 khung giờ; vào bằng phím W ở màn 13 */
   if(HI.ctx === 3){
     if(HI.minutesToSlot > 20) return goNode('154:331');
     FV.doneCount = 1;
@@ -2767,7 +2775,10 @@ const FAM = [
   { name:'LÒ VĂN BÌNH',   card:'Lò Văn Bình',   short:'L. V. Bình', birth:'1979', no:'B015', room:'Phòng 05 · Tầng 1' },
   { name:'LÒ THỊ LAN',    card:'Lò Thị Lan',    short:'L. T. Lan',  birth:'1985', no:'B016', room:'Phòng 03 · Tầng 1' }
 ];
-FV.absent = [false,false,false,false];
+FV.absent  = [false,false,false,false];   /* 117:247 / 252 / 257 / 262 — có mặt hay không */
+FV.service = [false,false,false,false];   /* 117:248 / 253 / 258 / 263 — diện dịch vụ, phải tự trả */
+FV.listCount  = 0;          /* 94:164  — số người trong danh sách */
+FV.printCount = 0;          /* 117:229 — số phiếu in được (chỉ người có mặt) */
 FV.serviceCount = 0;        /* 117:230 — số người trong nhóm phải tự trả phí dịch vụ */
 let famAbsentDraft = false; /* 117:214 — ô chọn trên màn 20, chưa lưu */
 
@@ -2808,12 +2819,33 @@ function famAdd(){                           /* 117:268 */
   FV.need = 2; FV.memberIdx = FV.doneCount + 1;
   goNode('18:407');
 }
-function famFinish(){ goNode('63:250'); }    /* 117:269 — rút gọn: về màn tổng hợp */
+/* Figma tính lại ba con số ngay tại nút "Kết thúc, xem tổng hợp", không lấy sẵn:
+   94:164 số người trong danh sách · 117:229 số phiếu in được (chỉ người CÓ MẶT)
+   · 117:230 số người diện dịch vụ phải tự trả. */
+function famRecount(){
+  const n = Math.min(FV.doneCount, 4);
+  FV.listCount = n; FV.printCount = 0; FV.serviceCount = 0;
+  for(let i = 0; i < n; i++){
+    if(FV.absent[i]) continue;
+    FV.printCount += 1;
+    if(FV.service[i]) FV.serviceCount += 1;
+  }
+}
+function famFinish(){                        /* 117:269 */
+  famRecount();
+  if(FV.listCount === 0) return;             /* 117:226 sai → Figma không chuyển màn */
+  goNode('63:250');
+}
 
 function renderFam22(){
-  const n = Math.max(FV.doneCount, 1);
-  document.getElementById('fam-h1b').textContent = `Kiểm tra danh sách ${n} người`;
-  document.getElementById('fam-print-note').textContent = `In ${n} phiếu cho ${n} người`;
+  const n = FV.listCount || Math.max(FV.doneCount, 1);
+  const pr = FV.printCount;
+  document.getElementById('fam-h1b').textContent = `Kiểm tra danh sách ${n} người`;   /* 117:220 */
+  document.getElementById('fam-print-note').textContent = pr > 0                      /* 117:222 */
+    ? `In ${pr} phiếu cho ${pr} người có mặt.`
+    : 'Chỉ giữ chỗ; không in phiếu cho người vắng mặt.';
+  const pb = document.getElementById('fam-print-btn');                                /* 117:228 */
+  if(pb) pb.textContent = pr > 0 ? 'Xác nhận và In tất cả' : 'Xác nhận giữ chỗ';
   document.getElementById('fam-list').innerHTML = FAM.slice(0, n).map((p,i)=>
     `<div class="sum-card" style="top:${496 + i*208}px">
        <p class="nm">${p.card}</p>
@@ -2827,7 +2859,7 @@ function famEdit(idx){                       /* 117:270…273 */
   goNode('63:198');
 }
 function famPrintAll(){                      /* 117:274 */
-  if(FV.doneCount === 0) return goNode('94:157');
+  if(FV.listCount === 0) return goNode('94:157');
   if(FV.serviceCount > 0){                   /* nhóm còn khoản tự trả → sang đóng phí */
     PAY.amount = FV.serviceCount * 50;
     PAY.paidGroup = true;                    /* 117:167 */
@@ -2839,9 +2871,11 @@ function famPrintAll(){                      /* 117:274 */
 }
 
 function renderFam23(){
-  const n = Math.max(FV.doneCount, 1);       /* 282:211 — đếm người đã đăng ký */
-  document.getElementById('fam-h1c').textContent = `Đã in ${n} phiếu cho cả nhóm`;
-  document.getElementById('fam-tickets').innerHTML = FAM.slice(0, n).map((p,i)=>
+  const n = FV.listCount || Math.max(FV.doneCount, 1);
+  const pr = FV.printCount;                  /* 117:221 — chỉ đếm người có mặt */
+  document.getElementById('fam-h1c').textContent = `Đã in ${pr} phiếu cho cả nhóm`;
+  document.getElementById('fam-tickets').innerHTML = FAM.slice(0, n)
+    .filter((p,i)=>!FV.absent[i]).map((p,i)=>
     `<div class="tick-card" style="top:${696 + i*128}px">
        <p class="nm">${p.short}</p><p class="rm">${p.room}</p><p class="no">${p.no}</p>
      </div>`).join('');
@@ -3005,6 +3039,7 @@ document.addEventListener('keydown', e=>{
   /* --- Phím CHỈ có trong bản HTML (Figma không có): G nạp sẵn nhóm 4 người --- */
   if(k === 'g' && ['s21','s22','s23'].includes(sid)){
     FV.doneCount = 4; FV.absent = [false,false,false,true]; HI.ctx = 1;
+    famRecount();
     return show(sid);
   }
 });
@@ -3038,7 +3073,7 @@ document.addEventListener('keydown', e=>{
   if(OV.cur === 'ov36'){
     const o = e.key.toLowerCase();
     if(o === 'r') return closeOv(true);                         /* 158:322 */
-    if(o === 't') return swapOv('ov37pin');                     /* 158:323 */
+    if(o === 't') return helpToPin();                           /* 158:323 — cũng xoá ô PIN */
     if(o === 'h'){ closeOv(true); return goNode('62:201'); }    /* 158:324 */
   }
   if(e.key === 'Escape' && OV.cur) return closeOv(true);

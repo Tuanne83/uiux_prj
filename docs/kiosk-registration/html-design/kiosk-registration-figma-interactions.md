@@ -367,7 +367,20 @@ Nút "Quét nhầm, quét lại" (`94:209`) đặt lại hai biến và quay v�
 |---|---|---|
 | Thêm người thân (`117:268`) | đã đăng ký < 4 **và** nút không bị khoá (`117:223`) | đặt nhu cầu = 2 (nhóm gia đình), về 02a quét người tiếp theo |
 | Thêm người thân | đã đủ 4 | **không làm gì** — nút chuyển nền xám `#e2e8f0`, chữ `#94a3b8` |
-| Kết thúc, xem tổng hợp (`117:269`) | — | 19 lệnh đặt biến và điều kiện, kết lại là sang màn 22 |
+| Kết thúc, xem tổng hợp (`117:269`) | — | Đếm lại ba con số rồi mới sang màn 22 — xem bảng ngay dưới |
+
+19 lệnh đặt biến và điều kiện của `117:269` quy về ba phép đếm và bốn dòng chữ:
+
+| Biến | Cách đếm | Hiện ở đâu |
+|---|---|---|
+| `94:164` số người trong danh sách | cộng 1 cho mỗi người đã đăng ký (`117:246` · `251` · `256` · `261`) | tiêu đề màn 22 "Kiểm tra danh sách {N} người" (`117:220`) |
+| `117:229` số phiếu in được | cộng 1 khi người đó **đã đăng ký và có mặt** (`117:247` · `252` · `257` · `262`) | dòng ghi chú màn 22 (`117:222`) và tiêu đề màn 23 "Đã in {P} phiếu cho cả nhóm" (`117:221`) |
+| `117:230` số người diện dịch vụ | cộng 1 khi người đó **đã đăng ký, có mặt và thuộc diện dịch vụ** (`117:248` · `253` · `258` · `263`) | số tiền phải đóng khi bấm "Xác nhận và In tất cả" |
+
+Hai dòng chữ đổi theo số phiếu: còn người có mặt thì ghi chú là "In {P} phiếu cho {P} người có mặt."
+và nhãn nút là "Xác nhận và In tất cả"; không ai có mặt thì ghi chú đổi thành "Chỉ giữ chỗ; không in
+phiếu cho người vắng mặt." và nhãn nút thành "Xác nhận giữ chỗ" (`117:228`). Việc chuyển sang màn 22
+còn phụ thuộc `117:226` — danh sách rỗng thì **nút không làm gì**.
 
 Khối cảnh báo **E-012 · "Đã đủ 4 người trong phiên"** (vạch cam bên trái) chỉ hiện khi đủ 4. Dòng
 nhắc dưới đổi theo số người: dưới 2 người là "Thêm ít nhất một người thân để đăng ký nhóm", từ 2
@@ -753,8 +766,9 @@ BHYT hoặc dịch vụ đã thanh toán), danh sách lịch hẹn (`s64`, kèm 
   lùi riêng**: nút "Quay lại" dùng cùng một chuyển cảnh, nên bản HTML đã bỏ hiệu ứng lùi.
 - Hệ số thu nhỏ bị chặn **không vượt quá 1** — màn nhỏ hơn khung xem (web 375 × 900) giữ đúng cỡ
   thật thay vì bị phóng to.
-- Nhánh `HI.ctx === 2` trong mã Flow 03 trỏ sang màn chọn giờ bản web nhưng **chưa có lối vào nào**
-  đặt giá trị đó — cần soi lại trên Figma xem nhánh này có thật hay là dư.
+- Nhánh bối cảnh "đặt lịch qua web" (`117:69 == 2`) sang màn chọn khung giờ `63:430`: đã đối chiếu
+  lại trên Figma, nhánh này **có thật** và lối vào duy nhất là **phím `W` ở màn 13** — không một nút
+  bấm nào trong toàn bộ 11 luồng đặt giá trị này.
 - Toàn bộ 71 màn dùng chung một khối CSS, nên **tên class trùng giữa hai flow sẽ làm màn này đè
   màn kia** (đã gặp hai lần: `.hall` của màn 12 bị khối sơ đồ nhỏ ở màn 06 đè; `.lb` của Flow 10
   đặt `position:absolute` làm các nhãn ở màn 33, phiếu tạm Flow 09 và lớp nhập PIN chồng lên nhau).
