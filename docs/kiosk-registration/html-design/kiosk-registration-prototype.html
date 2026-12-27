@@ -700,6 +700,8 @@
          line-height:38px;color:var(--ink)}
   .wb-sub{margin:0;width:100%;font-size:16px;line-height:24px;color:var(--ink-2)}
   .wb-note{margin:0;width:100%;font-size:16px;line-height:24px;color:var(--ink)}
+  .wb-note2{margin:0;width:100%;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;
+            font-size:18px;line-height:24px;color:var(--ink)}
   .wb-card{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;
            display:flex;flex-direction:column;gap:16px;align-items:flex-start;overflow:hidden}
   .wb-field{width:100%;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -718,6 +720,7 @@
   .wb-b.pri p{font-size:20px;line-height:28px;color:#fff}
   .wb-b.sec{background:#fff;border:1px solid var(--primary)}
   .wb-b.sec p{font-size:16px;line-height:24px;color:var(--ink)}
+  .wb-b.back{width:112px;height:48px;padding:9px 12px}          /* 126:671 · 695 · 719 · 739 */
   .wb-b.off{background:var(--disabled-bg);cursor:default}
   .wb-b.off p{font-size:16px;line-height:24px;color:var(--ink-2)}
   .wb-err{margin:0;width:100%;font-size:16px;line-height:24px;color:var(--danger)}
@@ -758,6 +761,7 @@
   .wb-box p{margin:0;width:100%;font-size:16px;line-height:24px;color:var(--ink-2)}
   .wb-box p.t{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:18px;color:var(--ink)}
   .wb-box p.v{color:var(--ink)}
+  .wb-box p.q{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:22px;color:var(--ink)}
   .wb-lbl{margin:0;width:100%;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:18px;
           line-height:24px;color:var(--ink)}
   .wb-days{width:100%;height:80px;overflow-x:auto;overflow-y:hidden}
@@ -2053,13 +2057,13 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+            <button class="wb-b sec back" onclick="goNode('63:418')"><p>Quay lại</p></button>
             <p class="wb-h1">Khám cho ai?</p>
-            <p class="wb-note" id="wbWho66">Nguyễn Văn An</p>
+            <p class="wb-note2" id="wbWho66">Nguyễn Văn An</p>
             <p class="wb-sub">Chọn người cần khám để xem triệu chứng phù hợp.</p>
             <button class="wb-b sec" onclick="wbWho('Người lớn')"><p>Người lớn</p></button>
             <button class="wb-b sec" onclick="wbWho('Trẻ em')"><p>Trẻ em</p></button>
             <button class="wb-b sec" onclick="wbWho('Phụ nữ mang thai')"><p>Phụ nữ mang thai</p></button>
-            <button class="wb-b sec" onclick="goNode('63:418')"><p>Quay lại</p></button>
           </div>
         </section>
 
@@ -2068,16 +2072,16 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+            <button class="wb-b sec back" onclick="goNode('126:654')"><p>Quay lại</p></button>
             <p class="wb-h1">Quý khách đau ở đâu?</p>
             <p class="wb-note" id="wbWho67">Nguyễn Văn An</p>
-            <p class="wb-note" id="wbKind67">Người lớn</p>
+            <p class="wb-sub" id="wbKind67">Người lớn</p>
             <p class="wb-sub">Chạm tên vùng cơ thể bên dưới.</p>
             <button class="wb-b sec" onclick="wbRegion('Đầu, mặt, cổ')"><p>Đầu, mặt, cổ</p></button>
             <button class="wb-b sec" onclick="wbRegion('Ngực')"><p>Ngực</p></button>
             <button class="wb-b sec" onclick="wbRegion('Bụng')"><p>Bụng</p></button>
             <button class="wb-b sec" onclick="wbRegion('Tay, chân')"><p>Tay, chân</p></button>
             <button class="wb-b sec" onclick="wbRegion('Da')"><p>Da</p></button>
-            <button class="wb-b sec" onclick="goNode('126:654')"><p>Quay lại</p></button>
           </div>
         </section>
 
@@ -2086,16 +2090,16 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+            <button class="wb-b sec back" onclick="goNode('126:673')"><p>Quay lại</p></button>
             <p class="wb-h1">Chọn triệu chứng chính</p>
             <p class="wb-note" id="wbWho68">Nguyễn Văn An</p>
-            <p class="wb-note" id="wbReg68">Đầu, mặt, cổ</p>
+            <p class="wb-note2" id="wbReg68">Đầu, mặt, cổ</p>
             <p class="wb-sub">Chọn mục gần đúng nhất với tình trạng của người khám.</p>
-            <button class="wb-b sec" onclick="wbSym(1)"><p id="wbS1">Triệu chứng 1</p></button>
-            <button class="wb-b sec" onclick="wbSym(2)"><p id="wbS2">Triệu chứng 2</p></button>
-            <button class="wb-b sec" onclick="wbSym(3)"><p id="wbS3">Triệu chứng 3</p></button>
-            <button class="wb-b sec" onclick="wbSym(4)"><p id="wbS4">Triệu chứng 4</p></button>
+            <button class="wb-b sec" onclick="wbSym(1)"><p id="wbS1">Đau đầu</p></button>
+            <button class="wb-b sec" onclick="wbSym(2)"><p id="wbS2">Chóng mặt</p></button>
+            <button class="wb-b sec" onclick="wbSym(3)"><p id="wbS3">Sốt</p></button>
+            <button class="wb-b sec" onclick="wbSym(4)"><p id="wbS4">Đau họng</p></button>
             <button class="wb-b sec" onclick="wbSymNone()"><p>Không có mục nào khớp</p></button>
-            <button class="wb-b sec" onclick="goNode('126:673')"><p>Quay lại</p></button>
           </div>
         </section>
 
@@ -2104,14 +2108,14 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+            <button class="wb-b sec back" onclick="goNode('126:697')"><p>Quay lại</p></button>
             <p class="wb-h1">Hỏi thêm 1 câu</p>
             <p class="wb-note" id="wbWho69">Nguyễn Văn An</p>
-            <p class="wb-note" id="wbSym69">Đau đầu</p>
-            <div class="wb-box"><p class="v">Quý khách có đang khó thở nhiều không?</p>
+            <p class="wb-note2" id="wbSym69">Đau đầu</p>
+            <div class="wb-box"><p class="q">Quý khách có đang khó thở nhiều không?</p>
               <p>Chỉ cần chọn Có hoặc Không.</p></div>
             <button class="wb-b sec" onclick="goNode('126:741')"><p>Có</p></button>
             <button class="wb-b pri" onclick="goNode('126:755')"><p>Không</p></button>
-            <button class="wb-b sec" onclick="goNode('126:697')"><p>Quay lại</p></button>
           </div>
         </section>
 
