@@ -144,7 +144,8 @@ flowchart TD
     d7 -->|"khác nơi đăng ký"| d7a{"Tự động tra phiếu chuyển<br/>điện tử trên kênh BHXH?"}
     d7a -->|"C1: có phiếu điện tử còn hạn trong 10 ngày làm việc"| h3
     d7a -->|"không tra được hoặc quá hạn - E-008"| h2["[14] hi-referral-ask<br/>Báo chưa tra được bản điện tử, hỏi có bản giấy không"]
-    h2 -->|"C3: không có bản giấy - diện Thông cấp"| h3
+    h2 -->|"C3: không có bản giấy"| hp["[16b] Chờ xác minh BHYT tại quầy"]
+    hp --> b2
     h2 -->|"C2: có bản giấy"| hd1["[53] kiosk-handoff-to-desk<br/>Báo lý do, in phiếu chuyển quầy kèm mã vạch, chỉ đường"]
     h6 -->|"chọn khám dịch vụ"| b2["Trả về bước đang dở của flow gọi nó"]
     h6 -->|"ra quầy tư vấn"| hd1
@@ -402,7 +403,8 @@ flowchart TD
 | 12 | `room-suggested` | Gợi ý phòng khám | Hiện phòng khám được gợi ý kèm số phòng và tầng (không hiện tên khoa nhạy cảm), cho xác nhận hoặc chọn lại | `symptom-routing` |
 | 13 | `hi-checking` | Đang tra cứu bảo hiểm | Báo đang tra cứu Cổng giám định BHYT bằng hình tiến trình và lời nhắc chờ (tối đa 10 giây) | `hi-entitlement` |
 | 14 | `hi-referral-ask` | Hỏi phiếu chuyển bản giấy | Báo chưa tra được phiếu chuyển điện tử (`E-008`) và hỏi người bệnh có mang phiếu chuyển bản giấy không | `hi-entitlement` |
-| 15 | `hi-entitlement` | Kết quả quyền lợi bảo hiểm | Nói rõ bằng lời thường người bệnh được hưởng mức nào (đúng nơi đăng ký, có phiếu chuyển điện tử C1, hoặc diện Thông cấp C3), kèm biểu tượng và nhãn chữ | `hi-entitlement` |
+| 15 | `hi-entitlement` | Kết quả quyền lợi bảo hiểm | Nói rõ bằng lời thường người bệnh được hưởng mức nào (đúng nơi đăng ký, hoặc có phiếu chuyển điện tử C1), kèm biểu tượng và nhãn chữ | `hi-entitlement` |
+| 16b | `hi-pending` | Chờ xác minh BHYT | Tiếp tục đăng ký, cấp số khám và hướng dẫn đến quầy kiểm tra BHYT | `hi-entitlement` |
 | 16 | `hi-gateway-timeout` | Cổng giám định quá hạn | Báo Cổng giám định không phản hồi sau 10 giây (`E-009`), khẳng định vẫn cấp số và hẹn xác minh quyền lợi tại quầy | `hi-entitlement` |
 | 17 | `pay-method` | Chọn phương thức đóng phí | Hiện tổng tiền công khám, phần bảo hiểm trả, phần người bệnh trả, và cho chọn quét mã QR tại máy hoặc đóng tiền mặt tại quầy | `payment` |
 | 18 | `pay-qr` | Quét mã QR tại ki-ốt | Hiện mã QR ngân hàng động kèm đồng hồ chờ đối soát 3 phút | `payment` |
@@ -449,7 +451,7 @@ flowchart TD
 |---|---|---|---|---|
 | `walk-in-registration` | Lấy số khám vãng lai (T1) | `kiosk-welcome` → `kiosk-identify` → `kiosk-identify-manual` → `kiosk-confirm-identity` → `kiosk-priority` → `ticket-printed` | happy (quét thẻ lấy số), error (`E-003` nhập sai định dạng, không tìm thấy hồ sơ), edge (quét lỗi 2 lần chuyển nhập tay, tự khai ưu tiên) | desktop 1024 |
 | `symptom-routing` | Chọn phòng theo triệu chứng (T6) | `symptom-who` → `symptom-body` → `symptom-pick` → `symptom-followup` → `symptom-emergency` → `room-suggested` | happy (chọn vùng đau → gợi ý phòng), error (`symptom-emergency` chặn dấu hiệu nguy hiểm), edge (triệu chứng mơ hồ hỏi thêm, không khớp mặc định Nội tổng hợp) | desktop 1024 |
-| `hi-entitlement` | Tra cứu quyền lợi BHYT & phiếu chuyển (T5) | `hi-checking` → `hi-referral-ask` → `hi-entitlement` → `hi-gateway-timeout` → `hi-card-not-yet-valid` → `hi-card-expired` → `hi-identity-mismatch` → `kiosk-handoff-to-desk` | happy (đúng nơi ĐK, hoặc C1 phiếu chuyển điện tử ≤ 10 ngày, hoặc C3 thông cấp), error (`E-005` chưa tới hạn, `E-006` hết hạn, `E-007` lệch nhân thân, `E-008` không tra được phiếu điện tử, `E-009` cổng timeout 10s vẫn cấp số kèm cờ xác minh), edge (C2 có phiếu chuyển giấy cấp dãy `CT-xxx`, mọi ca ra quầy đều qua màn báo lý do `kiosk-handoff-to-desk` trước) | desktop 1024 |
+| `hi-entitlement` | Tra cứu quyền lợi BHYT & phiếu chuyển (T5) | `hi-checking` → `hi-referral-ask` → `hi-entitlement` → `hi-gateway-timeout` → `hi-card-not-yet-valid` → `hi-card-expired` → `hi-identity-mismatch` → `kiosk-handoff-to-desk` | happy (đúng nơi ĐK, hoặc C1 phiếu chuyển điện tử ≤ 10 ngày), error (`E-005` chưa tới hạn, `E-006` hết hạn, `E-007` lệch nhân thân, `E-008` không tra được phiếu điện tử, `E-009` cổng timeout 10s vẫn cấp số kèm cờ xác minh), edge (C3 không mang bản giấy, cấp số chờ xác minh BHYT; C2 có phiếu chuyển giấy cấp dãy `CT-xxx`, mọi ca ra quầy đều qua màn báo lý do `kiosk-handoff-to-desk` trước) | desktop 1024 |
 | `payment` | Thu phí công khám đầu buổi (T7) | `pay-method` → `pay-qr` → `pay-timeout` → `print-error-paid` → `kiosk-handoff-to-desk` | happy (quét QR đối soát trong 3 phút), error (`E-001` quá 3 phút chờ QR, `E-010` kẹt giấy sau khi đã thu tiền), edge (chọn đóng tiền mặt tại quầy, hết hạn QR chuyển quầy, hoặc lỗi in sau khi đã thu tiền — cả 3 đều qua màn báo lý do `kiosk-handoff-to-desk` dùng chung trước khi vào hàng đợi quầy) | desktop 1024 |
 | `family-registration` | Đăng ký hộ nhóm gia đình (T2) | `kiosk-identify` [chung] → `family-person-confirm` → `family-add-or-finish` → `family-summary` → `family-tickets-printed` | happy (đăng ký liên tiếp 2–4 người, gộp thanh toán và in phiếu), error (`E-012` chặn đăng ký người thứ 5), edge (quét nhầm người quét lại, sửa 1 dòng ở bảng tổng hợp, người thân vắng mặt vẫn được tra triệu chứng/BHYT và xếp phòng/STT đầy đủ ngay tại ki-ốt do người đăng ký hộ trả lời thay `BR-017`; nếu bị gọi "Qua lượt" lúc ở khu chờ thì xử lý như mọi bệnh nhân khác `BR-018`) | desktop 1024 |
 | `web-booking` | Đặt lịch khám từ xa trên web (T3) | `web-login` → `web-login-locked` → `web-register` → `web-patient-pick` → `web-relative-add` → (chọn triệu chứng/phòng trước) → `web-slot-pick` → `web-pay-qr` → `web-pay-timeout` → `web-booking-confirm` → `web-booking-conflict` → `web-booking-list` → `web-cancel-refund` → `web-privacy-withdraw` | happy (chọn triệu chứng/phòng → tra BHYT → chọn ngày giờ và hình thức khám → đặt lịch BHYT giữ chỗ hoặc dịch vụ thanh toán QR 10 phút), error (`E-004` trùng lịch/vượt hạn mức, quá 10 phút hủy lịch tạm, sai mật khẩu 5 lần khóa 15 phút có màn `web-login-locked` riêng), edge (thêm người thân < 16 tuổi cần giám hộ, hủy lịch ≥ 12h hoàn tiền vs < 12h, rút lại đồng ý DLCN) | mobile 375 |
@@ -522,7 +524,7 @@ flowchart TD
 | `hi-checking` [13] | `hi-entitlement` [15] | Cổng giám định trả kết quả | Thẻ còn hạn và đúng nơi đăng ký KCB ban đầu |
 | `hi-checking` [13] | `hi-entitlement` [15] | Kênh BHXH trả mã phiếu chuyển điện tử | Khác nơi ĐK ban đầu nhưng có phiếu chuyển điện tử ≤ 10 ngày làm việc (Nhánh C1) |
 | `hi-checking` [13] | `hi-referral-ask` [14] | Kênh BHXH không trả kết quả | Khác nơi ĐK ban đầu và không tra được phiếu chuyển điện tử (`E-008`) |
-| `hi-referral-ask` [14] | `hi-entitlement` [15] | Chạm "Không có giấy chuyển tuyến" | Hưởng theo diện Thông cấp cấp cơ bản (Nhánh C3) |
+| `hi-referral-ask` [14] | `hi-pending` [16b] | Chạm "Không có bản giấy" | Tiếp tục đăng ký và xác minh BHYT tại quầy (C3) |
 | `hi-referral-ask` [14] | `kiosk-handoff-to-desk` [53] | Chạm "Có giấy chuyển bản giấy" | In phiếu dãy ưu tiên `CT-xxx`, báo lý do chuyển quầy đối chiếu bản gốc (Nhánh C2) |
 | `kiosk-handoff-to-desk` [53] | `desk-case-queue` [40] | Tự động sau khi hiện xong màn báo lý do | Áp dụng cho mọi ca chuyển quầy từ `hi-entitlement` |
 | `hi-card-not-yet-valid` [44] | `pay-method` [17] | Chạm "Khám theo diện dịch vụ" | Chuyển sang diện thu phí đầu buổi |

@@ -160,10 +160,10 @@ sequenceDiagram
             KI-->>NB: In phiếu dãy ưu tiên CT, hướng dẫn tới quầy
             NB->>NV: Đưa bản gốc để đối chiếu
             NV->>KI: Nhập mã phiếu sau khi đối chiếu xong
-        else C3 - Không có phiếu nào
+        else C3 - Chưa tra được phiếu điện tử và không mang bản giấy
             NB->>KI: Trả lời không có
-            KI->>KI: Ghi diện "Thông cấp"
-            KI-->>NB: Hiện quyền lợi được hưởng trước khi in phiếu
+            KI->>KI: Chờ xác minh BHYT
+            KI-->>NB: Hướng dẫn xác minh BHYT tại quầy
             Note over KI,NB: Vẫn cấp số bình thường, không từ chối tiếp nhận
         end
     end
@@ -175,4 +175,4 @@ sequenceDiagram
 |---|---|
 | Mất mạng giữa lúc tra phiếu chuyển | Xử lý như nhánh C2: in phiếu dãy ưu tiên CT và chuyển quầy, nhân viên tra lại khi có mạng |
 | Nhánh C1 phụ thuộc bên ngoài | Chưa xác nhận BHXH có mở kênh tra cứu cho cơ sở tiếp nhận hay không — xem OQ-9 trong spec. Chưa có thì mọi ca khác nơi đăng ký rơi hết về C2 |
-| Vì sao C3 vẫn cấp số | Chính sách thông cấp theo Nghị định 188/2025. Chặn người bệnh ở đây là áp nhầm quy định "trái tuyến" đã bỏ, dẫn tới thu sai tiền và bị xuất toán khi giám định |
+| Vì sao C3 vẫn cấp số | Việc chưa xuất trình được phiếu chưa đủ để kết luận quyền lợi của lượt khám |

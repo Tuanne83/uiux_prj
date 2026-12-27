@@ -121,6 +121,7 @@ button{font-family:inherit;cursor:pointer}
   display:flex;align-items:center;justify-content:center;gap:12px;
   transition:background-color .2s,color .2s,border-color .2s;
 }
+a.btn{text-decoration:none}
 .btn-primary{background:var(--primary);color:#FFFFFF}
 .btn-primary:hover{background:#0369A1}
 .btn-outline{background:var(--bg);border-color:var(--primary);color:var(--primary)}
@@ -200,7 +201,7 @@ button{font-family:inherit;cursor:pointer}
       </div>
       <div class="actions" style="max-width:800px">
         <button class="btn btn-primary" data-go="kiosk-handoff-to-desk">Có, tôi có bản giấy</button>
-        <button class="btn btn-primary" data-go="hi-entitlement">Không có bản giấy</button>
+        <button class="btn btn-primary" data-go="hi-pending">Không có bản giấy</button>
       </div>
     </section>
 
@@ -225,6 +226,19 @@ button{font-family:inherit;cursor:pointer}
       </div>
       <div class="actions" style="max-width:800px">
         <button class="btn btn-primary" data-go="hi-checking">Tôi đã hiểu</button>
+      </div>
+    </section>
+
+    <section class="screen" id="hi-pending">
+      <div class="col">
+        <div class="ico is-warning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>
+        </div>
+        <h1 class="title">Chờ xác minh BHYT</h1>
+        <p class="lead">Quý khách vẫn có thể lấy số khám. Mời đến quầy tiếp đón để kiểm tra BHYT.</p>
+      </div>
+      <div class="actions" style="max-width:800px">
+        <a class="btn btn-primary" href="kiosk-registration-prototype.html#s06">Lấy số khám</a>
       </div>
     </section>
 
@@ -320,7 +334,7 @@ button{font-family:inherit;cursor:pointer}
 <script>
 (function(){
   var timer = null;
-  var ids = ['hi-checking','hi-referral-ask','hi-entitlement','hi-gateway-timeout',
+  var ids = ['hi-checking','hi-referral-ask','hi-entitlement','hi-pending','hi-gateway-timeout',
              'hi-card-not-yet-valid','hi-card-expired','hi-identity-mismatch','kiosk-handoff-to-desk'];
 
   function show(id){

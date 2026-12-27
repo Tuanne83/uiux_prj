@@ -1226,7 +1226,7 @@
           </div>
           <p class="free-line" style="top:1304px;font-size:28px;line-height:42px;color:var(--ink-2)">Chạm một lựa chọn bên dưới.</p>
           <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="refYes()">Có, tôi có bản giấy</div>
-          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="refNo()">Không có bản giấy</div>
+          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="show('s16b')">Không có bản giấy</div>
         </section>
 
         <!-- 15 · hi-entitlement (62:71) -->
@@ -1259,6 +1259,17 @@
           </div>
           <p class="free-line" style="top:1088px;font-size:28px;line-height:42px;color:var(--ink-2)">Quý khách không cần thử lại trên máy.</p>
           <div class="btn btn-primary" style="left:72px;top:1592px;width:936px;height:112px" onclick="hiUnderstood()">Tôi đã hiểu</div>
+        </section>
+
+        <section class="screen" id="s16b" data-flow="Flow 03 · Bảo hiểm y tế"
+                 data-label="16b · Chờ xác minh BHYT" data-title="Chờ xác minh BHYT">
+          <p class="bhyt-cap">Bảo hiểm y tế</p>
+          <div class="badge96" style="top:488px;background:var(--warn-border)"><img src="assets/flow03/clock-slow.svg" alt=""></div>
+          <div class="panel" style="top:648px;height:360px">
+            <p style="top:39px;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:36px;line-height:56px">Quý khách vẫn có thể lấy số khám.</p>
+            <p style="top:199px;font-size:30px;line-height:45px;color:var(--ink-2)">Mời đến quầy tiếp đón để kiểm tra BHYT.</p>
+          </div>
+          <div class="btn btn-primary" style="left:72px;top:1592px;width:936px;height:112px" onclick="hiUnderstood()">Tiếp tục đăng ký</div>
         </section>
 
         <!-- 44 · hi-card-not-yet-valid (62:123) -->
@@ -2700,14 +2711,6 @@ function setEnt(a,b,c){
 
 /* 14 · hỏi phiếu chuyển tuyến (117:130 / 117:131) */
 function refYes(){ goNode('62:201'); }
-function refNo(){
-  if(HI.ctx === 1) FV.service[famIdx()] = true;   /* đánh dấu người này thuộc diện dịch vụ */
-  setEnt('Quý khách khám theo diện dịch vụ',
-         'Khi lấy số khám: Không cần thanh toán',
-         'Khi khám: Quý khách thanh toán theo bảng giá dịch vụ của bệnh viện.');
-  goNode('62:71');
-}
-
 /* Nút hội tụ "Tôi đã hiểu" / "Khám theo diện dịch vụ" (94:213 · 117:156 · 117:132 · 117:134) */
 function hiUnderstood(){
   if(HI.ctx === 0){

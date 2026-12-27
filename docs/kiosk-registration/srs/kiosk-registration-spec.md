@@ -62,7 +62,7 @@ Hệ thống dùng **một lớp hàng đợi duy nhất** — số thứ tự k
 | FR-kiosk-registration-007 | So mã nơi đăng ký ban đầu | Sau khi tra cứu thẻ, hệ thống phải so mã nơi đăng ký khám ban đầu với mã cơ sở của bệnh viện và ghi nhận diện tương ứng | P0 | test | BS D9 · TT 01/2025/TT-BYT |
 | FR-kiosk-registration-008 | Tra cứu phiếu chuyển điện tử | Khi mã nơi đăng ký ban đầu khác mã cơ sở, hệ thống phải tra cứu phiếu chuyển điện tử trên kênh của BHXH theo số định danh cá nhân và ghi mã phiếu còn hiệu lực vào hồ sơ khám | P0 | test | BS Luồng C1 — **phụ thuộc OQ-9** |
 | FR-kiosk-registration-009 | Xử lý phiếu chuyển bản giấy | Nếu không tra được phiếu điện tử, thì hệ thống phải hỏi người bệnh có bản giấy không; có thì in phiếu thuộc dãy ưu tiên `CT-xxx` và hướng dẫn tới quầy đối chiếu bản gốc | P0 | demo | BS Luồng C2 |
-| FR-kiosk-registration-010 | Cấp số theo diện thông cấp | Nếu không có phiếu chuyển dưới bất kỳ dạng nào, thì hệ thống phải vẫn cấp số khám theo diện thông cấp, hiển thị quyền lợi được hưởng trước khi in phiếu, và ghi diện "Thông cấp" vào hồ sơ giám định | P0 | test | BS Luồng C3 · NĐ 188/2025/NĐ-CP |
+| FR-kiosk-registration-010 | Cấp số khi chờ xác minh BHYT | Khi chưa tra được phiếu điện tử và người bệnh không mang bản giấy, hệ thống cho tiếp tục đăng ký, cấp số khám và hướng dẫn xác minh BHYT tại quầy | P0 | test | BS Luồng C3 · NĐ 188/2025/NĐ-CP |
 
 ### 3.3 Nhận diện diện ưu tiên
 
@@ -171,7 +171,7 @@ Hệ thống dùng **một lớp hàng đợi duy nhất** — số thứ tự k
 | BR-kiosk-registration-001 | Số thứ tự ki-ốt cấp ra chính là số khám tại phòng khám; không sinh số tiếp đón riêng rồi lấy số lần hai | Mọi lượt cấp số | FR-kiosk-registration-020 | BS Mục 5 |
 | BR-kiosk-registration-002 | Người có thẻ đang giá trị được hưởng quyền lợi tại bệnh viện cấp cơ bản kể cả khi đăng ký ban đầu ở cơ sở khác | Sau khi tra cứu thẻ | FR-kiosk-registration-010 | NĐ 188/2025/NĐ-CP |
 | BR-kiosk-registration-003 | Phiếu chuyển cơ sở có giá trị 10 ngày làm việc kể từ ngày ký; quá hạn xử lý như không có phiếu | Khi tra được phiếu chuyển | FR-kiosk-registration-008 | TT 01/2025/TT-BYT |
-| BR-kiosk-registration-004 | Không có phiếu chuyển dưới bất kỳ dạng nào thì **vẫn cấp số** theo diện thông cấp, tuyệt đối không từ chối tiếp nhận | Nhánh C3 | FR-kiosk-registration-010 | BS Mục 9 Risks · NĐ 188/2025 |
+| BR-kiosk-registration-004 | Thiếu bản giấy ở nhánh C3 thì vẫn cấp số và chờ xác minh BHYT. Không tự gán diện dịch vụ hoặc mức hưởng | Nhánh C3 | FR-kiosk-registration-010 | BS Mục 9 Risks · NĐ 188/2025 |
 | BR-kiosk-registration-005 | Thẻ chưa tới ngày có giá trị sử dụng thì báo ngày bắt đầu hưởng và chuyển sang diện thu phí | Kiểm tra giá trị thẻ | FR-kiosk-registration-006 | BS D11 |
 | BR-kiosk-registration-006 | Thẻ hết hạn hoặc tạm dừng thì chuyển diện thu phí và ghi chú cần xác minh tại quầy | Kiểm tra giá trị thẻ | FR-kiosk-registration-006 | BS D11 |
 | BR-kiosk-registration-007 | Thông tin nhân thân trên thẻ không khớp thì chuyển thẳng quầy tiếp đón, không tự xử lý tại ki-ốt | Kiểm tra giá trị thẻ | FR-kiosk-registration-006 | BS D11 |
@@ -239,7 +239,7 @@ Hệ thống dùng **một lớp hàng đợi duy nhất** — số thứ tự k
 |---|---|---|
 | Luồng A — Tiếp đón và lấy số tại ki-ốt | Người bệnh khám vãng lai: nhận diện, tra cứu thẻ, đối chiếu nơi đăng ký, chọn triệu chứng, thu phí nếu có, cấp số và in phiếu | FR-001 đến FR-022 |
 | Luồng B — Đặt lịch trên web và check-in | Đăng nhập, chọn hồ sơ và khung giờ, giữ chỗ hoặc thanh toán trước, ngày khám quét mã hẹn tại ki-ốt | FR-023 đến FR-029 |
-| Luồng C — Đối chiếu nơi đăng ký ban đầu và phiếu chuyển | Chạy chèn giữa Luồng A sau bước tra cứu thẻ, và chạy lại khi check-in ở Luồng B; ba nhánh C1 phiếu điện tử, C2 phiếu giấy, C3 thông cấp | FR-007 đến FR-010 |
+| Luồng C — Đối chiếu nơi đăng ký ban đầu và phiếu chuyển | Chạy chèn giữa Luồng A sau bước tra cứu thẻ, và chạy lại khi check-in ở Luồng B; ba nhánh C1 phiếu điện tử, C2 phiếu giấy, C3 chờ xác minh BHYT | FR-007 đến FR-010 |
 
 ## 10. Screens (tóm tắt — chi tiết ở ascii-wireframe/)
 
