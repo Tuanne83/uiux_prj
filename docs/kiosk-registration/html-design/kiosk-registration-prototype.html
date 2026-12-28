@@ -2684,7 +2684,8 @@ function issueVisit(){
     }
   }
   const visit = issuedVisit;
-  document.querySelector('#s06 .num').textContent = visit ? visit.code : 'A023';
+  const reservedNumber = HI.ctx === 3 && CK.stt;
+  document.querySelector('#s06 .num').textContent = reservedNumber || visit?.code || 'A023';
   document.getElementById('s06').classList.toggle('priority-pending', visit?.status === 'pending');
 }
 
@@ -3964,8 +3965,6 @@ function show(id){
   if(id === 's17' || id === 's18' || id === 's47') renderPayAmount();
   if(id === 's32b') ckRender();
   if(/^s0(1|2)/.test(id)) CK.stt = '';          /* phiên ki-ốt mới */
-  if(id === 's06') document.querySelector('#s06 .ticket-card .num').textContent =
-    (HI.ctx === 3 && CK.stt) || 'A023';
   if(id === 's40') renderDk40();
   if(id === 's41') renderDk41();
   if(id === 's42a') renderDk42a();
