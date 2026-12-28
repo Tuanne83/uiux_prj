@@ -840,6 +840,13 @@
   .wb-sheet.on{display:flex}
   .wb-sheet .hd{margin:0;width:100%;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:28px;
                 line-height:38px;color:var(--ink)}
+  .wb-pop-bg{position:absolute;left:0;right:0;top:0;height:100%;background:rgba(15,23,42,.45);
+             display:none;align-items:center;justify-content:center;z-index:5}
+  .wb-pop-bg.on{display:flex}
+  .wb-pop{width:340px;background:#fff;border-radius:18px;padding:24px 17.5px;display:flex;
+          flex-direction:column;gap:16px}
+  .wb-pop .hd{margin:0;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:28px;
+              line-height:38px;color:var(--ink)}
   .wb-hrs{margin:0;width:100%;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:32px;
           line-height:38px;color:var(--ink)}
   .wb-ok{margin:0;width:100%;font-size:16px;line-height:24px;color:#166534}
@@ -2039,6 +2046,16 @@
             <p class="wb-note" id="wbQrWho">Nguyễn Văn An</p>
             <p class="wb-note" id="wbQrDate">09/12/2026</p>
             <p class="wb-note" id="wbQrTime">09:00–09:30</p>
+            <button class="wb-b sec" onclick="wbHoldAsk()"><p>Hủy đặt lịch</p></button>
+          </div>
+          <div class="wb-pop-bg" id="wbHoldPop">
+            <div class="wb-pop" role="dialog" aria-modal="true" aria-labelledby="wbHoldHd">
+              <p class="hd" id="wbHoldHd">Hủy đặt lịch?</p>
+              <p class="wb-note" id="wbHoldWhat"></p>
+              <p class="wb-note">Bạn chưa bị trừ tiền. Khung giờ đang giữ sẽ được nhả ra cho người khác.</p>
+              <button class="wb-act cc" style="width:100%;min-height:48px;height:auto" onclick="wbHoldCancel()"><p>Xác nhận hủy</p></button>
+              <button class="wb-b sec" style="border-width:2px" onclick="wbHoldClose()"><p>Không, tiếp tục thanh toán</p></button>
+            </div>
           </div>
         </section>
 
@@ -3736,6 +3753,25 @@ function wbQrStart(){                                       /* nhịp 0,75s như
   }, 750);
 }
 function wbQrStop(){ clearInterval(wbQrT); }
+/* CR-20261228-003 — hủy giữ chỗ khi chưa trả tiền, hỏi lại trước khi nhả khung giờ.
+   Đồng hồ vẫn chạy khi pop-up đang mở; hết giờ thì sang màn [51] như cũ. */
+function wbHoldAsk(){
+  const sec = document.getElementById('s62'), pop = document.getElementById('wbHoldPop');
+  document.getElementById('wbHoldWhat').textContent = `${WBS.who} · ${WB_DAYS[WBS.di][2]} · ${WBS.time}`;
+  pop.style.top = sec.scrollTop + 'px';              /* phủ đúng phần màn đang nhìn thấy */
+  sec.style.overflowY = 'hidden';
+  pop.classList.add('on');
+}
+function wbHoldClose(){
+  document.getElementById('wbHoldPop').classList.remove('on');
+  document.getElementById('s62').style.overflowY = '';
+}
+function wbHoldCancel(){
+  wbHoldClose(); wbQrStop();
+  WBS.time = '';
+  goNode('63:430');
+  toast('Đã hủy đặt lịch, khung giờ đã được nhả');
+}
 function wbPaid(){                                          /* 126:1555 / phím P (126:1054) */
   clearInterval(wbQrT);
   wbAdd(true);
@@ -4001,6 +4037,7 @@ function show(id){
   if(id === 's61') renderWbDone();
   if(id === 's64'){ wbShClose(); renderWbList(); }
   if(/^s(66|67|68|69|71)$/.test(id)) renderWbRoute();
+  wbHoldClose();
   if(id === 's62') wbQrStart(); else wbQrStop();
 }
 show(location.hash.slice(1) || 's01a-off');
