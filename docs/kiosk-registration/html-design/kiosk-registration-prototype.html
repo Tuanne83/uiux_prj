@@ -1015,7 +1015,7 @@
             <h2>Từ 75 tuổi trở lên</h2>
             <p>Quý khách thuộc diện được ưu tiên khám theo tuổi.</p></div>
           <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="pickWho('Người lớn', 's05a')">Đúng vậy, tiếp tục</div>
-          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="show('s05b')">Thông tin ưu tiên chưa đúng</div>
+          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="editPriority('Người lớn')">Thông tin ưu tiên chưa đúng</div>
         </section>
 
         <!-- ===== 05a2 · Ưu tiên · Trẻ dưới 6 tuổi ===== -->
@@ -1025,16 +1025,16 @@
             <h2>Trẻ em dưới 6 tuổi</h2>
             <p>Trẻ dưới 6 tuổi thuộc diện được ưu tiên khám.</p></div>
           <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="pickWho('Trẻ em', 's05a2')">Đúng vậy, tiếp tục</div>
-          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="show('s05b')">Thông tin ưu tiên chưa đúng</div>
+          <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="editPriority('Trẻ em')">Thông tin ưu tiên chưa đúng</div>
         </section>
 
         <!-- ===== 05b · Ưu tiên · Chưa chọn ===== -->
         <section class="screen" id="s05b" data-label="05b · Ưu tiên · Chưa chọn" data-step="6/7" data-back="s04"
                  data-title="Diện ưu tiên khám" data-sub="Vui lòng chọn một mục phù hợp.">
-          <div class="radio-row" style="top:528px" onclick="show('s05c')"><span class="dot">○</span><span class="txt">Thai sản</span></div>
-          <div class="radio-row" style="top:696px" onclick="show('s05c')"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
-          <div class="radio-row" style="top:864px" onclick="show('s05c')"><span class="dot">○</span><span class="txt">Người có công</span></div>
-          <div class="radio-row" style="top:1032px" onclick="show('s05c')"><span class="dot">○</span><span class="txt">Không thuộc diện nào</span></div>
+          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Thai sản</span></div>
+          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
+          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công</span></div>
+          <div class="radio-row" style="top:1032px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Không thuộc diện nào</span></div>
           <div class="btn btn-disabled" style="left:72px;top:1496px;width:936px;height:112px">Tiếp tục</div>
           <p class="help-line" style="top:1656px">Chọn một mục để tiếp tục.</p>
         </section>
@@ -1042,11 +1042,11 @@
         <!-- ===== 05c · Ưu tiên · Đã chọn ===== -->
         <section class="screen" id="s05c" data-label="05c · Ưu tiên · Đã chọn" data-step="6/7" data-back="s04"
                  data-title="Diện ưu tiên khám" data-sub="Quý khách có thể chạm để thay đổi lựa chọn.">
-          <div class="radio-row" style="top:528px" onclick="show('s05b')"><span class="dot">○</span><span class="txt">Thai sản</span></div>
-          <div class="radio-row" style="top:696px" onclick="show('s05b')"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
-          <div class="radio-row" style="top:864px" onclick="show('s05b')"><span class="dot">○</span><span class="txt">Người có công</span></div>
-          <div class="radio-row" style="top:1032px"><span class="dot">●</span><span class="txt">Không thuộc diện nào</span></div>
-          <div class="btn btn-primary" style="left:72px;top:1496px;width:936px;height:112px" onclick="goNode('18:693')">Tiếp tục</div>
+          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Thai sản</span></div>
+          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
+          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công</span></div>
+          <div class="radio-row" style="top:1032px" onclick="selectPriority(this)"><span class="dot">●</span><span class="txt">Không thuộc diện nào</span></div>
+          <div class="btn btn-primary" style="left:72px;top:1496px;width:936px;height:112px" onclick="continueFromPriority()">Tiếp tục</div>
           <p class="help-line" style="top:1656px">Nếu chưa đúng, quý khách chạm lại lựa chọn phía trên.</p>
         </section>
 
@@ -2639,6 +2639,28 @@ const SYMPTOMS = {
 };
 const RT = { who:'Người lớn', region:'Đầu, mặt, cổ', list:[], symptom:'' };
 
+let priorityAgeGroup = 'Người lớn';
+let selectedPriority = 'Không thuộc diện nào';
+
+function editPriority(ageGroup){
+  priorityAgeGroup = ageGroup;
+  show('s05b');
+}
+
+function selectPriority(row){
+  selectedPriority = row.querySelector('.txt').textContent;
+  document.querySelectorAll('#s05c .radio-row').forEach(option => {
+    const selected = option.querySelector('.txt').textContent === selectedPriority;
+    option.querySelector('.dot').textContent = selected ? '●' : '○';
+  });
+  show('s05c');
+}
+
+function continueFromPriority(){
+  const group = selectedPriority === 'Thai sản' ? 'Phụ nữ mang thai' : priorityAgeGroup;
+  pickWho(group, 's05c');
+}
+
 function pickWho(w, previous = 's07'){
   RT.who = w;
   RT.regionSource = previous;
@@ -3066,8 +3088,8 @@ document.addEventListener('keydown', e=>{
 function endSession(){ show('s01a-off'); }
 
 /* Bộ chọn kịch bản — Figma dùng phím 1..7 trên màn 13 (117:138…117:144) */
-const HI_LABEL = ['0 · Đủ quyền lợi','1 · Cổng chậm','2 · Mất mạng','3 · Thẻ chưa hiệu lực',
-                  '4 · Thẻ hết hạn','5 · Sai danh tính','6 · Hỏi giấy chuyển','7 · Ngoại tuyến'];
+const HI_LABEL = ['1 · Đủ quyền lợi','2 · Cổng chậm','3 · Mất mạng','4 · Thẻ chưa hiệu lực',
+                  '5 · Thẻ hết hạn','6 · Sai danh tính','7 · Hỏi giấy chuyển','Ngoại tuyến'];
 (function(){
   const bar = document.getElementById('scenBar');
   if(!bar) return;
