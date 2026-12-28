@@ -1014,7 +1014,7 @@
           <div class="priority-card"><div class="badge">✓</div>
             <h2>Từ 75 tuổi trở lên</h2>
             <p>Quý khách thuộc diện được ưu tiên khám theo tuổi.</p></div>
-          <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="goNode('18:693')">Đúng vậy, tiếp tục</div>
+          <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="pickWho('Người lớn', 's05a')">Đúng vậy, tiếp tục</div>
           <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="show('s05b')">Thông tin ưu tiên chưa đúng</div>
         </section>
 
@@ -1024,7 +1024,7 @@
           <div class="priority-card"><div class="badge">✓</div>
             <h2>Trẻ em dưới 6 tuổi</h2>
             <p>Trẻ dưới 6 tuổi thuộc diện được ưu tiên khám.</p></div>
-          <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="goNode('18:693')">Đúng vậy, tiếp tục</div>
+          <div class="btn btn-primary" style="left:72px;top:1480px;width:936px;height:112px" onclick="pickWho('Trẻ em', 's05a2')">Đúng vậy, tiếp tục</div>
           <div class="btn btn-outline" style="left:72px;top:1616px;width:936px;height:112px" onclick="show('s05b')">Thông tin ưu tiên chưa đúng</div>
         </section>
 
@@ -1099,7 +1099,7 @@
 
         <!-- ===== 08 · Chọn vùng cơ thể ===== -->
         <section class="screen" id="s08" data-flow="Flow 02 · Định tuyến triệu chứng"
-                 data-label="08 · Chọn vùng cơ thể" data-back="s07" data-emg-to="s11"
+                 data-label="08 · Chọn vùng cơ thể" data-back="@back08" data-emg-to="s11"
                  data-title="Quý khách đau ở đâu?" data-sub="Chạm vùng cơ thể hoặc tên vùng bên dưới.">
           <p style="position:absolute;left:72px;top:464px;width:160px;margin:0;font-size:24px;line-height:36px;color:var(--ink-2)">Khám cho:</p>
           <p id="who-08" style="position:absolute;left:248px;top:464px;width:760px;margin:0;font-size:28px;line-height:44px">Người lớn</p>
@@ -2558,7 +2558,7 @@ const MEMBERS = {1:['NGUYỄN VĂN AN','1948'],2:['HOÀNG THỊ HOA','1987'],
 
 /* 03a/03c · "Tiếp tục nhập tay" (18:1470 / 18:1527) — 6 khối CONDITIONAL */
 function mNext(){
-  const valid = mOK(MV), inGroup = (FV.need === 1 || FV.need === 2);
+  const valid = mOK(MV), inGroup = FV.need === 2;
   if(!valid) return;
   if(MV === '000000000000') return goNode('94:103');            // mã test → overlay gọi điều dưỡng
   if(!inGroup) return goNode('18:563');                          // chưa chọn nhu cầu nhóm → 04
@@ -2583,7 +2583,14 @@ function back02a(){
 function pickNeed(n){
   FV.need = n; resetInput();
   if(n === 3) return goNode('94:119');       // Đã đặt lịch hẹn trước → Flow 07
-  FV.inFlow = true; FV.memberIdx = 0; show('s02a');
+  FV.inFlow = n === 2;
+  FV.memberIdx = 0;
+  if(n === 1){
+    [FV.name, FV.birth] = MEMBERS[1];
+    applyIdentity();
+    HI.ctx = 0;
+  }
+  show('s02a');
 }
 
 /* 06 · "Đăng ký thêm cho người thân" (94:208) — chỉ chạy khi doneCount < 4 */
@@ -2632,7 +2639,13 @@ const SYMPTOMS = {
 };
 const RT = { who:'Người lớn', region:'Đầu, mặt, cổ', list:[], symptom:'' };
 
-function pickWho(w){ RT.who = w; show('s08'); renderRouting(); }
+function pickWho(w, previous = 's07'){
+  RT.who = w;
+  RT.regionSource = previous;
+  show('s08');
+  renderRouting();
+}
+function back08(){ show(RT.regionSource || 's07'); }
 
 function pickRegion(r){
   RT.region = r;
@@ -2958,7 +2971,7 @@ function renderPayAmount(){
    y hệt nhánh cuối của nút "Tiếp tục" ở màn nhập tay) */
 let scanFail = 0;
 function scanOk(){
-  const inGroup = (FV.need === 1 || FV.need === 2);
+  const inGroup = FV.need === 2;
   if(!inGroup) return goNode('18:563');
   if(FV.doneCount < 4 && !FV.resumeFamily){
     FV.inFlow = true; FV.resumeFamily = false; FV.memberIdx = FV.doneCount + 1;
