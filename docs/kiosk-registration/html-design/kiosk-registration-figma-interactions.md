@@ -807,6 +807,16 @@ CR-20261228-002 (trang chủ và diện ưu tiên):
 - `s60` đổi tiêu đề; nút xem lịch thay bằng "Quay về trang chủ".
 - `s65` thêm quy định hoàn hủy và đến muộn.
 
+Thống nhất nút trên web (HCI-L04 Consistency, HCI-L02 Similarity):
+
+- "Quay lại" là nút ngắn ở đầu màn (`s58`, `s59`, `s65`–`s69`, `s71`); "Chọn lại" ở `s71` đổi thành nút này.
+- "Quay về trang chủ" một kiểu; "Lưu hồ sơ" cùng cỡ chữ với nút chính khác.
+- "Đặt lịch khám" là nút chính ở cả `s72` và `s64`.
+- Lựa chọn trả lời (`s67`, `s68`, "Có"/"Không" ở `s69`) là thẻ xám có mũi tên, khác nút điều hướng.
+- "Gọi 115" ở `s70` là nút đỏ đặc, khác nút hủy lịch.
+- "Quay lại" ở `s59` về màn phòng được gợi ý `s71` (Figma về chọn người khám).
+- Tên nút thống nhất: "Đổi khung giờ khác" (`s60`, `s63`), "Lịch hẹn của tôi" (`s72`, `s61`), "Thêm hồ sơ người thân" (`s72`, `s57`).
+
 ## 6. Phím tắt và điều kiện nhập liệu
 
 Đã tách ra file riêng: [[docs/kiosk-registration/html-design/kiosk-registration-shortcuts.md|Phím tắt và điều kiện nhập liệu]]
