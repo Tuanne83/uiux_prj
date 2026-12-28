@@ -775,6 +775,38 @@ BHYT hoặc dịch vụ đã thanh toán), danh sách lịch hẹn (`s64`, kèm 
   Nay đã tách tên: màn 06 dùng `.tile-hall`, Flow 10 dùng `.lbx`. Khi thêm màn mới nên đặt tên class
   có tiền tố riêng cho flow.
 
+## 5bis. Chỗ prototype HTML cố ý khác Figma (CR-20261228-001)
+
+Các mục ở trên mô tả Figma. Bản HTML khác ở những điểm sau:
+
+| Mã | Bản HTML |
+|---|---|
+| A1 | Người được chọn hoặc vừa thêm đi theo suốt luồng đặt lịch |
+| A2 | Hủy từ 12 giờ: "Chờ duyệt hoàn"; dưới 12 giờ: "Đã hủy, không hoàn phí"; BHYT: "Đã hủy", sheet không nhắc hoàn tiền |
+| A3 | Ki-ốt đọc đúng lịch của web; mã đã hủy sang màn 35. Quét QR = lịch vừa đặt hoặc vừa mở "Xem mã QR" |
+| A4 | Báo trùng theo người + ngày. `HEN-001236` dời sang 10/12, còn 72 giờ |
+| A5 | Khóa ở lần sai thứ 5 |
+| A6 | Chưa chọn giờ thì nút "Tiếp tục" khóa |
+| A7 | "Quay về trang chủ" về màn chọn người khám |
+| A8 | Mỗi lịch một bản ghi: `HEN-001234`, rồi từ `HEN-001238` |
+| A9 | "Khám BHYT · Giữ chỗ, xác thực tại viện" |
+
+Nhóm B (bổ sung theo báo cáo, Figma chưa có):
+
+| Mã | Màn | Bản HTML |
+|---|---|---|
+| B1 | [50] `s62` | Hộp "Quy định trước khi trả tiền": hoàn hủy và đến muộn |
+| B2 | [28] `s61` | Nói rõ đến muộn quá 20 phút thì nhận số mới; lịch đã trả tiền thêm "Tiền đã đóng vẫn được giữ" |
+| B3 | [28] `s61` | Nút "Lưu mã QR", tải ảnh PNG |
+| B4 | [28] `s61`, `s06` | Số giữ trước `A005`, `A006`…; check-in đúng giờ thì ki-ốt in đúng số này, đến muộn in số mới |
+
+CR-20261228-002 (trang chủ và diện ưu tiên):
+
+- Đăng nhập, đăng ký và "Quay về trang chủ" về màn mới `s72` (web-home); Figma không có màn này. Thay cho dòng A7 ở trên.
+- `s66` là "Diện ưu tiên" thay cho "Khám cho ai"; dưới 16 tuổi tự dùng triệu chứng trẻ em.
+- `s60` đổi tiêu đề; nút xem lịch thay bằng "Quay về trang chủ".
+- `s65` thêm quy định hoàn hủy và đến muộn.
+
 ## 6. Phím tắt và điều kiện nhập liệu
 
 Đã tách ra file riêng: [[docs/kiosk-registration/html-design/kiosk-registration-shortcuts.md|Phím tắt và điều kiện nhập liệu]]

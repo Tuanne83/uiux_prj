@@ -124,6 +124,9 @@ Flow 09 trên 2 màn; Flow 10 không có phím nào).
 | `001237` | — | 33 · xác nhận — Lò Thị Lan · 07/12/2026 · 14:00–14:30 (lệch 21 phút nên rẽ sang 34 · đến muộn) |
 | Đủ 6 số nhưng không khớp | — | 35 · không tìm thấy lịch hẹn |
 
+> Bản HTML khác Figma (CR-20261228-001): `001236` là 10/12/2026 · 08:00–08:30; mã đã hủy sang màn 35;
+> lịch đặt thêm trên web có mã từ `001238`.
+
 ### 3.3 Mã nhân viên ở lớp phủ 37
 
 | Gõ vào | Kết quả |
@@ -136,7 +139,7 @@ Flow 09 trên 2 màn; Flow 10 không có phím nào).
 | Gõ vào | Kết quả |
 |---|---|
 | `MinhHoa123` | Đăng nhập thành công |
-| Mật khẩu khác | 54e · báo sai; quá 5 lần sai thì khoá 15 phút |
+| Mật khẩu khác | 54e · báo sai; sai lần thứ 5 thì khoá 15 phút (CR-20261228-001, Figma là lần thứ 6) |
 
 ### 3.5 Mã ca ở màn quầy (40)
 
