@@ -722,6 +722,16 @@
   .wb-b.sec p{font-size:16px;line-height:24px;color:var(--ink)}
   .wb-b.back{width:112px;height:48px;padding:9px 12px}          /* 126:671 · 695 · 719 · 739 */
   .wb-b.off{background:var(--disabled-bg);cursor:default}
+  /* lựa chọn trả lời: thẻ viền xám, chữ căn trái, có mũi tên */
+  .wb-opt{width:100%;min-height:56px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);
+          border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+          cursor:pointer;font:inherit;text-align:left}
+  .wb-opt p{margin:0;font-size:18px;line-height:24px;color:var(--ink)}
+  .wb-opt::after{content:'›';font-size:24px;line-height:24px;color:var(--ink-2)}
+  /* gọi cấp cứu: đỏ đặc, chỉ dùng cho việc này */
+  .wb-sos{width:100%;min-height:64px;padding:12px;background:#b91c1c;border:0;border-radius:8px;
+          cursor:pointer;font:inherit}
+  .wb-sos p{margin:0;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:20px;line-height:28px;color:#fff}
   .wb-b.off p{font-size:16px;line-height:24px;color:var(--ink-2)}
   .wb-err{margin:0;width:100%;font-size:16px;line-height:24px;color:var(--danger)}
   .wb-try{width:100%;display:flex;flex-direction:column;gap:4px}
@@ -1963,7 +1973,7 @@
             <p class="wb-h1">Chọn người khám</p>
             <p class="wb-sub">Chạm vào tên người cần đặt lịch.</p>
             <div id="wbPeople" style="display:contents"></div>
-            <button class="wb-b sec" onclick="wbRelOpen('pick')"><p>+ Thêm hồ sơ người thân</p></button>
+            <button class="wb-b sec" onclick="wbRelOpen('pick')"><p>Thêm hồ sơ người thân</p></button>
             <button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>
           </div>
         </section>
@@ -2031,7 +2041,7 @@
             <div class="wb-ico warn"><img src="assets/flow06/clock.svg" alt=""></div>
             <p class="wb-h1b">Đã hết 10 phút giữ chỗ</p>
             <p class="wb-note">Lịch hẹn tạm đã hủy, khung giờ đã được nhả lại</p>
-            <button class="wb-b pri" onclick="goNode('63:430')"><p>Chọn lại khung giờ</p></button>
+            <button class="wb-b pri" onclick="goNode('63:430')"><p>Đổi khung giờ khác</p></button>
           </div>
         </section>
 
@@ -2047,6 +2057,7 @@
                  data-label="65 · web-privacy-withdraw" data-bare data-w="375" data-h="813" style="background:#fff">
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
+            <button class="wb-b sec back" onclick="show(WB.termsBack)"><p>Quay lại</p></button>
             <p class="wb-h1">Điều khoản và quyền riêng tư</p>
             <div class="wb-box">
               <p class="t">Hủy lịch và hoàn tiền</p>
@@ -2068,7 +2079,6 @@
             </div>
             <button class="wb-act cc" style="width:100%;min-height:48px;height:auto"
                     onclick="wbWithdraw()"><p>Xác nhận rút lại đồng ý</p></button>
-            <button class="wb-b sec" onclick="show(WB.termsBack)"><p>Quay lại</p></button>
           </div>
         </section>
 
@@ -2088,11 +2098,11 @@
             <p class="wb-note" id="wbWho67">Nguyễn Văn An</p>
             <p class="wb-sub" id="wbKind67">Người lớn</p>
             <p class="wb-sub">Chạm tên vùng cơ thể bên dưới.</p>
-            <button class="wb-b sec" onclick="wbRegion('Đầu, mặt, cổ')"><p>Đầu, mặt, cổ</p></button>
-            <button class="wb-b sec" onclick="wbRegion('Ngực')"><p>Ngực</p></button>
-            <button class="wb-b sec" onclick="wbRegion('Bụng')"><p>Bụng</p></button>
-            <button class="wb-b sec" onclick="wbRegion('Tay, chân')"><p>Tay, chân</p></button>
-            <button class="wb-b sec" onclick="wbRegion('Da')"><p>Da</p></button>
+            <button class="wb-opt" onclick="wbRegion('Đầu, mặt, cổ')"><p>Đầu, mặt, cổ</p></button>
+            <button class="wb-opt" onclick="wbRegion('Ngực')"><p>Ngực</p></button>
+            <button class="wb-opt" onclick="wbRegion('Bụng')"><p>Bụng</p></button>
+            <button class="wb-opt" onclick="wbRegion('Tay, chân')"><p>Tay, chân</p></button>
+            <button class="wb-opt" onclick="wbRegion('Da')"><p>Da</p></button>
           </div>
         </section>
 
@@ -2106,11 +2116,11 @@
             <p class="wb-note" id="wbWho68">Nguyễn Văn An</p>
             <p class="wb-note2" id="wbReg68">Đầu, mặt, cổ</p>
             <p class="wb-sub">Chọn mục gần đúng nhất với tình trạng của người khám.</p>
-            <button class="wb-b sec" onclick="wbSym(1)"><p id="wbS1">Đau đầu</p></button>
-            <button class="wb-b sec" onclick="wbSym(2)"><p id="wbS2">Chóng mặt</p></button>
-            <button class="wb-b sec" onclick="wbSym(3)"><p id="wbS3">Sốt</p></button>
-            <button class="wb-b sec" onclick="wbSym(4)"><p id="wbS4">Đau họng</p></button>
-            <button class="wb-b sec" onclick="wbSymNone()"><p>Không có mục nào khớp</p></button>
+            <button class="wb-opt" onclick="wbSym(1)"><p id="wbS1">Đau đầu</p></button>
+            <button class="wb-opt" onclick="wbSym(2)"><p id="wbS2">Chóng mặt</p></button>
+            <button class="wb-opt" onclick="wbSym(3)"><p id="wbS3">Sốt</p></button>
+            <button class="wb-opt" onclick="wbSym(4)"><p id="wbS4">Đau họng</p></button>
+            <button class="wb-opt" onclick="wbSymNone()"><p>Không có mục nào khớp</p></button>
           </div>
         </section>
 
@@ -2125,8 +2135,8 @@
             <p class="wb-note2" id="wbSym69">Đau đầu</p>
             <div class="wb-box"><p class="q">Quý khách có đang khó thở nhiều không?</p>
               <p>Chỉ cần chọn Có hoặc Không.</p></div>
-            <button class="wb-b sec" onclick="goNode('126:741')"><p>Có</p></button>
-            <button class="wb-b pri" onclick="goNode('126:755')"><p>Không</p></button>
+            <button class="wb-opt" onclick="goNode('126:741')"><p>Có</p></button>
+            <button class="wb-opt" onclick="goNode('126:755')"><p>Không</p></button>
           </div>
         </section>
 
@@ -2137,7 +2147,7 @@
             <p class="wb-h1">Cần cấp cứu ngay</p>
             <p class="wb-note">Không tiếp tục đặt lịch online.</p>
             <div class="wb-box" style="background:#fef2f2"><p class="v">Đến KHOA CẤP CỨU gần nhất hoặc gọi 115 để được hỗ trợ.</p></div>
-            <button class="wb-act cc" style="width:100%;min-height:48px;height:auto"><p>Gọi 115 – cấp cứu</p></button>
+            <button class="wb-sos"><p>Gọi 115 – cấp cứu</p></button>
             <button class="wb-b sec" onclick="goNode('126:721')"><p>Chạm nhầm, không phải trường hợp cấp cứu</p></button>
           </div>
         </section>
@@ -2147,13 +2157,13 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+            <button class="wb-b sec back" onclick="goNode('126:673')"><p>Quay lại</p></button>
             <p class="wb-h1">Phòng khám được gợi ý</p>
             <p class="wb-note" id="wbWho71">Nguyễn Văn An</p>
             <p class="wb-note" id="wbSym71">Đau đầu</p>
             <div class="wb-box"><p>PHÒNG KHÁM</p><p class="wb-code">03</p><p class="v">Nội tổng hợp · Tầng 1</p></div>
             <p class="wb-note">Quý khách xem số phòng và tầng bên trên.</p>
             <button class="wb-b pri" onclick="wbRoomOk()"><p>Xác nhận</p></button>
-            <button class="wb-b sec" onclick="goNode('126:673')"><p>Chọn lại</p></button>
           </div>
         </section>
 
@@ -3476,6 +3486,7 @@ function renderWbRel(){
   const box = document.getElementById('wbRel'); if(!box) return;
   const m = WBREL.minor, ok = !m || WBREL.guard;
   box.innerHTML = `<div class="wb-step"><p>Bước 1 / 4 · Người khám</p></div>
+<button class="wb-b sec back" onclick="show(WBREL.from === 'home' ? 's72' : 's57')"><p>Quay lại</p></button>
 <p class="wb-h1">Thêm hồ sơ người thân</p>
 <div class="wb-card">
   <div class="wb-field"><p>Họ và tên</p>
@@ -3490,9 +3501,8 @@ function renderWbRel(){
     <div class="bx"></div>
     <p>Tôi là cha/mẹ hoặc người giám hộ hợp pháp, xác nhận thông tin trên</p></button>` : ''}
   ${m && !WBREL.guard ? '<p class="wb-sub">Vui lòng tích xác nhận giám hộ để lưu hồ sơ.</p>' : ''}
-  ${ok ? '<button class="wb-b pri" onclick="wbRelSave()"><p style="font-size:16px;line-height:24px">Lưu hồ sơ</p></button>'
+  ${ok ? '<button class="wb-b pri" onclick="wbRelSave()"><p>Lưu hồ sơ</p></button>'
        : '<div class="wb-b off"><p>Lưu hồ sơ</p></div>'}
-  <button class="wb-b sec" onclick="show(WBREL.from === 'home' ? 's72' : 's57')"><p>Quay lại</p></button>
 </div>`;
 }
 function wbPickPerson(name){ WBS.who = name; WBPRI.sel = []; goNode('126:654'); }            /* 126:935 / 126:936 */
@@ -3551,6 +3561,7 @@ function renderWbSlot(){
   const full = WBS.di === 2;                    /* 11/12 đã hết khung giờ (126:469) */
   const d = WB_DAYS[WBS.di];
   box.innerHTML = `<div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 3 / 4 · Ngày giờ</p></div>
+<button class="wb-b sec back" onclick="show('s71')"><p>Quay lại</p></button>
 <p class="wb-h1">Chọn ngày, giờ khám</p>
 <div class="wb-box">
   <p class="t">Phòng khám 03 · Tầng 1</p>
@@ -3585,8 +3596,7 @@ ${full ? `<div class="wb-box"><p class="t">Không còn giờ</p>
   <p class="t">${WBS.service?'●':'○'} Khám dịch vụ</p><p>Cần thanh toán giữ chỗ</p>
   <p>Phí minh họa: 50.000 đ</p></button>`}
 ${full || !WBS.time ? '<div class="wb-b off"><p>Tiếp tục</p></div>'
-       : '<button class="wb-b pri" onclick="wbContinue()"><p>Tiếp tục</p></button>'}
-<button class="wb-b sec" onclick="goNode('63:418')"><p>Quay lại</p></button>`;
+       : '<button class="wb-b pri" onclick="wbContinue()"><p>Tiếp tục</p></button>'}`;
 }
 
 /* ===== Flow 06 · giữ chỗ + xác nhận (63:448 / 126:571 / 63:454 / 63:442 / 126:526) ===== */
@@ -3647,8 +3657,8 @@ function renderWbDone(){                                    /* 63:442 (BHYT) / 1
   ${b.paid ? '<p class="wb-paid">Đã thanh toán 50.000 đ</p>' : '<p>Khám BHYT · Giữ chỗ, xác thực tại viện</p>'}
   <p style="font-weight:700">Mang mã đến ki-ốt vào ngày hẹn.<br>Đến muộn quá 20 phút: mất ưu tiên theo giờ hẹn và nhận số khám mới.${b.paid ? ' Tiền đã đóng vẫn được giữ.' : ''}</p>
 </div>
-<button class="wb-b pri" onclick="goNode('63:460')"><p>Xem danh sách lịch hẹn</p></button>
-<button class="wb-b sec" style="border-color:#0369a1" onclick="show('s72')"><p style="color:#0369a1">Quay về trang chủ</p></button>`;
+<button class="wb-b sec" onclick="goNode('63:460')"><p>Lịch hẹn của tôi</p></button>
+<button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>`;
 }
 
 /* ===== Flow 06 · danh sách lịch hẹn + sheet hủy (126:1145 / 1228 / 1311) =====
@@ -3779,7 +3789,7 @@ ${wbCard('HEN-001237','Lò Thị Lan','07/12/2026 · 14:00–14:30','Phòng 03 �
 ${wbCard('HEN-001180','Lò Thị Lan','06/12/2026 · 09:00–09:30','Phòng 05 · Đã hủy lịch','Chờ duyệt hoàn','#fef3c7','')}
 ${wbCard('HEN-001098','Hoàng Thị Hoa','05/12/2026 · 08:00–08:30','Phòng 05 · Đã hủy lịch','Đang hoàn tiền','#fef3c7','')}
 ${wbCard('HEN-001020','Lò Văn Bình','04/12/2026 · 09:00–09:30','Phòng 05 · Đã hủy lịch','Từ chối hoàn','#fef2f2','')}
-<button class="wb-b sec" onclick="wbNewBooking()"><p>Đặt lịch mới</p></button>
+<button class="wb-b pri" onclick="wbNewBooking()"><p>Đặt lịch khám</p></button>
 <button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>
 <p class="wb-sub">Mang mã QR đã cấp đến ki-ốt sảnh viện vào ngày hẹn để quét nhận lịch.</p>`;
 }
