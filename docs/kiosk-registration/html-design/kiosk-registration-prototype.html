@@ -297,6 +297,9 @@
   .priv-box .bar{position:absolute;left:100px;height:12px;border-radius:6px;background:var(--line)}
   .priv-box .note{position:absolute;left:100px;top:136px;font-size:24px;line-height:32px;color:var(--ink-2)}
 
+  #s06 .priority-guide{display:none}
+  #s06.priority-pending .map-box{display:none}
+  #s06.priority-pending .priority-guide{display:block}
   .map-box{position:absolute;left:72px;top:1160px;width:936px;height:300px;background:var(--surface);border-radius:12px}
   .map-box .t{position:absolute;left:32px;top:16px;margin:0;font-size:28px;line-height:44px;font-weight:500}
   .room-tile{position:absolute;top:72px;width:240px;height:84px;background:#fff;border:2px solid var(--line);
@@ -563,6 +566,7 @@
             line-height:55px;text-align:center;color:var(--info-ink)}
   .dk-table{position:absolute;left:0;top:122px;width:1312px;height:478px;background:#fff;border:1px solid var(--line);
             border-radius:12px;overflow:hidden}
+  #dkRows{max-height:378px;overflow-y:auto}
   .dk-th{position:relative;height:52px;background:#f1f5f9}
   .dk-th p{position:absolute;top:0;margin:0;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;
            font-size:12px;line-height:52px;color:var(--ink-2)}
@@ -1003,7 +1007,7 @@
             <div class="divider"></div>
             <p class="masked val-masked">0123****8901</p>
           </div>
-          <div class="btn btn-primary" style="left:72px;top:1496px;width:456px;height:128px" onclick="show('s05a')">Đúng là tôi</div>
+          <div class="btn btn-primary" style="left:72px;top:1496px;width:456px;height:128px" onclick="FV.birth === MEMBERS[2][1] ? editPriority('Người lớn') : show('s05a')">Đúng là tôi</div>
           <div class="btn btn-outline" style="left:552px;top:1496px;width:456px;height:128px;flex-direction:column"
                onclick="show('s02a')"><span>Không phải tôi</span><span>(Quét lại)</span></div>
         </section>
@@ -1031,9 +1035,9 @@
         <!-- ===== 05b · Ưu tiên · Chưa chọn ===== -->
         <section class="screen" id="s05b" data-label="05b · Ưu tiên · Chưa chọn" data-step="6/7" data-back="s04"
                  data-title="Diện ưu tiên khám" data-sub="Vui lòng chọn một mục phù hợp.">
-          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Thai sản</span></div>
-          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
-          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công</span></div>
+          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Đang mang thai</span></div>
+          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng hoặc đặc biệt nặng</span></div>
+          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công với cách mạng</span></div>
           <div class="radio-row" style="top:1032px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Không thuộc diện nào</span></div>
           <div class="btn btn-disabled" style="left:72px;top:1496px;width:936px;height:112px">Tiếp tục</div>
           <p class="help-line" style="top:1656px">Chọn một mục để tiếp tục.</p>
@@ -1042,9 +1046,9 @@
         <!-- ===== 05c · Ưu tiên · Đã chọn ===== -->
         <section class="screen" id="s05c" data-label="05c · Ưu tiên · Đã chọn" data-step="6/7" data-back="s04"
                  data-title="Diện ưu tiên khám" data-sub="Quý khách có thể chạm để thay đổi lựa chọn.">
-          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Thai sản</span></div>
-          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng</span></div>
-          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công</span></div>
+          <div class="radio-row" style="top:528px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Đang mang thai</span></div>
+          <div class="radio-row" style="top:696px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Khuyết tật nặng hoặc đặc biệt nặng</span></div>
+          <div class="radio-row" style="top:864px" onclick="selectPriority(this)"><span class="dot">○</span><span class="txt">Người có công với cách mạng</span></div>
           <div class="radio-row" style="top:1032px" onclick="selectPriority(this)"><span class="dot">●</span><span class="txt">Không thuộc diện nào</span></div>
           <div class="btn btn-primary" style="left:72px;top:1496px;width:936px;height:112px" onclick="continueFromPriority()">Tiếp tục</div>
           <p class="help-line" style="top:1656px">Nếu chưa đúng, quý khách chạm lại lựa chọn phía trên.</p>
@@ -1060,7 +1064,7 @@
           <div class="ticket-card">
             <p class="tag">SỐ THỨ TỰ KHÁM</p>
             <p class="num">A023</p>
-            <p class="room">Phòng khám 03</p>
+            <p class="room">Phòng 03 · Tầng 3</p>
             <div class="divider"></div>
             <div class="priv-box">
               <img src="assets/flow01/lock-privacy.svg">
@@ -1070,8 +1074,12 @@
               <span class="note">Chỉ hiển thị trên phiếu giấy</span>
             </div>
           </div>
+          <div class="panel priority-guide" style="top:1160px;height:280px">
+            <p style="top:56px;font-family:'Be Vietnam Pro',sans-serif;font-size:36px;line-height:56px;font-weight:700">Mang phiếu đến quầy tiếp đón</p>
+            <p style="top:144px;font-size:30px;line-height:45px;color:var(--ink-2)">Nhân viên sẽ xác minh diện ưu tiên.</p>
+          </div>
           <div class="map-box">
-            <p class="t">Sơ đồ minh họa · Tầng 1</p>
+            <p class="t">Sơ đồ minh họa · Tầng 3</p>
             <div class="room-tile" style="left:64px">01</div>
             <div class="room-tile" style="left:348px">02</div>
             <div class="room-tile here" style="left:632px"><img src="assets/flow01/pin-room03.svg">03</div>
@@ -1184,10 +1192,10 @@
           <div class="room-card">
             <p class="lb">PHÒNG KHÁM</p>
             <p class="no">03</p>
-            <p class="fl">Tầng 1</p>
+            <p class="fl">Tầng 3</p>
           </div>
           <div class="map-card">
-            <p class="cap">Sơ đồ minh họa · Tầng 1</p>
+            <p class="cap">Sơ đồ minh họa · Tầng 3</p>
             <div class="room-box" style="left:64px">01</div>
             <div class="room-box" style="left:348px">02</div>
             <div class="room-box here" style="left:632px"><img src="assets/flow01/pin-room03.svg">03</div>
@@ -1736,7 +1744,7 @@
               <div id="dkRows"></div>
               <div class="dk-tf">
                 <p style="left:24px;width:800px">Các ca đã kích hoạt vẫn hiển thị để đối chiếu.</p>
-                <p style="left:1088px;width:200px;text-align:right">6 loại ca ngoại lệ</p>
+                <p style="left:1088px;width:200px;text-align:right"><span id="deskTypes">6 loại ca ngoại lệ</span></p>
               </div>
             </div>
           </div>
@@ -2561,7 +2569,7 @@ function mNext(){
   const valid = mOK(MV), inGroup = FV.need === 2;
   if(!valid) return;
   if(MV === '000000000000') return goNode('94:103');            // mã test → overlay gọi điều dưỡng
-  if(!inGroup) return goNode('18:563');                          // chưa chọn nhu cầu nhóm → 04
+  if(!inGroup) return loadWalkInProfile(MV === '012345678902' ? 2 : 1);
   if(FV.doneCount < 4 && !FV.resumeFamily){                      // ghi nhận người kế tiếp
     FV.inFlow = true; FV.resumeFamily = false; FV.memberIdx = FV.doneCount + 1;
   }
@@ -2599,6 +2607,14 @@ function addFamily(){
   FV.doneCount = Math.min(FV.doneCount + 1, 4);
   FV.need = 2; FV.resumeFamily = false; FV.inFlow = false; FV.memberIdx = 0;
   resetInput(); show('s02a');
+}
+
+/* Hồ sơ mẫu khi nhập tay: 012345678902 là chị Hoa, các mã khác dùng ông An. */
+function loadWalkInProfile(index){
+  [FV.name, FV.birth] = MEMBERS[index];
+  applyIdentity();
+  document.querySelector('#s04 .val-masked').textContent = index === 2 ? '0123****8902' : '0123****8901';
+  goNode('18:563');
 }
 
 /* màn 04 nhận tên/năm sinh từ biến 117:212 / 117:213 */
@@ -2639,6 +2655,56 @@ const SYMPTOMS = {
 };
 const RT = { who:'Người lớn', region:'Đầu, mặt, cổ', list:[], symptom:'' };
 
+const clinicVisits = [];
+let visitDraft = null;
+let issuedVisit = null;
+let calledVisit = null;
+
+function issueVisit(){
+  if(visitDraft && !issuedVisit){
+    const number = String(23 + clinicVisits.length).padStart(3, '0');
+    issuedVisit = { ...visitDraft, code:(visitDraft.status === 'regular' ? 'A' : 'UT-') + number,
+      name:FV.name || MEMBERS[1][0], time:new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}), called:false };
+    clinicVisits.push(issuedVisit);
+    if(issuedVisit.status === 'pending'){
+      DK.row = DK_CASES.length;
+      DK_CASES.push({ visit:issuedVisit, code:issuedVisit.code, time:issuedVisit.time,
+        nm:'Xác minh ưu tiên', bg:'#fff4d6', fg:'#713f12', ic:'UT', w:177 });
+    }
+  }
+  const visit = issuedVisit;
+  document.querySelector('#s06 .num').textContent = visit ? visit.code : 'A023';
+  document.getElementById('s06').classList.toggle('priority-pending', visit?.status === 'pending');
+}
+
+function renderClinicCall(id){
+  if(id === 's39a'){
+    calledVisit = clinicVisits.find(v => !v.called && v.status === 'confirmed')
+      || clinicVisits.find(v => !v.called && v.status === 'regular');
+    if(calledVisit) calledVisit.called = true;
+  }
+  const screen = document.getElementById(id);
+  const number = screen.querySelector('.lb-num');
+  const waiting = !calledVisit && clinicVisits.length > 0;
+  const code = calledVisit?.code || (waiting ? '—' : '0248');
+  if(id !== 's39c'){
+    screen.querySelector('.band .s').textContent = waiting ? 'CHỜ GỌI' : 'ĐANG GỌI';
+    screen.querySelector('.band .n').hidden = waiting;
+    screen.querySelector('.lb-note .p').textContent = waiting
+      ? 'Chưa có lượt sẵn sàng để gọi.' : 'Khi thấy số của mình, vui lòng đến phòng khám được chỉ định.';
+  }
+  number.replaceChildren(...Array.from(code, digit => {
+    const cell = document.createElement('span');
+    cell.textContent = digit;
+    if(code.length > 4){ cell.style.fontSize = '150px'; cell.style.width = '100px'; }
+    return cell;
+  }));
+  if(id !== 's39c'){
+    screen.querySelector('.lb-dest').textContent = calledVisit ? 'Phòng khám 03' : waiting ? 'Chờ gọi số' : 'Phòng khám 12';
+    screen.querySelector('.lb-dest2').textContent = calledVisit ? 'Tầng 3' : waiting ? '' : 'Tầng 2';
+  }
+}
+
 let priorityAgeGroup = 'Người lớn';
 let selectedPriority = 'Không thuộc diện nào';
 
@@ -2653,15 +2719,19 @@ function selectPriority(row){
     const selected = option.querySelector('.txt').textContent === selectedPriority;
     option.querySelector('.dot').textContent = selected ? '●' : '○';
   });
+  document.querySelector('#s05c .help-line').textContent = selectedPriority === 'Không thuộc diện nào'
+    ? 'Tiếp tục đăng ký theo lượt thường.' : 'Đã ghi nhận. Nhân viên sẽ xác minh tại quầy.';
   show('s05c');
 }
 
 function continueFromPriority(){
-  const group = selectedPriority === 'Thai sản' ? 'Phụ nữ mang thai' : priorityAgeGroup;
+  const group = selectedPriority === 'Đang mang thai' ? 'Phụ nữ mang thai' : priorityAgeGroup;
+  visitDraft = { status: selectedPriority === 'Không thuộc diện nào' ? 'regular' : 'pending', reason: selectedPriority };
   pickWho(group, 's05c');
 }
 
 function pickWho(w, previous = 's07'){
+  if(previous === 's05a' || previous === 's05a2') visitDraft = { status:'confirmed', reason:'Theo tuổi' };
   RT.who = w;
   RT.regionSource = previous;
   show('s08');
@@ -2994,7 +3064,7 @@ function renderPayAmount(){
 let scanFail = 0;
 function scanOk(){
   const inGroup = FV.need === 2;
-  if(!inGroup) return goNode('18:563');
+  if(!inGroup) return loadWalkInProfile(1);
   if(FV.doneCount < 4 && !FV.resumeFamily){
     FV.inFlow = true; FV.resumeFamily = false; FV.memberIdx = FV.doneCount + 1;
   }
@@ -3136,6 +3206,7 @@ document.addEventListener('keydown', e=>{
   }
   if(sid === 's41'){
     if(e.key === 'Escape'){ e.preventDefault(); return dkBackList(); }
+    if(DK_CASES[DK.idx]?.visit) return;
     if(e.key === 'Tab'){ e.preventDefault(); return dkToggle(); }
     if(e.key === 'Enter'){ e.preventDefault(); return dkNext(); }
   }
@@ -3183,8 +3254,8 @@ function fitStage(sec){
 let lobbyT;
 function startLobby(id){
   clearTimeout(lobbyT);
-  if(id === 's39a') lobbyT = setTimeout(()=>show('s39b'), 60000);
-  if(id === 's39b') lobbyT = setTimeout(()=>show('s39c'), 60000);
+  if(id === 's39a' && (calledVisit || !clinicVisits.length)) lobbyT = setTimeout(()=>show('s39b'), 60000);
+  if(id === 's39b' && (calledVisit || !clinicVisits.length)) lobbyT = setTimeout(()=>show('s39c'), 60000);
   /* 53 · kiosk-handoff-to-desk — Figma tự sang hàng đợi quầy sau 5 giây (117:159) */
   if(id === 's53') lobbyT = setTimeout(()=>{
     if(document.getElementById('s53').classList.contains('active') && !OV.cur) goNode('117:107');
@@ -3275,6 +3346,8 @@ function dkBadge(c, style){
 }
 function renderDk40(){
   const box = document.getElementById('dkRows'); if(!box) return;
+  document.querySelector('#s40 .dk-count').textContent = DK_CASES.length + ' ca trong bảng';
+  document.getElementById('deskTypes').textContent = (DK_CASES.some(c => c.visit) ? 7 : 6) + ' loại ca ngoại lệ';
   box.innerHTML = DK_CASES.map((c,i)=>{
     const done = DK.done[i];
     return `<button class="dk-row${i%2?' alt':''}${done?' done':''}" onclick="dkOpen(${i})">
@@ -3282,17 +3355,38 @@ function renderDk40(){
   <p class="code">${c.code}</p>
   ${dkBadge(c, 'left:242px;top:13px')}
   <p class="tm">${c.time}</p>
-  <p class="st">${done ? 'Đã kích hoạt' : c.status}</p>
+  <p class="st">${c.visit ? priorityStatus(c.visit) : done ? 'Đã kích hoạt' : c.status}</p>
   <p class="act">${done ? 'Đã xong' : 'Mở ca'}</p>
   ${done ? '' : '<img class="arw" src="assets/flow11/row-arrow.svg" alt="">'}
   <div class="hr"></div>
 </button>`;
   }).join('');
+  box.scrollTop = Math.max(0, (DK.row + 1) * 54 - box.clientHeight);
 }
 function renderDk41(){
   const box = document.getElementById('dkDetail'); if(!box) return;
   if(DK.idx < 0){ DK.idx = 0; DK.hint = 'Đánh dấu xác nhận để tiếp tục kiểm trùng.'; }
   const c = DK_CASES[DK.idx];
+  document.querySelector('#s41 .keys').innerHTML = c.visit
+    ? '<span class="k">Esc</span><span class="d">Về hàng đợi</span>'
+    : '<span class="k">Tab</span><span class="d">Đổi tiêu điểm</span><span class="k">Enter</span><span class="d">Xác nhận</span><span class="k">Esc</span><span class="d">Về hàng đợi</span>';
+  if(c.visit){
+    const v = c.visit;
+    box.innerHTML = `<p class="dk-eyebrow">LƯỢT KHÁM ${v.code}</p>
+<h1 class="dk-h1">Xác minh diện ưu tiên</h1>
+<p class="dk-sub">Đối chiếu thông tin người bệnh cung cấp trước khi chọn kết quả.</p>
+<div class="dk-card l"><h3>Thông tin lượt khám</h3><div class="dk-fields">
+${[['Người bệnh',v.name],['Diện tự khai',v.reason],['Trạng thái',priorityStatus(v)]].map(([label,value]) => `<div class="f"><p class="k">${label}</p><p class="v">${value}</p></div>`).join('')}
+</div></div>
+<div class="dk-card r">
+  <h3>Kết quả xác minh</h3>
+  <p class="cs">Xác nhận để áp dụng ưu tiên khi gọi số. Nếu không đủ điều kiện, người bệnh giữ lượt theo thời điểm đăng ký.</p>
+</div>
+<button class="dk-b back" style="width:194px" onclick="dkBackList()">Quay lại danh sách</button>
+<button class="dk-b back" style="left:718px;width:270px" onclick="resolvePriority(false)">Giữ lượt thường</button>
+<button class="dk-b go" style="left:1000px;width:312px" onclick="resolvePriority(true)">Xác nhận ưu tiên</button>`;
+    return;
+  }
   box.innerHTML = `<p class="dk-eyebrow">CA ${c.code}</p>
 <h1 class="dk-h1">Xử lý ca tại quầy</h1>
 <p class="dk-sub">${c.sub}</p>
@@ -3322,6 +3416,17 @@ ${DK.idx === 0 ? '<p style="position:absolute;left:0;top:98px;width:1312px;margi
 </div>
 <button class="dk-b back" style="width:194px" onclick="dkBackList()">Quay lại danh sách</button>
 <button class="dk-b go" style="left:1066px;width:246px" onclick="dkNext()">Kiểm trùng &amp; Kích hoạt</button>`;
+}
+function priorityStatus(visit){
+  if(visit.status === 'pending') return 'Chờ xác minh';
+  return visit.status === 'confirmed' ? 'Đã xác nhận ưu tiên' : 'Đã giữ lượt thường';
+}
+function resolvePriority(confirmed){
+  const visit = DK_CASES[DK.idx]?.visit;
+  if(!visit || visit.status !== 'pending') return;
+  visit.status = confirmed ? 'confirmed' : 'regular';
+  DK.done[DK.idx] = true;
+  dkBackList();
 }
 function dkOpen(i){
   if(DK.done[i]) return;
@@ -3734,6 +3839,9 @@ function wbShConfirm(){                                       /* 126:1401 — c�
 function show(id){
   if(!document.getElementById(id)) return;
   const sec = document.getElementById(id);
+  if(['s01a-off','s01b','s04','s20','s32','s05a','s05a2','s05b'].includes(id)){ visitDraft = null; issuedVisit = null; }
+  if(id === 's06') issueVisit();
+  if(['s39a','s39b','s39c'].includes(id)) renderClinicCall(id);
   fitStage(sec);
   document.getElementById('device').classList.toggle('phone', sec.classList.contains('web'));
   startLobby(id);
