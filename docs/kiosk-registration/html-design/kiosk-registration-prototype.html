@@ -943,7 +943,7 @@
         <!-- ===== 03a · Nhập tay · Chưa nhập ===== -->
         <section class="screen" id="s03a" data-label="03a · Nhập tay (nhập được thật)" data-step="4/7" data-back="s02a"
                  data-title="Nhập thông tin giấy tờ">
-          <p class="scr-sub" id="m-sub">Chạm các phím bên dưới để nhập.</p>
+          <p class="scr-sub" id="m-sub">Chạm phím trên màn hình hoặc gõ số bằng bàn phím.</p>
           <p class="form-label">Nhập số định danh cá nhân hoặc mã thẻ BHYT</p>
           <div class="field-box" id="m-field">
             <span class="val" id="m-val"></span>
@@ -3106,8 +3106,20 @@ document.addEventListener('keydown', e=>{
     if(e.key === 'Enter'){ e.preventDefault(); return scanOk(); }
     if(k === 'e') return scanErr();
   }
-  if((sid === 's03a' || sid === 's03d') && k === 'd')
-    return goNode('18:485');                                       /* 18:1459 / 18:1460 */
+  if(sid === 's03a' || sid === 's03d'){
+    if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if(/^\d$/.test(e.key)) return mKey(e.key);
+    if(e.key === 'Backspace'){
+      e.preventDefault();
+      return mBack();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(!e.repeat) mNext();
+      return;
+    }
+    if(k === 'd') return goNode('18:485');                         /* 18:1459 / 18:1460 */
+  }
 
   /* --- Flow 02 · màn 09 chọn triệu chứng (30:95 / 30:96 / 30:97) --- */
   if(sid === 's09'){
