@@ -1941,23 +1941,30 @@
           </div>
         </section>
 
+        <section class="screen web" id="s72" data-flow="Flow 06 · Web đặt lịch"
+                 data-label="72 · web-home" data-bare data-w="375" data-h="813" style="background:#fff">
+          <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
+          <div class="wb-main">
+            <p class="wb-h1">Trang chủ</p>
+            <p class="wb-sub">Quản lý lịch khám cho bạn và người thân.</p>
+            <button class="wb-b pri" onclick="wbStart()"><p>Đặt lịch khám</p></button>
+            <button class="wb-b sec" onclick="wbOpenList()"><p>Lịch hẹn của tôi</p></button>
+            <button class="wb-b sec" onclick="wbRelOpen('home')"><p>+ Thêm hồ sơ người thân</p></button>
+            <button class="wb-b sec" onclick="wbOpenTerms('s72')"><p>Điều khoản và quyền riêng tư</p></button>
+            <button class="wb-b sec" onclick="wbLogout()"><p>Đăng xuất</p></button>
+          </div>
+        </section>
+
         <section class="screen web" id="s57" data-flow="Flow 06 · Web đặt lịch"
                  data-label="57 · web-patient-pick" data-bare data-w="375" data-h="813" style="background:#fff">
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
-            <button class="wb-b sec" onclick="goNode('63:460')"><p>Lịch hẹn của tôi</p></button>
             <div class="wb-step"><p>Bước 1 / 4 · Người khám</p></div>
             <p class="wb-h1">Chọn người khám</p>
             <p class="wb-sub">Chạm vào tên người cần đặt lịch.</p>
-            <button class="wb-person" onclick="wbPickPerson('Nguyễn Văn An')">
-              <div class="av"><img src="assets/flow06/avatar.svg" alt=""></div>
-              <p class="nm">Nguyễn Văn An</p><p class="ds">Bản thân · Sinh năm 1948</p>
-            </button>
-            <button class="wb-person" onclick="wbPickPerson('Lò Minh An')">
-              <div class="av"><img src="assets/flow06/avatar.svg" alt=""></div>
-              <p class="nm">Lò Minh An</p><p class="ds">Người thân · Sinh năm 2016</p>
-            </button>
-            <button class="wb-b sec" onclick="wbRelOpen()"><p>+ Thêm hồ sơ người thân</p></button>
+            <div id="wbPeople" style="display:contents"></div>
+            <button class="wb-b sec" onclick="wbRelOpen('pick')"><p>+ Thêm hồ sơ người thân</p></button>
+            <button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>
           </div>
         </section>
 
@@ -1978,11 +1985,11 @@
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
             <div class="wb-ico warn"><img src="assets/flow06/warn.svg" alt=""></div>
-            <p class="wb-h1b">Trùng lịch hoặc vượt giới hạn đặt lịch trong ngày</p>
-            <p class="wb-note">Quý khách đã có lịch trong thời gian này hoặc đã đạt số lượt được đặt trong ngày.</p>
-            <p class="wb-sub">Vui lòng chọn thời gian khác hoặc xem lại lịch hẹn đã có.</p>
+            <p class="wb-h1b">Người khám đã có lịch trong ngày này</p>
+            <p class="wb-note">Mỗi người khám chỉ giữ một lịch còn hiệu lực trong một ngày.</p>
+            <p class="wb-sub">Vui lòng chọn ngày khác.</p>
             <button class="wb-b pri" onclick="goNode('63:430')"><p>Đổi khung giờ khác</p></button>
-            <button class="wb-b sec" onclick="goNode('63:460')"><p>Xem lịch hẹn đã có</p></button>
+            <button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>
           </div>
         </section>
 
@@ -1999,6 +2006,11 @@
             <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 3 / 4 · Thanh toán giữ chỗ</p></div>
             <p class="wb-h1">Thanh toán giữ chỗ</p>
             <p class="wb-note">Giữ chỗ trong 10 phút, vui lòng thanh toán để hoàn tất đặt lịch dịch vụ</p>
+            <div class="wb-box">
+              <p class="t">Quy định trước khi trả tiền</p>
+              <p class="v">Hủy trước giờ khám từ 12 tiếng: hoàn tiền trong 5–7 ngày làm việc sau khi duyệt. Hủy dưới 12 tiếng: không hoàn tiền.</p>
+              <p class="v">Đến muộn quá 20 phút: nhận số khám mới, không phải trả lại tiền.</p>
+            </div>
             <div class="wb-box"><p>Thời gian còn lại</p><p class="wb-cd" id="wbQrT">10:00</p></div>
             <div class="wb-qr">
               <button class="pay" onclick="wbPaid()" title="Chạm để mô phỏng thanh toán thành công">
@@ -2035,7 +2047,15 @@
                  data-label="65 · web-privacy-withdraw" data-bare data-w="375" data-h="813" style="background:#fff">
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
           <div class="wb-main">
-            <p class="wb-h1">Quyền riêng tư &amp; đồng ý dữ liệu</p>
+            <p class="wb-h1">Điều khoản và quyền riêng tư</p>
+            <div class="wb-box">
+              <p class="t">Hủy lịch và hoàn tiền</p>
+              <p class="v">Hủy trước giờ khám từ 12 tiếng: hoàn tiền trong 5–7 ngày làm việc sau khi duyệt. Hủy dưới 12 tiếng: không hoàn tiền.</p>
+            </div>
+            <div class="wb-box">
+              <p class="t">Đến muộn</p>
+              <p class="v">Đến muộn quá 20 phút: nhận số khám mới, không phải trả lại tiền.</p>
+            </div>
             <p class="wb-sub">Nội dung quý khách đã đồng ý trước đó được tóm tắt bên dưới.</p>
             <div class="wb-box">
               <p class="t">Đồng ý đã lưu</p>
@@ -2048,23 +2068,14 @@
             </div>
             <button class="wb-act cc" style="width:100%;min-height:48px;height:auto"
                     onclick="wbWithdraw()"><p>Xác nhận rút lại đồng ý</p></button>
-            <button class="wb-b sec" onclick="goNode('63:460')"><p>Quay lại</p></button>
+            <button class="wb-b sec" onclick="show(WB.termsBack)"><p>Quay lại</p></button>
           </div>
         </section>
 
         <section class="screen web" id="s66" data-flow="Flow 06 · Web đặt lịch"
-                 data-label="66 · web-symptom-who" data-bare data-w="375" data-h="813" style="background:#fff">
+                 data-label="66 · web-priority" data-bare data-w="375" data-h="813" style="background:#fff">
           <div class="wb-hd"><img src="assets/flow06/med-logo.svg" alt=""><p>Đặt lịch khám</p></div>
-          <div class="wb-main">
-            <div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
-            <button class="wb-b sec back" onclick="goNode('63:418')"><p>Quay lại</p></button>
-            <p class="wb-h1">Khám cho ai?</p>
-            <p class="wb-note2" id="wbWho66">Nguyễn Văn An</p>
-            <p class="wb-sub">Chọn người cần khám để xem triệu chứng phù hợp.</p>
-            <button class="wb-b sec" onclick="wbWho('Người lớn')"><p>Người lớn</p></button>
-            <button class="wb-b sec" onclick="wbWho('Trẻ em')"><p>Trẻ em</p></button>
-            <button class="wb-b sec" onclick="wbWho('Phụ nữ mang thai')"><p>Phụ nữ mang thai</p></button>
-          </div>
+          <div class="wb-main" id="wbPri"></div>
         </section>
 
         <section class="screen web" id="s67" data-flow="Flow 06 · Web đặt lịch"
@@ -2190,7 +2201,7 @@
             <p class="hd">Mã QR lịch hẹn</p>
             <p class="cd" id="ovQrCode">HEN-001236</p>
             <p class="nm" id="ovQrWho">Nguyễn Văn An</p>
-            <p class="dt" id="ovQrWhen">09/12/2026 · 08:00–08:30</p>
+            <p class="dt" id="ovQrWhen">10/12/2026 · 08:00–08:30</p>
             <img id="ovQrImg" src="assets/flow06/qr-hen36.svg" alt="" width="232" height="232">
             <p class="ft">Đưa mã này đến vùng quét của ki-ốt vào ngày hẹn.</p>
             <button class="wb-act qr" style="width:292px" onclick="closeOv(true)"><p>Đóng</p></button>
@@ -2434,7 +2445,7 @@ function resetAll(){
   FV.absent = [false,false,false,false]; FV.service = [false,false,false,false];
   FV.listCount = 0; FV.printCount = 0; FV.serviceCount = 0;
   PAY.amount = 50; PAY.label = 'Phí công khám đầu buổi';
-  CK.code = ''; CK.webBooked = false; CK.webValid = true;
+  CK.code = '';
   famAbsentDraft = false; resetInput();
 }
 const PIN = { val:0, len:0, right:2580 };
@@ -2891,16 +2902,29 @@ function renderFam23(){
 /* ---------- Flow 07 · Check-in lịch hẹn ---------- */
 const CK = {
   code:'',                 /* 154:200 — 6 chữ số đang nhập */
-  webBooked:false,         /* 126:29 — đã đặt lịch qua web (Flow 06) */
-  webValid:true,           /* 126:31 — lịch web còn hiệu lực */
-  web:{ name:'Nguyễn Văn An', date:'09/12/2026', time:'09:00–09:30' }  /* 126:639/640/641 */
+  stt:''                   /* số giữ trước của lịch web đang check-in */
 };
-/* Kho lịch hẹn mẫu của Figma: mã → dữ liệu + số phút lệch giờ hẹn (154:206) */
-const CK_DB = {
-  '001234': { ref:'HEN-001234', name:'Nguyễn Văn An', slot:'09/12/2026 · 09:00–09:30', mins:20 },
-  '001236': { ref:'HEN-001236', name:'Nguyễn Văn An', slot:'09/12/2026 · 08:00–08:30', mins:20 },
-  '001237': { ref:'HEN-001237', name:'Lò Thị Lan',    slot:'07/12/2026 · 14:00–14:30', mins:21 }
-};
+/* Lịch hẹn mà ki-ốt tra được: lịch đặt trên web (WBBOOK) + hai lịch mẫu 001236/001237.
+   Lịch mẫu 001234 chỉ dùng khi chưa đặt lịch nào trên web. ok=false: đã hủy. */
+function ckFind(ref){
+  const b = wbFind(ref);
+  if(b) return { ref, stt:b.stt, name:b.who, slot:b.date + ' · ' + b.time, mins:20, ok:b.state === WB_OK };
+  if(ref === 'HEN-001236')
+    return { ref, name:'Nguyễn Văn An', slot:'10/12/2026 · 08:00–08:30', mins:20, ok:WBL.st36 === WB_OK };
+  if(ref === 'HEN-001237')
+    return { ref, name:'Lò Thị Lan', slot:'07/12/2026 · 14:00–14:30', mins:21, ok:WBL.st37 === WB_OK };
+  if(ref === 'HEN-001234')
+    return { ref, name:'Nguyễn Văn An', slot:'09/12/2026 · 09:00–09:30', mins:20, ok:true };
+  return null;
+}
+function ckOpen(ref, mins){
+  const a = ckFind(ref);
+  if(!a || !a.ok) return goNode('154:368');
+  CK.stt = a.stt || '';
+  ckShow(a.ref, a.name, a.slot, mins || a.mins);
+}
+/* mã QR đang cầm = lịch vừa đặt hoặc vừa mở "Xem mã QR" trên web */
+function ckQrRef(){ return WBBOOK.last || 'HEN-001234'; }
 
 function ckShow(ref, name, slot, mins){
   HI.minutesToSlot = mins;                       /* 154:206 */
@@ -2908,13 +2932,7 @@ function ckShow(ref, name, slot, mins){
   set('ck-ref', ref); set('ck-name', name); set('ck-slot', slot);
   goNode('154:289');
 }
-function ckScan(){                                /* 154:406 — chạm vùng quét */
-  if(CK.webBooked && CK.webValid)
-    return ckShow('HEN-001234', CK.web.name, CK.web.date + ' · ' + CK.web.time, 20);
-  if(!CK.webBooked)
-    return ckShow('HEN-001234', 'Nguyễn Văn An', '09/12/2026 · 09:00–09:30', 20);
-  goNode('154:368');                              /* đặt qua web nhưng lịch đã hủy */
-}
+function ckScan(){ ckOpen(ckQrRef()); }           /* 154:406 — chạm vùng quét */
 function ckManual(){ CK.code = ''; ckRender(); goNode('154:224'); }
 function ckKey(d){ if(CK.code.length < 6){ CK.code += d; ckRender(); } }
 function ckClear(){ CK.code = ''; ckRender(); }
@@ -2923,23 +2941,14 @@ function ckRender(){
   e.textContent = CK.code || '000000';            /* rỗng thì hiện gợi ý xám */
   e.style.color = CK.code ? 'var(--ink)' : '#64748b';
 }
-function ckLookup(){                              /* 154:422 — 5 nhánh */
-  const c = CK.code;
-  if(c === '001234' && !CK.webBooked)
-    return ckShow('HEN-001234', 'Nguyễn Văn An', '09/12/2026 · 09:00–09:30', 20);
-  if(c === '001234' && CK.webBooked && CK.webValid)
-    return ckShow('HEN-001234', CK.web.name, CK.web.date + ' · ' + CK.web.time, 20);
-  if(c === '001236' || c === '001237'){
-    const r = CK_DB[c];
-    return ckShow(r.ref, r.name, r.slot, r.mins);
-  }
-  if(c.length === 6) return goNode('154:368');    /* đủ 6 số mà không khớp */
+function ckLookup(){                              /* 154:422 */
+  if(CK.code.length === 6) ckOpen('HEN-' + CK.code);
 }
 function ckConfirm(){                             /* 154:425 */
   HI.ctx = 3; HI.scen = 0;
   goNode('62:26');                                /* sang 13 · tra cứu BHYT */
 }
-function ckLateOk(){ FV.doneCount = 1; goNode('18:667'); }   /* 154:426 */
+function ckLateOk(){ CK.stt = ''; FV.doneCount = 1; goNode('18:667'); }   /* 154:426 */
 function ckToWalkIn(){                                       /* 154:427 */
   FV.need = 1; FV.doneCount = 0; FV.inFlow = false; HI.ctx = 0;
   goNode('18:407');
@@ -3035,11 +3044,7 @@ document.addEventListener('keydown', e=>{
   /* --- Flow 07 · màn 32 quét mã lịch hẹn --- */
   if(sid === 's32'){
     if(e.key === 'Enter'){ e.preventDefault(); return ckScan(); }   /* 154:407 */
-    if(k === 'l'){                                                  /* 154:408 — ép đến muộn */
-      if(CK.webBooked && !CK.webValid) return goNode('154:368');
-      return ckShow('HEN-001234', CK.webBooked ? CK.web.name : 'Nguyễn Văn An',
-                    CK.webBooked ? CK.web.date + ' · ' + CK.web.time : '09/12/2026 · 09:00–09:30', 21);
-    }
+    if(k === 'l') return ckOpen(ckQrRef(), 21);                     /* 154:408 — ép đến muộn */
     if(k === 'e') return goNode('154:368');                         /* 154:409 — không tìm thấy */
   }
 
@@ -3349,7 +3354,7 @@ function renderDk43(){
 /* ===== Flow 06 · web đặt lịch =====
    126:24 ô mật khẩu · 126:1639 nhãn nút hiện/ẩn · 126:25 số lần nhập sai
    126:41/42/43 phút/giây/chuỗi đồng hồ khóa · 126:916 mật khẩu đúng                 */
-const WB = { fail:0, lockM:15, lockS:0, agree:false, pwOk:false, withdrawn:false, qrM:10, qrS:0 };
+const WB = { termsBack:'s72', fail:0, lockM:15, lockS:0, agree:false, pwOk:false, withdrawn:false, qrM:10, qrS:0 };
 let wbLockT;
 function wbEye(id, btn){                                   /* 126:921 */
   const p = document.getElementById(id); if(!p) return;
@@ -3358,14 +3363,11 @@ function wbEye(id, btn){                                   /* 126:921 */
   btn.querySelector('p').textContent = hidden ? 'Ẩn' : 'Hiện';
   WB.pwOk = hidden;                /* coi như đã nhập đủ mật khẩu minh họa */
 }
-function wbLogin(){
-  const sid = document.querySelector('.screen.active').id;
-  if(sid === 's54'){                                       /* 126:924 — cần 126:916 */
-    if(WB.pwOk) return goNode('63:418');
-    WB.fail = 1; wbFailRender(); return goNode('63:400');
-  }
-  WB.fail += 1; wbFailRender();                            /* 126:927 — 126:25 + 1 */
-  if(WB.fail > 5){ WB.lockM = 15; WB.lockS = 0; return goNode('63:406'); }
+function wbLogin(){                                        /* 126:924 / 126:927 */
+  if(WB.pwOk){ WB.fail = 0; return show('s72'); }     /* cần 126:916 */
+  WB.fail += 1; wbFailRender();                            /* 126:25 + 1 */
+  if(WB.fail >= 5){ WB.lockM = 15; WB.lockS = 0; return goNode('63:406'); }
+  goNode('63:400');
 }
 function wbFailRender(){
   if(WB.fail < 1) WB.fail = 1;     /* màn này chỉ hiện sau lần sai đầu tiên */
@@ -3398,19 +3400,42 @@ function wbAgree(){                                        /* 126:928 / 126:929 
   b.className = WB.agree ? 'wb-b pri' : 'wb-b off';
   b.querySelector('p').style.fontSize = WB.agree ? '20px' : '16px';
   b.querySelector('p').style.lineHeight = WB.agree ? '28px' : '24px';
-  b.onclick = WB.agree ? ()=>{ WB.pwOk = true; goNode('63:418'); } : null;
+  b.onclick = WB.agree ? ()=>{ WB.pwOk = true; show('s72'); } : null;
 }
 
 /* ===== Flow 06 · thêm hồ sơ người thân (63:424 / 126:250 / 126:280) ===== */
 const WBREL = { minor:true, guard:false };
-function wbRelOpen(){ WBREL.minor = true; WBREL.guard = false; goNode('63:424'); }
+function wbRelOpen(from){ WBREL.from = from || 'pick'; WBREL.minor = true; WBREL.guard = false; goNode('63:424'); }
+/* hồ sơ đã lưu của tài khoản; bản thân chỉ có năm sinh */
+const WB_PEOPLE = [
+  { name:'Nguyễn Văn An', rel:'Bản thân',   born:'1948' },
+  { name:'Lò Minh An',    rel:'Người thân', born:'15/06/2016' }
+];
+function wbAge(who){                                     /* tính đến tháng 12/2026 */
+  const p = WB_PEOPLE.find(x => x.name === who);
+  return p ? 2026 - Number(p.born.slice(-4)) : 30;
+}
+function wbStart(){                                      /* lượt đặt mới từ mặc định */
+  WBS.di = 0; WBS.time = '09:00–09:30'; WBS.service = false; goNode('63:418');
+}
+function wbRenderPeople(){
+  document.getElementById('wbPeople').innerHTML = WB_PEOPLE.map(p =>
+    `<button class="wb-person" onclick="wbPickPerson('${p.name}')">
+  <div class="av"><img src="assets/flow06/avatar.svg" alt=""></div>
+  <p class="nm">${p.name}</p><p class="ds">${p.rel} · Sinh năm ${p.born.slice(-4)}</p>
+</button>`).join('');
+}
 function wbRelBirth(){                                   /* 126:939 / 126:941 — đổi ngày sinh */
   WBREL.minor = !WBREL.minor; WBREL.guard = false; renderWbRel();
 }
 function wbRelGuard(){ WBREL.guard = !WBREL.guard; renderWbRel(); }   /* 126:942 / 126:943 */
 function wbRelSave(){                                    /* 126:937 / 126:938 */
   if(WBREL.minor && !WBREL.guard) return;
-  goNode('126:654');
+  const name = WBREL.minor ? 'Lò Minh An' : 'Lò Thị Lan';
+  if(!WB_PEOPLE.some(p => p.name === name))
+    WB_PEOPLE.push({ name, rel:'Người thân', born: WBREL.minor ? '15/06/2016' : '15/06/1980' });
+  if(WBREL.from === 'home'){ show('s72'); return toast('Đã lưu hồ sơ ' + name); }
+  wbPickPerson(name);
 }
 function renderWbRel(){
   const box = document.getElementById('wbRel'); if(!box) return;
@@ -3432,34 +3457,58 @@ function renderWbRel(){
   ${m && !WBREL.guard ? '<p class="wb-sub">Vui lòng tích xác nhận giám hộ để lưu hồ sơ.</p>' : ''}
   ${ok ? '<button class="wb-b pri" onclick="wbRelSave()"><p style="font-size:16px;line-height:24px">Lưu hồ sơ</p></button>'
        : '<div class="wb-b off"><p>Lưu hồ sơ</p></div>'}
-  <button class="wb-b sec" onclick="goNode('63:418')"><p>Quay lại</p></button>
+  <button class="wb-b sec" onclick="show(WBREL.from === 'home' ? 's72' : 's57')"><p>Quay lại</p></button>
 </div>`;
 }
-function wbPickPerson(){ goNode('126:654'); }            /* 126:935 / 126:936 */
+function wbPickPerson(name){ WBS.who = name; WBPRI.sel = []; goNode('126:654'); }            /* 126:935 / 126:936 */
 
 /* ===== Flow 06 · chọn ngày giờ (63:430 / 126:416 / 126:469) =====
    126:18 người khám · 126:27 ngày · 126:28 giờ · 126:26 khám dịch vụ
-   126:29 đã đặt lịch · 126:31 lịch còn hiệu lực · 126:33 có lịch HEN-001236
+   126:29/31 → WBBOOK.list (mỗi lịch một bản ghi) · 126:33 → WBL.st36
    126:639/640/641 người/ngày/giờ của lịch đã đặt                                      */
 const WB_DAYS = [['T4','09/12','09/12/2026'],['T5','10/12','10/12/2026'],
                  ['T6','11/12','11/12/2026'],['T7','12/12','12/12/2026']];
 const WBS = { who:'Nguyễn Văn An', di:0, time:'09:00–09:30', service:false };
-const WBBOOK = { has:false, valid:false, hen36:true, who:'', date:'', time:'', label:'', state:'', paid:false };
+/* cur = lịch hiện ở màn xác nhận · last = mã QR đang cầm (ki-ốt quét mã này) */
+const WB_OK = 'Đã xác nhận';
+const WBBOOK = { list:[], cur:'', last:'' };
+function wbFind(code){ return WBBOOK.list.find(b => b.code === code); }
+function wbAdd(paid){
+  const n = WBBOOK.list.length;
+  const code = n ? 'HEN-00' + (1237 + n) : 'HEN-001234';   /* 001234, rồi 001238, 001239… */
+  const stt = 'A' + String(5 + n).padStart(3, '0');        /* số minh họa, không trùng số vãng lai */
+  WBBOOK.list.push({ code, stt, who:WBS.who, date:WB_DAYS[WBS.di][2], time:WBS.time, paid, state:WB_OK });
+  WBBOOK.cur = WBBOOK.last = code;
+}
+/* người khám đã có lịch còn hiệu lực trong ngày đó */
+function wbHasAppt(who, date){
+  return WBBOOK.list.some(b => b.state === WB_OK && b.who === who && b.date === date)
+      || (WBL.st36 === WB_OK && who === 'Nguyễn Văn An' && date === '10/12/2026')
+      || (WBL.st37 === WB_OK && who === 'Lò Thị Lan' && date === '07/12/2026');
+}
+const WB_QR34 = 'data:image/svg+xml,' + encodeURIComponent(`<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="232" height="232" viewBox="0 0 232 232" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="QR h&#225;&#186;&#185;n m&#225;&#186;&#171;u &#194;&#183; DEMO:HEN-001234"><path id="Vector" d="M32 32H40V40H32V32ZM40 32H48V40H40V32ZM48 32H56V40H48V32ZM56 32H64V40H56V32ZM64 32H72V40H64V32ZM72 32H80V40H72V32ZM80 32H88V40H80V32ZM96 32H104V40H96V32ZM112 32H120V40H112V32ZM120 32H128V40H120V32ZM144 32H152V40H144V32ZM152 32H160V40H152V32ZM160 32H168V40H160V32ZM168 32H176V40H168V32ZM176 32H184V40H176V32ZM184 32H192V40H184V32ZM192 32H200V40H192V32ZM32 40H40V48H32V40ZM80 40H88V48H80V40ZM120 40H128V48H120V40ZM144 40H152V48H144V40ZM192 40H200V48H192V40ZM32 48H40V56H32V48ZM48 48H56V56H48V48ZM56 48H64V56H56V48ZM64 48H72V56H64V48ZM80 48H88V56H80V48ZM104 48H112V56H104V48ZM120 48H128V56H120V48ZM128 48H136V56H128V48ZM144 48H152V56H144V48ZM160 48H168V56H160V48ZM168 48H176V56H168V48ZM176 48H184V56H176V48ZM192 48H200V56H192V48ZM32 56H40V64H32V56ZM48 56H56V64H48V56ZM56 56H64V64H56V56ZM64 56H72V64H64V56ZM80 56H88V64H80V56ZM96 56H104V64H96V56ZM104 56H112V64H104V56ZM112 56H120V64H112V56ZM128 56H136V64H128V56ZM144 56H152V64H144V56ZM160 56H168V64H160V56ZM168 56H176V64H168V56ZM176 56H184V64H176V56ZM192 56H200V64H192V56ZM32 64H40V72H32V64ZM48 64H56V72H48V64ZM56 64H64V72H56V64ZM64 64H72V72H64V64ZM80 64H88V72H80V64ZM96 64H104V72H96V64ZM104 64H112V72H104V64ZM112 64H120V72H112V64ZM128 64H136V72H128V64ZM144 64H152V72H144V64ZM160 64H168V72H160V64ZM168 64H176V72H168V64ZM176 64H184V72H176V64ZM192 64H200V72H192V64ZM32 72H40V80H32V72ZM80 72H88V80H80V72ZM96 72H104V80H96V72ZM120 72H128V80H120V72ZM144 72H152V80H144V72ZM192 72H200V80H192V72ZM32 80H40V88H32V80ZM40 80H48V88H40V80ZM48 80H56V88H48V80ZM56 80H64V88H56V80ZM64 80H72V88H64V80ZM72 80H80V88H72V80ZM80 80H88V88H80V80ZM96 80H104V88H96V80ZM112 80H120V88H112V80ZM128 80H136V88H128V80ZM144 80H152V88H144V80ZM152 80H160V88H152V80ZM160 80H168V88H160V80ZM168 80H176V88H168V80ZM176 80H184V88H176V80ZM184 80H192V88H184V80ZM192 80H200V88H192V80ZM96 88H104V96H96V88ZM104 88H112V96H104V88ZM120 88H128V96H120V88ZM128 88H136V96H128V88ZM32 96H40V104H32V96ZM64 96H72V104H64V96ZM80 96H88V104H80V96ZM88 96H96V104H88V96ZM96 96H104V104H96V96ZM104 96H112V104H104V96ZM112 96H120V104H112V96ZM120 96H128V104H120V96ZM136 96H144V104H136V96ZM144 96H152V104H144V96ZM152 96H160V104H152V96ZM160 96H168V104H160V96ZM168 96H176V104H168V96ZM192 96H200V104H192V96ZM88 104H96V112H88V104ZM96 104H104V112H96V104ZM120 104H128V112H120V104ZM128 104H136V112H128V104ZM136 104H144V112H136V104ZM144 104H152V112H144V104ZM168 104H176V112H168V104ZM176 104H184V112H176V104ZM40 112H48V120H40V112ZM56 112H64V120H56V112ZM64 112H72V120H64V112ZM72 112H80V120H72V112ZM80 112H88V120H80V112ZM104 112H112V120H104V112ZM112 112H120V120H112V112ZM120 112H128V120H120V112ZM152 112H160V120H152V112ZM160 112H168V120H160V112ZM176 112H184V120H176V112ZM184 112H192V120H184V112ZM48 120H56V128H48V120ZM56 120H64V128H56V120ZM64 120H72V128H64V120ZM72 120H80V128H72V120ZM104 120H112V128H104V120ZM160 120H168V128H160V120ZM176 120H184V128H176V120ZM184 120H192V128H184V120ZM40 128H48V136H40V128ZM72 128H80V136H72V128ZM80 128H88V136H80V128ZM96 128H104V136H96V128ZM112 128H120V136H112V128ZM128 128H136V136H128V128ZM136 128H144V136H136V128ZM152 128H160V136H152V128ZM192 128H200V136H192V128ZM96 136H104V144H96V136ZM128 136H136V144H128V136ZM136 136H144V144H136V136ZM144 136H152V144H144V136ZM152 136H160V144H152V136ZM160 136H168V144H160V136ZM168 136H176V144H168V136ZM184 136H192V144H184V136ZM32 144H40V152H32V144ZM40 144H48V152H40V144ZM48 144H56V152H48V144ZM56 144H64V152H56V144ZM64 144H72V152H64V144ZM72 144H80V152H72V144ZM80 144H88V152H80V144ZM96 144H104V152H96V144ZM104 144H112V152H104V144ZM128 144H136V152H128V144ZM136 144H144V152H136V144ZM152 144H160V152H152V144ZM160 144H168V152H160V144ZM192 144H200V152H192V144ZM32 152H40V160H32V152ZM80 152H88V160H80V152ZM120 152H128V160H120V152ZM128 152H136V160H128V152ZM136 152H144V160H136V152ZM176 152H184V160H176V152ZM184 152H192V160H184V152ZM192 152H200V160H192V152ZM32 160H40V168H32V160ZM48 160H56V168H48V160ZM56 160H64V168H56V160ZM64 160H72V168H64V160ZM80 160H88V168H80V160ZM96 160H104V168H96V160ZM112 160H120V168H112V160ZM120 160H128V168H120V160ZM152 160H160V168H152V160ZM160 160H168V168H160V160ZM168 160H176V168H168V160ZM192 160H200V168H192V160ZM32 168H40V176H32V168ZM48 168H56V176H48V168ZM56 168H64V176H56V168ZM64 168H72V176H64V168ZM80 168H88V176H80V168ZM104 168H112V176H104V168ZM128 168H136V176H128V168ZM144 168H152V176H144V168ZM160 168H168V176H160V168ZM176 168H184V176H176V168ZM184 168H192V176H184V168ZM192 168H200V176H192V168ZM32 176H40V184H32V176ZM48 176H56V184H48V176ZM56 176H64V184H56V176ZM64 176H72V184H64V176ZM80 176H88V184H80V176ZM104 176H112V184H104V176ZM112 176H120V184H112V176ZM120 176H128V184H120V176ZM160 176H168V184H160V176ZM176 176H184V184H176V176ZM32 184H40V192H32V184ZM80 184H88V192H80V184ZM112 184H120V192H112V184ZM120 184H128V192H120V184ZM136 184H144V192H136V184ZM152 184H160V192H152V184ZM160 184H168V192H160V184ZM192 184H200V192H192V184ZM32 192H40V200H32V192ZM40 192H48V200H40V192ZM48 192H56V200H48V192ZM56 192H64V200H56V192ZM64 192H72V200H64V192ZM72 192H80V200H72V192ZM80 192H88V200H80V192ZM96 192H104V200H96V192ZM112 192H120V200H112V192ZM128 192H136V200H128V192ZM136 192H144V200H136V192ZM144 192H152V200H144V192ZM152 192H160V200H152V192ZM168 192H176V200H168V192ZM176 192H184V200H176V192ZM184 192H192V200H184V192ZM192 192H200V200H192V192Z" fill="#0F172A"/></g></svg>`);   /* = assets/flow06/qr-hen.svg */
+/* ảnh QR minh họa, không quét được: 001234 dùng ảnh Figma, mã mới vẽ theo mã */
+function wbQrImg(code){
+  if(code === 'HEN-001234') return WB_QR34;
+  let h = 7; for(const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const eye = (x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
+  let d = eye(0,0) + eye(14,0) + eye(0,14);
+  for(let y=0;y<21;y++) for(let x=0;x<21;x++){
+    h = (h * 1103515245 + 12345) >>> 0;
+    if((x<8 && y<8) || (x>12 && y<8) || (x<8 && y>12)) continue;
+    if((h >>> 16) & 1) d += `M${x} ${y}h1v1h-1z`;
+  }
+  return 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="232" height="232" viewBox="-4 -4 29 29"><path d="${d}"/></svg>`);
+}
 function wbDay(i){ WBS.di = i; if(i === 2) WBS.time = ''; renderWbSlot(); }   /* 126:1017.. */
 function wbSlot(t){ WBS.time = t; renderWbSlot(); }
 function wbMode(sv){ WBS.service = sv; renderWbSlot(); }                      /* 126:1025 / 126:1026 */
 function wbContinue(){                                                        /* 126:1028 */
-  const d = WB_DAYS[WBS.di][2];
-  const dup = (WBS.who === 'Nguyễn Văn An' && d === '09/12/2026' && WBS.time === '08:00–08:30' && WBBOOK.hen36)
-           || (WBBOOK.has && WBBOOK.valid && WBS.who === WBBOOK.who && d === WBBOOK.date && WBS.time === WBBOOK.time);
-  if(dup) return goNode('63:436');
-  if(!WBS.service){
-    WBBOOK.has = true; WBBOOK.valid = true; WBBOOK.state = 'Đã xác nhận';
-    WBBOOK.who = WBS.who; WBBOOK.date = d; WBBOOK.time = WBS.time;
-    WBBOOK.label = 'Khám BHYT · Xác thực tại viện';
-    return goNode('63:442');
-  }
-  WB.qrM = 10; WB.qrS = 0; WBBOOK.paid = false;                      /* 126:44 / 126:45 — đồng hồ giữ chỗ 10:00 */
+  if(!WBS.time) return;
+  if(wbHasAppt(WBS.who, WB_DAYS[WBS.di][2])) return goNode('63:436');
+  if(!WBS.service){ wbAdd(false); return goNode('63:442'); }
+  WB.qrM = 10; WB.qrS = 0;                                           /* 126:44 / 126:45 — đồng hồ giữ chỗ 10:00 */
   return goNode('63:448');
 }
 function renderWbSlot(){
@@ -3500,7 +3549,7 @@ ${full ? `<div class="wb-box"><p class="t">Không còn giờ</p>
 <button class="wb-radio${WBS.service?' on':''}" onclick="wbMode(true)">
   <p class="t">${WBS.service?'●':'○'} Khám dịch vụ</p><p>Cần thanh toán giữ chỗ</p>
   <p>Phí minh họa: 50.000 đ</p></button>`}
-${full ? '<div class="wb-b off"><p>Tiếp tục</p></div>'
+${full || !WBS.time ? '<div class="wb-b off"><p>Tiếp tục</p></div>'
        : '<button class="wb-b pri" onclick="wbContinue()"><p>Tiếp tục</p></button>'}
 <button class="wb-b sec" onclick="goNode('63:418')"><p>Quay lại</p></button>`;
 }
@@ -3526,30 +3575,45 @@ function wbQrStart(){                                       /* nhịp 0,75s như
 function wbQrStop(){ clearInterval(wbQrT); }
 function wbPaid(){                                          /* 126:1555 / phím P (126:1054) */
   clearInterval(wbQrT);
-  WBBOOK.has = true; WBBOOK.valid = true; WBBOOK.state = 'Đã xác nhận'; WBBOOK.paid = true;
-  WBBOOK.who = WBS.who; WBBOOK.date = WB_DAYS[WBS.di][2]; WBBOOK.time = WBS.time;
-  WBBOOK.label = 'Khám dịch vụ · Đã thanh toán';
+  wbAdd(true);
   goNode('126:526');
+}
+function wbQrSave(code){
+  const img = new Image();
+  img.onload = ()=>{
+    const c = document.createElement('canvas'); c.width = c.height = 464;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 464, 464); g.drawImage(img, 0, 0, 464, 464);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png'); a.download = code + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Đã lưu mã QR ' + code);
+  };
+  img.src = wbQrImg(code);
 }
 function renderWbDone(){                                    /* 63:442 (BHYT) / 126:526 (dịch vụ) */
   const box = document.getElementById('wbDone'); if(!box) return;
-  const paid = WBBOOK.paid;
+  const b = wbFind(WBBOOK.cur)                   /* mở thẳng từ sidebar: dùng lựa chọn hiện tại */
+    || { code:'HEN-001234', stt:'A005', who:WBS.who, date:WB_DAYS[WBS.di][2], time:WBS.time, paid:false };
   box.innerHTML = `<div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 4 / 4 · Hoàn tất</p></div>
 <div class="wb-ico ok"><img src="assets/flow06/check.svg" alt=""></div>
 <p class="wb-h1b">Đặt lịch thành công</p>
-<p class="wb-note">${WBBOOK.who || WBS.who}</p>
+<p class="wb-note">${b.who}</p>
 <div class="wb-box">
   <p>MÃ HẸN</p>
-  <p class="wb-code">HEN-001234</p>
-  <div class="wb-qr"><img src="assets/flow06/qr-hen.svg" alt="" width="232" height="232"></div>
+  <p class="wb-code">${b.code}</p>
+  <div class="wb-qr"><img src="${wbQrImg(b.code)}" alt="" width="232" height="232"></div>
+  <button class="wb-b sec" onclick="wbQrSave('${b.code}')"><p>Lưu mã QR</p></button>
+  <p>SỐ THỨ TỰ (GIỮ TRƯỚC)</p>
+  <p class="wb-code">${b.stt}</p>
   <p class="t">Phòng 03 · Tầng 1</p>
-  <p class="v">${WBBOOK.date || WB_DAYS[WBS.di][2]}</p>
-  <p class="v">${WBBOOK.time || WBS.time}</p>
-  ${paid ? '<p class="wb-paid">Đã thanh toán 50.000 đ</p>' : '<p>Khám BHYT · </p>'}
-  <p style="font-weight:700">Mang mã đến ki-ốt vào ngày hẹn.<br>Mã chỉ cho phép đến muộn 20 phút so với lịch hẹn</p>
+  <p class="v">${b.date}</p>
+  <p class="v">${b.time}</p>
+  ${b.paid ? '<p class="wb-paid">Đã thanh toán 50.000 đ</p>' : '<p>Khám BHYT · Giữ chỗ, xác thực tại viện</p>'}
+  <p style="font-weight:700">Mang mã đến ki-ốt vào ngày hẹn.<br>Đến muộn quá 20 phút: mất ưu tiên theo giờ hẹn và nhận số khám mới.${b.paid ? ' Tiền đã đóng vẫn được giữ.' : ''}</p>
 </div>
 <button class="wb-b pri" onclick="goNode('63:460')"><p>Xem danh sách lịch hẹn</p></button>
-<button class="wb-b sec" style="border-color:#0369a1" onclick="goNode('126:99')"><p style="color:#0369a1">Quay về trang chủ</p></button>`;
+<button class="wb-b sec" style="border-color:#0369a1" onclick="show('s72')"><p style="color:#0369a1">Quay về trang chủ</p></button>`;
 }
 
 /* ===== Flow 06 · danh sách lịch hẹn + sheet hủy (126:1145 / 1228 / 1311) =====
@@ -3557,10 +3621,10 @@ function renderWbDone(){                                    /* 63:442 (BHYT) / 1
    126:36 loại hủy · 126:37 tên · 126:38 ngày·giờ · 126:39 mã · 126:40 cờ dưới-12-giờ
    126:1061 số giờ · 126:1062 chuỗi giờ · 126:1063 dòng tiền                                */
 const WBL = {
-  st36:'Đã xác nhận', bg36:'#dcfce7',      /* HEN-001236 — Nguyễn Văn An, 09/12 08:00–08:30 */
+  st36:'Đã xác nhận', bg36:'#dcfce7',      /* HEN-001236 — Nguyễn Văn An, 10/12 08:00–08:30 */
   st37:'Đã xác nhận', bg37:'#dcfce7'       /* HEN-001237 — Lò Thị Lan, 07/12 14:00–14:30   */
 };
-const WBSH = { kind:'', who:'', when:'', code:'', late:false, hoursTxt:'', money:'' };
+const WBSH = { kind:'', who:'', when:'', code:'', late:false, paid:false, hoursTxt:'', money:'' };
 function wbCard(code, who, when, foot, state, bg, acts){
   return `<div class="wb-box">
   <div class="wb-badge" style="background:${bg}"><p>${state}</p></div>
@@ -3582,7 +3646,39 @@ function wbActs(qrFn, ccFn){
    sang màn hỏi thêm (126:957-960), chỉ "Không có mục nào khớp" đi thẳng phòng khám.   */
 const WBR = { kind:'Người lớn', region:'Đầu, mặt, cổ', list:[], symptom:'Đau đầu' };
 function wbSet(id, txt){ const e = document.getElementById(id); if(e) e.textContent = txt; }
-function wbWho(k){ WBR.kind = k; goNode('126:673'); }
+const WB_PRI = [['preg','Phụ nữ mang thai'], ['disab','Người khuyết tật nặng'],
+                ['merit','Người có công với cách mạng'], ['none','Không thuộc diện nào']];
+const WBPRI = { sel:[] };                                 /* hỏi một lần cho lượt đặt này */
+function wbPriToggle(k){
+  if(WBPRI.sel.includes(k)) WBPRI.sel = WBPRI.sel.filter(x => x !== k);
+  else WBPRI.sel = k === 'none' ? ['none'] : WBPRI.sel.filter(x => x !== 'none').concat(k);
+  renderWbPri();
+}
+function wbPriNext(){
+  if(!WBPRI.sel.length) return;
+  WBR.kind = WBPRI.sel.includes('preg') ? 'Phụ nữ mang thai'
+           : wbAge(WBS.who) < 16 ? 'Trẻ em' : 'Người lớn';
+  WBR.list = [];
+  goNode('126:673');
+}
+function renderWbPri(){
+  const age = wbAge(WBS.who);
+  const auto = age < 6 ? 'trẻ dưới 6 tuổi' : age >= 75 ? 'người từ 75 tuổi trở lên' : '';
+  document.getElementById('wbPri').innerHTML =
+`<div class="wb-step" style="padding:10px 16px;border-radius:10px"><p>Bước 2 / 4 · Triệu chứng / phòng</p></div>
+<button class="wb-b sec back" onclick="show('s57')"><p>Quay lại</p></button>
+<p class="wb-h1">Diện ưu tiên</p>
+<p class="wb-note2">${WBS.who}</p>
+${auto ? `<div class="wb-box"><p class="v">Đã tự ghi nhận ưu tiên theo ngày sinh: ${auto}.</p></div>` : ''}
+<p class="wb-sub">Người khám có thuộc diện nào dưới đây? Có thể chọn nhiều mục.</p>
+${WB_PRI.map(([k,t]) => `<button class="wb-chk${WBPRI.sel.includes(k) ? ' on' : ''}" onclick="wbPriToggle('${k}')">
+  <div class="bx"></div><p>${t}</p></button>`).join('')}
+${WBPRI.sel.length ? '<button class="wb-b pri" onclick="wbPriNext()"><p>Tiếp tục</p></button>'
+                   : '<div class="wb-b off"><p>Tiếp tục</p></div>'}`;
+}
+function wbOpenList(){ goNode('63:460'); }
+function wbOpenTerms(from){ WB.termsBack = from; goNode('63:472'); }
+function wbLogout(){ wbSignOut(); goNode('126:99'); }
 function wbRegion(r){
   WBR.region = r;
   WBR.list = (SYMPTOMS[WBR.kind] || SYMPTOMS['Người lớn'])[r] || [];
@@ -3603,21 +3699,24 @@ function renderWbRoute(){
 }
 
 function wbWithdraw(){                                        /* 126:1058 */
-  WB.pwOk = false; WB.withdrawn = true; WB.fail = 0;
+  WB.withdrawn = true; wbSignOut(); goNode('126:99');
+}
+function wbSignOut(){
+  WB.pwOk = false; WB.fail = 0;
   ['wbPw1','wbPw2','wbPw3'].forEach(id=>{
     const e = document.getElementById(id); if(e) e.textContent = '••••••••';
     const b = e && e.parentNode.querySelector('.wb-eye p'); if(b) b.textContent = 'Hiện';
   });
-  goNode('126:99');
 }
 
 function wbQrOpen(kind){                                      /* 154:528 / 529 / 530 */
-  const d = { code:'HEN-001236', who:'Nguyễn Văn An', when:'09/12/2026 · 08:00–08:30',
-              img:'assets/flow06/qr-hen36.svg' };
-  if(kind === 'new'){ d.code = 'HEN-001234'; d.who = WBBOOK.who;
-                      d.when = WBBOOK.date + ' · ' + WBBOOK.time; d.img = 'assets/flow06/qr-hen.svg'; }
-  if(kind === 'late'){ d.code = 'HEN-001237'; d.who = 'Lò Thị Lan';
-                       d.when = '07/12/2026 · 14:00–14:30'; d.img = 'assets/flow06/qr-hen37.svg'; }
+  let d = { code:'HEN-001236', who:'Nguyễn Văn An', when:'10/12/2026 · 08:00–08:30',
+            img:'assets/flow06/qr-hen36.svg' };
+  if(kind === 'late') d = { code:'HEN-001237', who:'Lò Thị Lan',
+                            when:'07/12/2026 · 14:00–14:30', img:'assets/flow06/qr-hen37.svg' };
+  const b = wbFind(kind);                                  /* kind = mã của lịch đặt trên web */
+  if(b) d = { code:b.code, who:b.who, when:b.date + ' · ' + b.time, img:wbQrImg(b.code) };
+  WBBOOK.last = d.code;
   document.getElementById('ovQrCode').textContent = d.code;
   document.getElementById('ovQrWho').textContent = d.who;
   document.getElementById('ovQrWhen').textContent = d.when;
@@ -3625,18 +3724,20 @@ function wbQrOpen(kind){                                      /* 154:528 / 529 /
   openOv('ov30qr');
 }
 
+function wbStateBg(st){
+  return st === WB_OK ? '#dcfce7' : st === 'Chờ duyệt hoàn' ? '#fef3c7' : '#fef2f2';
+}
 function renderWbList(){
   const box = document.getElementById('wbList'); if(!box) return;
-  const nb = WBBOOK.has
-    ? wbCard('HEN-001234', WBBOOK.who, WBBOOK.date + ' · ' + WBBOOK.time,
-             'Phòng 03 · Tầng 1<br>' + (WBBOOK.paid ? 'Khám dịch vụ' : 'Khám BHYT'),
-             WBBOOK.state, WBBOOK.state === 'Đã xác nhận' ? '#dcfce7' : '#fef2f2',
-             WBBOOK.state === 'Đã xác nhận' ? wbActs("wbQrOpen('new')", "wbCancel('new')") : '')
-    : '';
+  const nb = WBBOOK.list.slice().reverse().map(b =>          /* mới nhất ở trên */
+    wbCard(b.code, b.who, b.date + ' · ' + b.time,
+           'Phòng 03 · Tầng 1<br>' + (b.paid ? 'Khám dịch vụ' : 'Khám BHYT'),
+           b.state, wbStateBg(b.state),
+           b.state === WB_OK ? wbActs(`wbQrOpen('${b.code}')`, `wbCancel('${b.code}')`) : '')).join('');
   box.innerHTML = `<p class="wb-h1">Lịch hẹn của tôi</p>
 <p class="wb-sub">Quản lý lịch khám cho cả gia đình.</p>
 ${nb}
-${wbCard('HEN-001236','Nguyễn Văn An','09/12/2026 · 08:00–08:30','Phòng 03 · Khám dịch vụ',
+${wbCard('HEN-001236','Nguyễn Văn An','10/12/2026 · 08:00–08:30','Phòng 03 · Khám dịch vụ',
          WBL.st36, WBL.bg36, WBL.st36 === 'Đã xác nhận' ? wbActs("wbQrOpen('old')", "wbCancel('old')") : '')}
 ${wbCard('HEN-001237','Lò Thị Lan','07/12/2026 · 14:00–14:30','Phòng 03 · Khám dịch vụ',
          WBL.st37, WBL.bg37, WBL.st37 === 'Đã xác nhận' ? wbActs("wbQrOpen('late')", "wbCancel('late')") : '')}
@@ -3644,29 +3745,31 @@ ${wbCard('HEN-001180','Lò Thị Lan','06/12/2026 · 09:00–09:30','Phòng 05 �
 ${wbCard('HEN-001098','Hoàng Thị Hoa','05/12/2026 · 08:00–08:30','Phòng 05 · Đã hủy lịch','Đang hoàn tiền','#fef3c7','')}
 ${wbCard('HEN-001020','Lò Văn Bình','04/12/2026 · 09:00–09:30','Phòng 05 · Đã hủy lịch','Từ chối hoàn','#fef2f2','')}
 <button class="wb-b sec" onclick="wbNewBooking()"><p>Đặt lịch mới</p></button>
-<button class="wb-b sec" onclick="goNode('63:472')"><p>Quyền riêng tư &amp; Rút lại đồng ý dữ liệu</p></button>
+<button class="wb-b sec" onclick="wbOpenTerms('s64')"><p>Điều khoản và quyền riêng tư</p></button>
+<button class="wb-b sec" onclick="show('s72')"><p>Quay về trang chủ</p></button>
 <p class="wb-sub">Mang mã QR đã cấp đến ki-ốt sảnh viện vào ngày hẹn để quét nhận lịch.</p>`;
 }
 function wbNewBooking(){                                      /* 126:1059 — đặt lại mặc định */
-  WBS.di = 0; WBS.time = '09:00–09:30'; WBS.service = false; goNode('63:418');
+  wbStart();
 }
 function wbCancel(kind){                                      /* 126:1395 / 1396 / 1397 */
   WBSH.kind = kind;
   if(kind === 'old'){
-    WBSH.who = 'Nguyễn Văn An'; WBSH.when = '09/12/2026 · 08:00–08:30'; WBSH.code = 'HEN-001236';
-    WBSH.late = false; WBSH.hoursTxt = '48 giờ'; WBSH.money = 'Đã thanh toán: 50.000 đ';
+    WBSH.who = 'Nguyễn Văn An'; WBSH.when = '10/12/2026 · 08:00–08:30'; WBSH.code = 'HEN-001236';
+    WBSH.late = false; WBSH.paid = true; WBSH.hoursTxt = '72 giờ'; WBSH.money = 'Đã thanh toán: 50.000 đ';
   } else if(kind === 'late'){
     WBSH.who = 'Lò Thị Lan'; WBSH.when = '07/12/2026 · 14:00–14:30'; WBSH.code = 'HEN-001237';
-    WBSH.late = true; WBSH.hoursTxt = '6 giờ'; WBSH.money = 'Đã thanh toán: 50.000 đ';
+    WBSH.late = true; WBSH.paid = true; WBSH.hoursTxt = '6 giờ'; WBSH.money = 'Đã thanh toán: 50.000 đ';
   } else {                                                    /* lịch vừa đặt — giờ tính theo ngày/giờ */
+    const b = wbFind(kind);
     let h = 48;
-    if(WBBOOK.date === '10/12/2026') h = 72;
-    if(WBBOOK.date === '12/12/2026') h = 120;
-    if(WBBOOK.time === '09:00–09:30') h += 1;
-    if(WBBOOK.time === '09:30–10:00') h += 1.5;
-    WBSH.who = WBBOOK.who; WBSH.when = WBBOOK.date + ' · ' + WBBOOK.time; WBSH.code = 'HEN-001234';
-    WBSH.late = false; WBSH.hoursTxt = h + ' giờ';
-    WBSH.money = WBBOOK.paid ? 'Đã thanh toán: 50.000 đ' : 'Khám BHYT · Không có phí giữ chỗ';
+    if(b.date === '10/12/2026') h = 72;
+    if(b.date === '12/12/2026') h = 120;
+    if(b.time === '09:00–09:30') h += 1;
+    if(b.time === '09:30–10:00') h += 1.5;
+    WBSH.who = b.who; WBSH.when = b.date + ' · ' + b.time; WBSH.code = b.code;
+    WBSH.late = h < 12; WBSH.paid = b.paid; WBSH.hoursTxt = h + ' giờ';
+    WBSH.money = b.paid ? 'Đã thanh toán: 50.000 đ' : 'Khám BHYT · Không có phí giữ chỗ';
   }
   renderWbSheet(); document.getElementById('wbSh').classList.add('on');
   document.getElementById('wbShBg').classList.add('on');
@@ -3678,9 +3781,9 @@ function renderWbSheet(){
   <p class="t">${WBSH.who}</p><p class="v">${WBSH.when}</p><p>${WBSH.code}</p><p>Phòng 03 · Tầng 1</p>
 </div>
 <div class="wb-box"><p>Thời gian còn lại trước giờ khám</p><p class="wb-hrs">${WBSH.hoursTxt}</p></div>
-<p class="wb-note">Hủy trước 12 tiếng: hoàn tiền trong 5-7 ngày làm việc. Hủy dưới 12 tiếng: không hoàn tiền</p>
+${WBSH.paid ? `<p class="wb-note">Hủy trước 12 tiếng: hoàn tiền trong 5-7 ngày làm việc. Hủy dưới 12 tiếng: không hoàn tiền</p>
 <p class="wb-sub">Tính từ 12 tiếng trở lên: đủ điều kiện hoàn tiền.</p>
-<p class="wb-ok">${WBSH.late ? 'Lịch này không được hoàn phí.' : 'Lịch này đủ điều kiện hoàn tiền.'}</p>
+<p class="wb-ok">${WBSH.late ? 'Lịch này không được hoàn phí.' : 'Lịch này đủ điều kiện hoàn tiền.'}</p>` : ''}
 <p class="wb-sub">${WBSH.money}</p>
 <button class="wb-act cc" style="width:100%;min-height:48px;height:auto" onclick="wbShConfirm()"><p>Xác nhận hủy</p></button>
 <button class="wb-b sec" style="border-width:2px" onclick="wbShClose()"><p>Quay lại (Không hủy)</p></button>`;
@@ -3689,10 +3792,11 @@ function wbShClose(){                                         /* 126:1400 */
   document.getElementById('wbSh').classList.remove('on');
   document.getElementById('wbShBg').classList.remove('on');
 }
-function wbShConfirm(){                                       /* 126:1401 — cả 3 nhánh cùng kết quả */
-  if(WBSH.kind === 'old'){ WBL.st36 = 'Đã hủy, không hoàn phí'; WBL.bg36 = '#fef2f2'; WBBOOK.hen36 = false; }
-  if(WBSH.kind === 'late'){ WBL.st37 = 'Đã hủy, không hoàn phí'; WBL.bg37 = '#fef2f2'; }
-  if(WBSH.kind === 'new'){ WBBOOK.state = 'Đã hủy, không hoàn phí'; WBBOOK.valid = false; }
+function wbShConfirm(){                                       /* 126:1401 — BR-013 */
+  const st = !WBSH.paid ? 'Đã hủy' : WBSH.late ? 'Đã hủy, không hoàn phí' : 'Chờ duyệt hoàn';
+  if(WBSH.kind === 'old'){ WBL.st36 = st; WBL.bg36 = wbStateBg(st); }
+  else if(WBSH.kind === 'late'){ WBL.st37 = st; WBL.bg37 = wbStateBg(st); }
+  else wbFind(WBSH.kind).state = st;
   wbShClose(); renderWbList();
 }
 
@@ -3717,6 +3821,9 @@ function show(id){
   if(id === 's23') renderFam23();
   if(id === 's17' || id === 's18' || id === 's47') renderPayAmount();
   if(id === 's32b') ckRender();
+  if(/^s0(1|2)/.test(id)) CK.stt = '';          /* phiên ki-ốt mới */
+  if(id === 's06') document.querySelector('#s06 .ticket-card .num').textContent =
+    (HI.ctx === 3 && CK.stt) || 'A023';
   if(id === 's40') renderDk40();
   if(id === 's41') renderDk41();
   if(id === 's42a') renderDk42a();
@@ -3724,7 +3831,9 @@ function show(id){
   if(id === 's43') renderDk43();
   if(id === 's55') wbLockStart(); else wbLockStop();
   if(id === 's54e') wbFailRender();
+  if(id === 's57') wbRenderPeople();
   if(id === 's58') renderWbRel();
+  if(id === 's66') renderWbPri();
   if(id === 's59') renderWbSlot();
   if(id === 's61') renderWbDone();
   if(id === 's64'){ wbShClose(); renderWbList(); }
